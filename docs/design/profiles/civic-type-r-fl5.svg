@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" role="img" aria-labelledby="civic-title civic-desc">
+  <title id="civic-title">Honda Civic Type R FL5 (2023), боковой профиль</title>
+  <desc id="civic-desc">Низкий вытянутый FL5 с длинным капотом, плавно покатым остеклением и отдельным антикрылом на двух опорах.</desc>
+  <!-- Reference: Honda 2023 Civic Type R press kit and exterior design gallery, https://hondanews.com/en-US/releases/release-907c81858bdfe231c1cc3d0f70179fdc-2023-honda-civic-type-r-press-kit ; direct European side image https://hondanews.eu/image/cars/low/430086/1_1/5?v=2 (mirrored for comparison). EU model 4595 / 2735 / 1405 mm length / wheelbase / height, https://hondanews.eu/eu/en/cars/media/pressreleases/429984/2023-honda-civic-type-r . Approx. 0.12 SVG unit/mm, x=204.3..755.7, axles 316.8 and 645, y=223 ground and y=54.4 roof. Trim lines and individual overhangs approximate. -->
+  <defs>
+    <linearGradient id="civic-coat" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="55" y2="210">
+      <stop stop-color="#347fd1"/><stop offset=".38" stop-color="#478dd5"/><stop offset=".50" stop-color="#73b3f7"/>
+      <stop offset=".59" stop-color="#347fd1"/><stop offset=".88" stop-color="#225ca6"/><stop offset="1" stop-color="#102744"/>
+    </linearGradient>
+    <linearGradient id="civic-side" x2="0" y2="1"><stop stop-color="#83b6e0" stop-opacity=".35"/><stop offset=".42" stop-color="#225ca6" stop-opacity=".04"/><stop offset="1" stop-color="#102744" stop-opacity=".72"/></linearGradient>
+    <linearGradient id="civic-glass" x2="0" y2="1"><stop stop-color="#405f76"/><stop offset=".41" stop-color="#284256"/><stop offset="1" stop-color="#14283a"/></linearGradient>
+    <radialGradient id="civic-tire"><stop stop-color="#343b47"/><stop offset=".67" stop-color="#20242e"/><stop offset=".92" stop-color="#282d38"/><stop offset="1" stop-color="#0c1219"/></radialGradient>
+    <linearGradient id="civic-spoke-paint" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#515e6b"/><stop offset=".38" stop-color="#9ba9b7"/><stop offset=".67" stop-color="#667382"/><stop offset="1" stop-color="#303a45"/></linearGradient>
+    <linearGradient id="civic-lamp" x2="1" y2=".5"><stop stop-color="#a9d2fa"/><stop offset=".62" stop-color="#ecf8ff"/><stop offset="1" stop-color="#478cbe"/></linearGradient>
+    <path id="civic-shell" d="M205 168 L207 149 Q208 142 218 137 L231 130 Q246 124 279 119 L351 109 L368 105 L384 97 L420 71 Q444 57 477 55 Q516 52 551 59 Q580 64 611 78 L648 96 L674 111 L719 115 L738 119 Q744 121 748 133 L753 148 L756 166 L754 190 L747 201 L692 203 Q695 175 678 157 Q664 140 645 140 Q623 140 608 158 Q594 176 599 206 L363 207 Q366 180 351 160 Q338 143 317 142 Q295 141 279 160 Q265 178 269 203 L229 203 L210 195 L204 182Z"/>
+    <clipPath id="civic-body-clip"><use href="#civic-shell"/></clipPath>
+    <path id="civic-spoke" d="M-2.2-5 L-3.5-18 L-2.8-29 L.2-30 L1.6-22 L3.6-18 L2.1-5Z" fill="url(#civic-spoke-paint)" stroke="#18232d" stroke-width=".65"/>
+    <g id="civic-wheel">
+      <circle r="39" fill="url(#civic-tire)" stroke="#101721" stroke-width="1"/>
+      <circle r="35" fill="none" stroke="#6e7279" stroke-opacity=".52" stroke-width=".75" stroke-dasharray="2.2 1.65"/>
+      <circle r="31.4" fill="#161d28" stroke="#788696" stroke-width="1.45"/>
+      <circle r="24.3" fill="#68737d" stroke="#2d3946" stroke-width="1.2" stroke-dasharray="1.3 1.5"/>
+      <path d="M-25 -10 L-19 -9 L-19 10 L-25 13 L-29 6 L-28-6Z" fill="#c8404a" stroke="#5d1d27" stroke-width="1"/>
+      <use href="#civic-spoke"/><use href="#civic-spoke" transform="rotate(36)"/><use href="#civic-spoke" transform="rotate(72)"/><use href="#civic-spoke" transform="rotate(108)"/><use href="#civic-spoke" transform="rotate(144)"/><use href="#civic-spoke" transform="rotate(180)"/><use href="#civic-spoke" transform="rotate(216)"/><use href="#civic-spoke" transform="rotate(252)"/><use href="#civic-spoke" transform="rotate(288)"/><use href="#civic-spoke" transform="rotate(324)"/>
+      <circle r="6.4" fill="#97a6b6" stroke="#233442"/><circle r="3.95" fill="#a83b45" stroke="#172a3c" stroke-width=".5"/>
+    </g>
+  </defs>
+  <path d="M213 178L751 174 L746 198 L704 206 L242 207 L213 195Z" fill="#101b2a"/>
+  <use href="#civic-wheel" x="316.8" y="184"/><use href="#civic-wheel" x="645" y="184"/>
+  <use href="#civic-shell" fill="url(#civic-coat)" stroke="#193b5d" stroke-width="1.7" stroke-linejoin="round"/>
+  <g clip-path="url(#civic-body-clip)">
+    <path d="M202 158 Q259 141 360 128 C470 119 594 113 722 120 L760 144 L760 214 L202 216Z" fill="url(#civic-side)"/>
+    <path d="M225 141 Q320 122 389 120 C491 115 599 105 676 110 Q718 111 750 129" fill="none" stroke="#b0d7fa" stroke-width="1.6" opacity=".8"/>
+    <path d="M248 150 Q319 138 386 133 L624 121 Q693 116 734 134" fill="none" stroke="#235891" stroke-width="1.25"/>
+    <path d="M365 188 Q472 181 552 165 Q588 157 620 145 L613 158 Q583 179 560 184 Q467 200 365 195Z" fill="#73b3f7" opacity=".24"/>
+    <path d="M366 200 Q474 198 596 194 L602 208 L363 212Z" fill="#121e2e"/>
+    <path d="M366 201Q477 202 598 198" stroke="#8e4653" stroke-width="1.2" fill="none"/>
+    <path d="M268 197 Q264 173 280 154 Q294 138 317 139 Q339 139 354 157 Q370 174 365 201 M597 195 Q595 170 609 154 Q624 135 646 136 Q666 135 682 154 Q698 171 696 198" fill="none" stroke="#69a7df" stroke-width="2.4"/>
+  </g>
+  <path d="M373 112 L390 99 L424 74 Q446 60 479 59 Q516 56 549 63 Q578 68 609 82 L651 105 L661 112 Q632 117 596 119 L373 126Z" fill="#122431" stroke="#1c3948" stroke-width="1.8"/>
+  <path d="M388 112 L428 78 Q453 64 481 64 L498 63 L488 119 L382 122Z" fill="url(#civic-glass)"/>
+  <path d="M507 63 Q529 63 548 67 L577 76 L593 115 L495 118Z" fill="url(#civic-glass)"/>
+  <path d="M583 78 L607 89 L639 107 L648 112 L602 114Z" fill="url(#civic-glass)"/>
+  <path d="M396 108 L431 80 Q454 67 495 67 L493 72 Q453 72 434 86 L407 109Z M508 68 Q544 67 574 80 L576 86 Q542 75 506 74Z M591 83 L616 95 L632 105 L618 104 L596 93Z" fill="#b2d8ef" opacity=".27"/>
+  <path d="M390 122 Q387 132 392 141 Q397 166 383 191 L390 196 L476 193 Q483 188 484 178 L496 121 M496 120 L484 177 Q480 194 488 192 L579 183 Q592 179 601 161 L617 129 L615 118" fill="none" stroke="#1c496d" stroke-width="1.2"/>
+  <path d="M471 130 L485 129 L483 132 L469 133 Q466 132 471 130Z M559 125 L573 124 L571 127 L558 129 Q555 128 559 125Z" fill="#4c7da9" stroke="#9bc9ef" stroke-width=".6"/>
+  <path d="M383 114 Q394 106 406 108 L413 113 L406 117 L387 119 L381 117Z" fill="#203346" stroke="#0d293e" stroke-width=".9"/>
+  <path d="M367 144 L375 143 L373 170 L362 180 Q366 159 358 148Z" fill="#112435" stroke="#46769f" stroke-width="1"/>
+  <path d="M663 126 L674 123 L687 124 L692 135 L680 138 L667 135Z" fill="#3b76ae" stroke="#235988" stroke-width=".9"/>
+  <path d="M210 146 L228 137 L257 131 L270 127 L266 134 L244 139 L228 144 L213 150Z" fill="#162c42" stroke="#152c43" stroke-width=".9"/>
+  <path d="M213 146 L232 138 L267 130 L260 135 L231 142 L213 149Z" fill="url(#civic-lamp)"/>
+  <path d="M207 165 L231 154 L263 150 L258 171 L247 184 L212 189 L205 180Z" fill="#122230" stroke="#1b364b" stroke-width="1"/>
+  <path d="M210 168L257 157 M209 176L252 167 M212 182L247 176" fill="none" stroke="#49667a" stroke-width="1.2"/>
+  <path d="M205 190 L228 194 L260 189 L266 199 L232 204 L207 196Z" fill="#152334" stroke="#172c3e" stroke-width=".8"/>
+  <path d="M709 120 L745 126 L749 136 L731 134 L709 129 L699 124Z" fill="#8b2437" stroke="#561b2b"/>
+  <path d="M707 123 L744 129 L745 133 L714 128Z" fill="#ef586f"/>
+  <path d="M752 173 L756 178 L754 191 L747 201 L696 205 L698 193 L727 185Z" fill="#172433" stroke="#132032" stroke-width=".9"/>
+  <path d="M705 198L739 190 M719 195L719 200 M730 193L730 198 M740 190L741 195" stroke="#708295" stroke-width="1.05" fill="none"/>
+  <path d="M695 115 L708 93 L716 93 L705 116Z M724 116 L737 94 L743 94 L736 120Z" fill="#1b2b3b" stroke="#132436" stroke-width="1.1"/>
+  <path d="M687 87 Q712 87 743 88 L749 86 L752 88 L748 95 L707 96 L686 93Z" fill="#243f55" stroke="#102234" stroke-width="1.1"/>
+  <path d="M689 89 Q718 90 748 89" stroke="#81a9c5" fill="none" stroke-width="1.1"/>
+</svg>

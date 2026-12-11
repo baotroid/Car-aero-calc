@@ -1,0 +1,31 @@
+.photo-trace-stage {
+  position: relative;
+}
+
+.photo-trace-overlay {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.photo-trace-overlay polygon,
+.photo-trace-overlay polyline {
+  stroke: var(--accent-2);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.photo-trace-overlay polygon {
+  fill: color-mix(in srgb, var(--accent-2) 24%, transparent);
+}
+
+.photo-trace-overlay circle {
+  fill: var(--accent-2);
+  stroke: #16212b;
+  stroke-width: 1px;
+}

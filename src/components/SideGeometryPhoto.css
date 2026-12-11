@@ -1,0 +1,167 @@
+.side-geometry {
+  min-width: 0;
+}
+
+.side-geometry__toolbar,
+.side-geometry__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.side-geometry__upload {
+  cursor: pointer;
+  margin-inline-start: auto;
+}
+
+.side-geometry__stage:focus-visible,
+.side-geometry__upload:focus-within {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
+.side-geometry__note,
+.side-geometry__error {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.side-geometry__error {
+  color: var(--danger, var(--text));
+}
+
+.side-geometry__legend {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.side-geometry__legend li {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.side-geometry__legend li[aria-current='step'] {
+  border-color: var(--line-strong);
+  color: var(--text);
+  font-weight: 650;
+}
+
+.side-geometry [data-pair='reference'] { --side-line: #f9d65c; }
+.side-geometry [data-pair='front'] { --side-line: #6ef1c9; }
+.side-geometry [data-pair='rear'] { --side-line: #b7caff; }
+
+.side-geometry__legend li > span,
+.side-geometry__point {
+  background: var(--side-line);
+  color: #141d2a;
+  font-family: var(--mono);
+  font-weight: 750;
+}
+
+.side-geometry__legend li > span {
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.side-geometry__stage {
+  position: relative;
+  max-width: 100%;
+  width: fit-content;
+  min-width: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  line-height: 0;
+  /* An inset frame keeps the overlay aligned with the full image box. */
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+
+.side-geometry__stage[data-marking] {
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+.side-geometry__stage img {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  user-select: none;
+}
+
+.side-geometry__overlay,
+.side-geometry__overlay svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.side-geometry__line-outline {
+  stroke: #141d2a;
+  stroke-width: 5px;
+}
+
+.side-geometry__line {
+  stroke: var(--side-line);
+  stroke-width: 2.5px;
+}
+
+.side-geometry__point,
+.side-geometry__cursor {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+.side-geometry__point {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid #141d2a;
+  font-size: 11px;
+}
+
+.side-geometry__cursor {
+  display: none;
+  width: 15px;
+  height: 15px;
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px #141d2a;
+}
+
+.side-geometry__stage:focus-visible .side-geometry__cursor {
+  display: block;
+}
+
+.side-geometry__result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--input-bg);
+}
+
+.side-geometry__result dt {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.side-geometry__result dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-weight: 650;
+}

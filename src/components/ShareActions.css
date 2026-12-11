@@ -1,0 +1,111 @@
+.share-dialog {
+  width: min(42rem, calc(100% - 1.5rem));
+  max-width: none;
+  max-height: calc(100% - 1.5rem);
+  max-height: calc(100dvh - 1.5rem);
+  padding: 0;
+  margin: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--panel-solid);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.share-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.share-dialog::backdrop {
+  background: rgba(2, 6, 23, 0.72);
+}
+
+.share-dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: clamp(0.75rem, 3vw, 1.25rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.share-dialog__header h2 {
+  font-size: 1.2rem;
+  overflow-wrap: anywhere;
+}
+
+.share-dialog__header p {
+  margin-top: 0.25rem;
+  color: var(--text-soft);
+  font-size: 0.875rem;
+}
+
+.share-dialog__sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.5rem clamp(0.75rem, 3vw, 1.25rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.share-dialog__body {
+  display: grid;
+  min-height: 0;
+  gap: 1rem;
+  padding: clamp(0.75rem, 3vw, 1.25rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.share-dialog__png,
+.share-dialog__field {
+  display: grid;
+  min-width: 0;
+  gap: 0.5rem;
+  justify-items: start;
+}
+
+.share-dialog__preview {
+  display: block;
+  width: min(100%, 30rem);
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.share-dialog__field label {
+  font-weight: 650;
+}
+
+.share-dialog__field textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--input-bg-solid);
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.4;
+  resize: vertical;
+  overflow-wrap: anywhere;
+}
+
+.share-dialog__hint,
+.share-dialog__status:not(:empty) {
+  color: var(--text-soft);
+  font-size: 0.875rem;
+}
+
+.share-dialog__status:empty {
+  /* Keep the live region mounted without adding another grid row. */
+  position: absolute;
+}
+
+.share-dialog :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

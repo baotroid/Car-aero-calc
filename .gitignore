@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-server/
+coverage/
+.env
+.env.local
+data/models.json
+data/*.tmp
+*.log
+.DS_Store

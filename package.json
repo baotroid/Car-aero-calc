@@ -1,0 +1,48 @@
+{
+  "name": "car-aero-calc",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Калькулятор аэродинамического сопротивления автомобиля: оценка C_d, силы и мощности сопротивления, расхода топлива/энергии и максимальной скорости.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "server:dev": "tsx watch server/index.ts",
+    "build:server": "esbuild server/index.ts --bundle --platform=node --target=node20 --format=esm --packages=external --outfile=dist-server/server.mjs --log-level=warning",
+    "start": "node dist-server/server.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "hash-password": "node scripts/hash-password.mjs",
+    "seed:presets": "node scripts/gen-seed.mjs",
+    "check": "tsc --noEmit",
+    "check:aero": "tsx scripts/evaluate-shape.ts"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "helmet": "^8.1.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "zod": "^4.1.5"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.3",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@types/supertest": "^6.0.3",
+    "@vitejs/plugin-react": "^5.0.0",
+    "esbuild": "^0.25.9",
+    "supertest": "^7.1.4",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.3",
+    "vitest": "^3.2.4"
+  }
+}

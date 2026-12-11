@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" role="img" aria-labelledby="golf-title golf-desc">
+  <title id="golf-title">Volkswagen Golf R Mk8 (2022), боковой профиль</title>
+  <desc id="golf-desc">Пятидверный Golf R с резко наклонённым передком, длинной почти ровной крышей, толстой задней стойкой и короткой кормой.</desc>
+  <!-- Reference: Volkswagen 2022 Golf R press kit and exterior gallery, https://media.vw.com/press-kits/2022-golf-r-press-kit , supplemented by https://media.vw.com/releases/1610 and the image https://media.vw.com/assets/images/thumbnail/13732-21VW04GolfRTrackMajor0103.jpg . US 2022 dimensions, 4290 / 2630 / 1465 mm length / wheelbase / height: https://media.vw.com/assets/documents/original/14658-2022GolfRTechnicalSpecsFinalv2.pdf . Approx. 0.12 SVG unit/mm, 222.6..737.4 body x, axles 331, 646.6; y=223 ground and y=47.2 roof. Front/rear split and smaller features approximate. -->
+  <defs>
+    <linearGradient id="golf-coat" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="47" y2="207">
+      <stop stop-color="#59a3eb"/><stop offset=".31" stop-color="#347fd1"/><stop offset=".45" stop-color="#73b3f7"/>
+      <stop offset=".56" stop-color="#347fd1"/><stop offset=".86" stop-color="#225ca6"/><stop offset="1" stop-color="#102744"/>
+    </linearGradient>
+    <linearGradient id="golf-side" x2="0" y2="1"><stop stop-color="#62a9ed" stop-opacity=".6"/><stop offset=".35" stop-color="#225ca6" stop-opacity=".06"/><stop offset="1" stop-color="#12365e" stop-opacity=".77"/></linearGradient>
+    <linearGradient id="golf-glass" x2="0" y2="1"><stop stop-color="#426277"/><stop offset=".35" stop-color="#283e52"/><stop offset="1" stop-color="#14283c"/></linearGradient>
+    <radialGradient id="golf-tire" cx="45%" cy="42%" r="58%"><stop stop-color="#353e49"/><stop offset=".69" stop-color="#191d24"/><stop offset=".91" stop-color="#2e343b"/><stop offset="1" stop-color="#0c121a"/></radialGradient>
+    <linearGradient id="golf-rim" x2="1" y2="1"><stop stop-color="#f1f7fc"/><stop offset=".32" stop-color="#909fac"/><stop offset=".52" stop-color="#dce7f1"/><stop offset="1" stop-color="#566879"/></linearGradient>
+    <linearGradient id="golf-lamp" x2="1" y2=".5"><stop stop-color="#91bfeb"/><stop offset=".56" stop-color="#eff9ff"/><stop offset="1" stop-color="#5896c2"/></linearGradient>
+    <path id="golf-shell" d="M223 167 L223 153 Q224 144 232 138 L247 132 Q260 128 275 125 L316 117 Q335 113 357 111 L374 102 L418 61 Q430 51 452 49 Q501 45 557 48 Q614 48 647 57 Q663 59 673 65 L693 66 L698 71 L678 76 L699 100 L717 122 L725 128 Q732 139 733 154 L737 174 L736 192 L730 201 L692 203 Q698 176 682 157 Q669 140 646.6 140 Q623 140 609 159 Q594 178 600 204 L377 204 Q381 177 367 160 Q353 141 331 141 Q307 141 294 159 Q279 177 285 202 L250 201 L228 193 L223 184 Z"/>
+    <clipPath id="golf-body-clip"><use href="#golf-shell"/></clipPath>
+    <path id="golf-spoke" d="M-2.7-5 L-3.7-20 L-7.5-29 L-3.4-30 L0-19 L3.1-29.8 L6.5-28.8 L3.5-19 L2.7-5Z" fill="url(#golf-rim)" stroke="#152333" stroke-width=".65"/>
+    <g id="golf-wheel">
+      <circle r="39" fill="url(#golf-tire)" stroke="#101722" stroke-width="1"/>
+      <circle r="35" fill="none" stroke="#5d6672" stroke-opacity=".55" stroke-width=".75" stroke-dasharray="2 1.6"/>
+      <circle r="31.4" fill="#141c27" stroke="#a0afbd" stroke-width="1.5"/>
+      <circle r="23" fill="#63727e" stroke="#24323b" stroke-width="1.25" stroke-dasharray="1.5 1.1"/>
+      <path d="M-23 -7 Q-27 -4-26 8 L-19 10 L-18-8Z" fill="#318cea" stroke="#0b3e78" stroke-width=".8"/>
+      <use href="#golf-spoke"/><use href="#golf-spoke" transform="rotate(72)"/><use href="#golf-spoke" transform="rotate(144)"/><use href="#golf-spoke" transform="rotate(216)"/><use href="#golf-spoke" transform="rotate(288)"/>
+      <circle r="6.4" fill="#a5b6c4" stroke="#111c27"/><circle r="4.2" fill="#243747" stroke="#d7e4f0" stroke-width=".5"/>
+    </g>
+  </defs>
+  <path d="M226 172H734V196L706 204H255L226 191Z" fill="#122033"/>
+  <use href="#golf-wheel" x="331" y="184"/><use href="#golf-wheel" x="646.6" y="184"/>
+  <use href="#golf-shell" fill="url(#golf-coat)" stroke="#183653" stroke-width="1.8" stroke-linejoin="round"/>
+  <g clip-path="url(#golf-body-clip)">
+    <path d="M217 158 Q300 140 373 129 L612 119 Q683 124 734 144 L742 209H221Z" fill="url(#golf-side)"/>
+    <path d="M234 147 Q293 131 365 123 C440 119 537 114 652 110 Q686 112 721 125" fill="none" stroke="#93c9f8" stroke-width="1.5" opacity=".8"/>
+    <path d="M244 159 Q319 150 377 144 L622 134 Q676 130 726 142" fill="none" stroke="#1c5388" stroke-width="1.15" opacity=".85"/>
+    <path d="M366 174 Q466 178 561 169 L605 163 L607 176 Q525 192 381 187Z" fill="#70b6f3" opacity=".21"/>
+    <path d="M375 198 L598 195 L605 204 L372 210Z" fill="#11243c"/>
+    <path d="M374 197 L599 193" fill="none" stroke="#61a3e3" stroke-width="1.3"/>
+    <path d="M284 196 Q280 167 301 150 Q315 139 331 139 Q350 139 365 153 Q381 167 379 198 M599 196 Q596 170 615 152 Q629 138 647 138 Q666 138 681 155 Q697 169 695 198" fill="none" stroke="#65a5e0" stroke-width="2.6" opacity=".8"/>
+    <path d="M289 195 Q286 173 302 156 Q314 143 331 143 Q349 143 362 157 Q375 171 375 197 M604 195 Q602 173 616 157 Q629 142 647 142 Q664 142 677 156 Q691 171 691 196" fill="none" stroke="#123858" stroke-width="1.65"/>
+  </g>
+  <path d="M360 113 L379 99 L422 60 Q433 53 454 53 Q517 48 565 52 Q614 52 644 61 L661 69 L686 96 L698 111 Q668 117 623 119 L369 126Z" fill="#111d29" stroke="#1d354a" stroke-width="1.8"/>
+  <path d="M373 112 L389 98 L425 64 Q438 58 454 57 L485 56 L475 117 L378 122Z" fill="url(#golf-glass)"/>
+  <path d="M493 55 Q536 54 575 57 L578 114 L484 117Z" fill="url(#golf-glass)"/>
+  <path d="M582 57 Q618 57 643 65 L660 75 L679 102 L686 110 L585 114Z" fill="url(#golf-glass)"/>
+  <path d="M380 111 L425 65 Q441 58 484 58 L481 65 Q442 65 430 72 L391 111Z M494 59 Q535 57 573 61 L573 68 Q537 65 493 66Z M587 61 Q623 61 643 70 L668 97 L657 96 L638 77 Q614 70 587 68Z" fill="#a2c6e0" opacity=".25"/>
+  <path d="M661 68 L682 69 L697 71 L686 76 L672 75Z" fill="#142a40" stroke="#253e54"/>
+  <path d="M675 76 L710 117 L698 111 L670 79Z" fill="#17293a" stroke="#426789" stroke-width=".7"/>
+  <path d="M363 116 L369 127 L377 141 Q382 167 382 190 Q383 195 391 196 L471 194 L477 189 L482 119 M482 119 L476 189 L480 194 L589 192 Q600 188 607 169 L614 148 L617 122" fill="none" stroke="#173c60" stroke-width="1.15"/>
+  <path d="M459 132 L474 131 L472 134 L459 135 Q455 135 459 132Z M561 127 L575 126 L573 129 L561 130 Q557 130 561 127Z" fill="#406f9b" stroke="#8bc6f7" stroke-width=".6"/>
+  <path d="M371 111 Q380 105 391 107 L395 111 L390 115 L376 118 L369 116Z" fill="url(#golf-rim)" stroke="#182f44" stroke-width="1.1"/>
+  <path d="M697 143 L699 152 L687 148 L681 140 L686 137Z" fill="#3776ad" stroke="#28639b" stroke-width=".8"/>
+  <path d="M222 151 L239 143 Q252 138 273 136 L280 130 L268 131 L246 135 L230 140Z" fill="#1c3548" stroke="#122b42"/>
+  <path d="M226 149 L243 141 L274 134 L268 139 L249 142 L235 147 L223 151Z" fill="url(#golf-lamp)"/>
+  <path d="M224 153 L249 145 L257 145" fill="none" stroke="#78bfff" stroke-width="1.15"/>
+  <path d="M223 169 L246 163 L270 160 L265 177 L255 184 L226 188Z" fill="#172635" stroke="#112336" stroke-width="1.05"/>
+  <path d="M226 173 L262 165 M226 179 L259 173 M227 184 L255 179" fill="none" stroke="#526a80" stroke-width="1.3"/>
+  <path d="M223 188 L251 190 L269 188 L278 198 L246 201 L228 195Z" fill="#111e2c" stroke="#233748" stroke-width=".8"/>
+  <path d="M710 122 L726 128 L731 141 L714 138 L692 129 L684 122 L696 120Z" fill="#8c182d" stroke="#471d31" stroke-width="1"/>
+  <path d="M692 123 L709 125 L724 130 L728 135 L710 131 L697 128Z" fill="#f46175"/>
+  <path d="M733 170 L737 175 L736 192 L730 201 L694 203 L696 194 L717 187Z" fill="#132333" stroke="#0e1e2d"/>
+  <path d="M715 183 L734 178 L733 182 L714 188Z" fill="#c64350"/>
+  <path d="M704 197 L714 195 L715 199 L705 201Z M718 194 L727 192 L728 196 L719 199Z" fill="#9daeba" stroke="#202d39" stroke-width=".65"/>
+</svg>

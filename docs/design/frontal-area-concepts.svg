@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1660" viewBox="0 0 1000 1660" role="img" aria-labelledby="page-title page-desc">
+  <title id="page-title">CarAero — три фронтальные проекции для схемы миделя</title>
+  <desc id="page-desc">Фронтальные проекции Toyota GR Yaris, Volkswagen Golf R и Honda Civic Type R. Пунктиром показан габаритный прямоугольник W на H, янтарной штриховкой обозначена условная площадь A. Зеркала показаны для узнаваемости, но не включены в W и исключены из штриховки; просвет под автомобилем не заштрихован.</desc>
+  <defs>
+    <linearGradient id="metal" x2="0%" y2="100%"><stop stop-color="#487b9f"/><stop offset=".24" stop-color="#234e73"/><stop offset=".53" stop-color="#3c789e"/><stop offset=".76" stop-color="#215278"/><stop offset="1" stop-color="#153652"/></linearGradient>
+    <linearGradient id="bonnet" x2="0%" y2="100%"><stop stop-color="#294d6e"/><stop offset=".37" stop-color="#417ba3"/><stop offset=".81" stop-color="#5593b7"/><stop offset="1" stop-color="#2c6088"/></linearGradient>
+    <linearGradient id="shoulder"><stop stop-color="#12334b"/><stop offset=".24" stop-color="#3a739a"/><stop offset=".68" stop-color="#315f85"/><stop offset="1" stop-color="#1d4667"/></linearGradient>
+    <linearGradient id="glass" x1="22%" x2="76%" y2="100%"><stop stop-color="#3e617d"/><stop offset=".38" stop-color="#203d57"/><stop offset=".76" stop-color="#132e43"/><stop offset="1" stop-color="#142637"/></linearGradient>
+    <linearGradient id="lens" x2="0%" y2="100%"><stop stop-color="#9ec4d9"/><stop offset=".24" stop-color="#3a627f"/><stop offset=".58" stop-color="#10263a"/><stop offset="1" stop-color="#457490"/></linearGradient>
+    <linearGradient id="tyre" x2="100%" y2="0%"><stop stop-color="#09111a"/><stop offset=".2" stop-color="#263949"/><stop offset=".48" stop-color="#1a2935"/><stop offset="1" stop-color="#0a141e"/></linearGradient>
+    <linearGradient id="mirror" x2="0%" y2="100%"><stop stop-color="#58788e"/><stop offset=".45" stop-color="#2a4d64"/><stop offset="1" stop-color="#10283a"/></linearGradient>
+    <linearGradient id="intake" x2="0%" y2="100%"><stop stop-color="#08131f"/><stop offset="1" stop-color="#172a3a"/></linearGradient>
+    <pattern id="mesh" width="18" height="10" patternUnits="userSpaceOnUse"><path d="M0 5 3 0H9l3 5-3 5H3z m12 0h6M3 0 0-5m9 15 3 5" fill="none" stroke="#628399" stroke-width=".8" opacity=".55"/></pattern>
+    <pattern id="fine-mesh" width="10" height="6" patternUnits="userSpaceOnUse"><path d="M0 3 2 0H6l2 3-2 3H2z m8 0h2" fill="none" stroke="#7092aa" stroke-width=".62" opacity=".53"/></pattern>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M.75 0v10" stroke="#ffb958" stroke-width="1.15" opacity=".25"/></pattern>
+    <marker id="dim-tip" viewBox="0 0 7 7" refX="6.4" refY="3.5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M.5.5 6.5 3.5.5 6.5" fill="none" stroke="#a4c9df" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <style>
+      text{font-family:Inter,'Segoe UI',Arial,sans-serif;fill:#e2eef8}
+      .eyebrow{fill:#77c6ef;font-size:12px;font-weight:700;letter-spacing:2.2px}
+      .dimtext{fill:#c5e1f4;font-size:18px;font-weight:650}
+      .quiet{fill:#a8bed0}.amber{fill:#ffd398}
+      .bodyline{stroke:#8ab9d4;stroke-width:1.55;stroke-linejoin:round}
+      .edge{fill:none;stroke:#8db8d3;stroke-width:1.15;opacity:.72}
+      .seam{fill:none;stroke:#142f46;stroke-width:1.5;stroke-linecap:round}
+      .dr{fill:none;stroke:#c3eaff;stroke-linecap:round;stroke-linejoin:round}
+      .trim{fill:url(#intake);stroke:#426783;stroke-width:1.15;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect width="1000" height="1660" fill="#091522"/>
+  <path d="M32 29h32" stroke="#f3ac54" stroke-width="3" stroke-linecap="round"/>
+  <text x="78" y="34" class="eyebrow">CARAERO / ЛИСТ ВАРИАНТОВ</text>
+  <text x="31" y="81" font-size="42" font-weight="690" letter-spacing="-1.25">Фронтальная площадь автомобиля</text>
+  <text x="33" y="112" class="quiet" font-size="17">Три проекции спереди в едином масштабе · размеры и площадь на схеме условны</text>
+  <!-- Toyota GR Yaris: 1805 × 1455 мм, только референс пропорций. Прямоугольник — 0.26 ед. SVG/мм.
+       Фото анфас (дорестайлинговый прототип): https://media.toyota.co.uk/wp-content/uploads/sites/5/2019/12/GR_Yaris_2020_095-1024x682.jpg
+       Серийный Circuit Pack, передняя часть: https://media.toyota.co.uk/wp-content/uploads/sites/5/2020/10/Toyota-GR-Yaris-PR-132-1024x683.jpg
+       Заводские пропорции: https://www.toyota.co.uk/content/dam/toyota/nmsc/united-kingdom/brochure-archive/gr-yaris/gr-yaris-mar-22.pdf -->
+  <g id="yaris" transform="translate(0 135)" role="group" aria-labelledby="yaris-title">
+    <rect x="28" y="0" width="944" height="470" rx="17" fill="#102133" stroke="#273e54"/>
+    <path d="M705 32v406" stroke="#294259" stroke-width="1"/>
+    <g transform="translate(729 45)">
+      <text class="eyebrow" y="0">ВАРИАНТ 01</text>
+      <text id="yaris-title" y="49" font-size="32" font-weight="680" letter-spacing="-.75">Toyota<tspan x="0" dy="35">GR Yaris</tspan></text>
+      <text y="113" font-size="16" class="quiet">2020–23 · Circuit Pack</text>
+      <path d="M0 148h32" stroke="#70afd6" stroke-width="2"/>
+      <text y="178" font-size="15.5" class="quiet"><tspan x="0" >Чёрная крыша, фары</tspan><tspan x="0" dy="23">с загнутой световой</tspan><tspan x="0" dy="23">линией, крупная</tspan><tspan x="0" dy="23">прямоугольная решётка.</tspan></text>
+      <rect x="0" y="297" width="201" height="63" rx="8" fill="#13283b" stroke="#30495c"/>
+      <text x="14" y="322" class="amber" font-size="19" font-weight="700">A</text>
+      <text x="41" y="320" font-size="14">Площадь силуэта</text>
+      <text x="41" y="342" font-size="13" class="quiet">На схеме — условно</text>
+    </g>
+    <g transform="translate(345 407)">
+      <defs>
+        <clipPath id="yaris-glass"><path d="M0 -365C-61 -365 -116 -365 -145 -359 -156 -357 -163 -353 -171 -338Q-183 -315 -191 -271Q-102 -269 0 -272 102 -269 191 -271 183 -315 171 -338C163 -353 156 -357 145 -359 116 -365 61 -365 0 -365Z"/></clipPath>
+        <clipPath id="yaris-area"><path  d="M0 -378.3C-53 -378.3 -104 -378 -136 -373 -156 -371 -165 -367 -175 -352 -187 -334 -194 -301 -201 -272 -204 -256 -212 -242 -217 -223 -220 -211 -223 -197 -227 -181 -232 -169 -234.65 -157 -234.65 -139 -234.65 -120 -231 -82 -228 -56Q-225 -44 -213 -40C-174 -33 -107 -31 0 -31 107 -31 174 -33 213 -40Q225 -44 228 -56C231 -82 234.65 -120 234.65 -139 234.65 -157 232 -169 227 -181 223 -197 220 -211 217 -223 212 -242 204 -256 201 -272 194 -301 187 -334 175 -352 165 -367 156 -371 136 -373 104 -378 53 -378.3 0 -378.3Z"/><path  d="M-225 -105Q-230 -79 -228 -51L-224 -12Q-223 0 -212 0H-176Q-166 -1 -165 -10L-161 -66 -173 -108Z"/><path transform="scale(-1 1)" d="M-225 -105Q-230 -79 -228 -51L-224 -12Q-223 0 -212 0H-176Q-166 -1 -165 -10L-161 -66 -173 -108Z"/></clipPath>
+      </defs>
+      <g fill="none" stroke="#6e9db9" stroke-width="1.2">
+        <rect x="-234.65" y="-378.3" width="469.3" height="378.3" stroke-dasharray="6 5"/>
+        <path d="M-258.65 0H-234.65m469.3 0H307" stroke="#496980"/>
+      </g>
+      <text x="223.65" y="-355.3" text-anchor="end" class="dimtext">W·H</text>
+      <g aria-label="Зеркала, не входят в габарит и не заштрихованы">
+        <path fill="url(#mirror)" stroke="#678aa2" stroke-width="1.25" d="M-198 -274q-9 -6 -16 -18 -8 -9 -27 -7 -16 1 -21 8 -5 7 -2 16 4 9 23 10l24 1 17 10z"/><path class="edge" d="M-261 -287q12 -10 36 -7m-28 25 36 3 12 4"/><g transform="scale(-1 1)"><path fill="url(#mirror)" stroke="#678aa2" stroke-width="1.25" d="M-198 -274q-9 -6 -16 -18 -8 -9 -27 -7 -16 1 -21 8 -5 7 -2 16 4 9 23 10l24 1 17 10z"/><path class="edge" d="M-261 -287q12 -10 36 -7m-28 25 36 3 12 4"/></g>
+      </g>
+      <g aria-label="Силуэт спереди">
+        <path fill="url(#tyre)" stroke="#2b4355" stroke-width="1.2" d="M-225 -105Q-230 -79 -228 -51L-224 -12Q-223 0 -212 0H-176Q-166 -1 -165 -10L-161 -66 -173 -108Z"/><path d="M-216 -35q0 17 2 28m7 -23q0 16 1 24m8 -23 1 25m9 -25v24" fill="none" stroke="#4a5d6b" opacity=".55" stroke-width="1.1"/><g transform="scale(-1 1)"><path fill="url(#tyre)" stroke="#2b4355" stroke-width="1.2" d="M-225 -105Q-230 -79 -228 -51L-224 -12Q-223 0 -212 0H-176Q-166 -1 -165 -10L-161 -66 -173 -108Z"/><path d="M-216 -35q0 17 2 28m7 -23q0 16 1 24m8 -23 1 25m9 -25v24" fill="none" stroke="#4a5d6b" opacity=".55" stroke-width="1.1"/></g>
+        <path fill="url(#metal)" class="bodyline" d="M0 -378.3C-53 -378.3 -104 -378 -136 -373 -156 -371 -165 -367 -175 -352 -187 -334 -194 -301 -201 -272 -204 -256 -212 -242 -217 -223 -220 -211 -223 -197 -227 -181 -232 -169 -234.65 -157 -234.65 -139 -234.65 -120 -231 -82 -228 -56Q-225 -44 -213 -40C-174 -33 -107 -31 0 -31 107 -31 174 -33 213 -40Q225 -44 228 -56C231 -82 234.65 -120 234.65 -139 234.65 -157 232 -169 227 -181 223 -197 220 -211 217 -223 212 -242 204 -256 201 -272 194 -301 187 -334 175 -352 165 -367 156 -371 136 -373 104 -378 53 -378.3 0 -378.3Z"/>
+        <path fill="#142a3d" stroke="#87a8c0" stroke-width=".9" d="M-174 -351Q-166 -368 -136 -373C-72 -380 72 -380 136 -373Q166 -368 174 -351L165 -347Q155 -357 138 -360C83 -368 -83 -368 -138 -360Q-155 -357 -165 -347Z"/>
+        <path fill="url(#glass)" stroke="#101f30" stroke-width="1.9" d="M0 -365C-61 -365 -116 -365 -145 -359 -156 -357 -163 -353 -171 -338Q-183 -315 -191 -271Q-102 -269 0 -272 102 -269 191 -271 183 -315 171 -338C163 -353 156 -357 145 -359 116 -365 61 -365 0 -365Z"/>
+        <g clip-path="url(#yaris-glass)"><path d="M-171 -367-118 -367-30 -236H-90ZM-107 -370h16L-6 -244h-18Z" fill="#93c4e6" opacity=".12"/>
+<path d="M48 -357v36q0 12 -12 12H-38q-12 -2 -12 -13v-34" fill="#101f30" opacity=".23"/>
+<path d="M-181 -279q40 -15 76 -16 25 -2 31 16m153 1q8 -20 36 -20 29 1 67 19" fill="none" stroke="#153149" stroke-width="3" opacity=".7"/>
+<path d="M-163 -272q39 -9 114 -7M-19 -271q66 -10 142 -9" fill="none" stroke="#0d2032" stroke-width="2" opacity=".84"/></g>
+        <path fill="url(#shoulder)" d="M-193 -266Q-208 -237 -219 -217L-212 -194Q-221 -177 -229 -164L-230 -97Q-218 -66 -214 -43L-173 -44Q-175 -103 -159 -146L-175 -178Q-176 -211 -193 -266Z"/><g transform="scale(-1 1)"><path fill="url(#shoulder)" d="M-193 -266Q-208 -237 -219 -217L-212 -194Q-221 -177 -229 -164L-230 -97Q-218 -66 -214 -43L-173 -44Q-175 -103 -159 -146L-175 -178Q-176 -211 -193 -266Z"/></g>
+        <path fill="url(#bonnet)" stroke="#315877" stroke-width="1.25" d="M-188 -270C-148 -272 -92 -273 0 -271 92 -273 148 -272 188 -270Q209 -251 218 -224C200 -220 183 -207 167 -194 139 -181 87 -171 0 -170 -87 -171 -139 -181 -167 -194 -183 -207 -200 -220 -218 -224Q-209 -251 -188 -270Z"/>
+        <path class="edge" d="M-192 -271Q-113 -273 -15 -269m-139 3q14 44 59 64l38 13M-228 -162q18 -8 42 -10"/>
+<path class="seam" d="M-188 -264q11 27 47 54l29 18m-97 27q2 11 20 24m-26 83q13 4 26 5"/>
+<path class="bodyline" fill="url(#lens)" d="M-215 -221Q-202 -225 -180 -213C-153 -197 -135 -191 -107 -189L-98 -181Q-113 -171 -142 -174 -166 -176 -191 -183 -208 -187 -215 -221Z"/>
+<path fill="#13283a" d="M-207 -214q13 2 24 11l30 17-11 5q-29 -2 -39 -16z"/>
+<path fill="#77a7c7" opacity=".7" d="m-202 -206 7 3 5 15-6 -4zm10 5 7 4 3 12-6 -3zm10 5 7 4 3 10-7 -3z"/>
+<path class="dr" stroke-width="2.5" d="M-210 -215q3 20 15 26 24 10 53 12l23 -3 13 -7"/>
+<path class="dr" opacity=".56" stroke-width="1" d="M-205 -214q16 5 30 16t34 16"/>
+<path class="trim" d="M-219 -163q17 8 38 7l19 -1-8 9-10 3-4 74q-3 15 -18 15h-17l6 -67-2 -24-9 -11z"/>
+<path fill="#456f8b" d="m-218 -134 24 1-3 4-21 1zm-4 21 24 -1-2 4-22 2z"/>
+<circle cx="-204" cy="-80" r="9.6" fill="#162c40" stroke="#718fa5" stroke-width="1.2"/>
+<circle cx="-204" cy="-80" r="5.1" fill="url(#lens)"/><path class="dr" opacity=".7" stroke-width="1" d="m-208 -82 6 -2"/>
+<path class="edge" d="M-223 -62q13 5 35 5"/><g transform="scale(-1 1)"><path class="edge" d="M-192 -271Q-113 -273 -15 -269m-139 3q14 44 59 64l38 13M-228 -162q18 -8 42 -10"/>
+<path class="seam" d="M-188 -264q11 27 47 54l29 18m-97 27q2 11 20 24m-26 83q13 4 26 5"/>
+<path class="bodyline" fill="url(#lens)" d="M-215 -221Q-202 -225 -180 -213C-153 -197 -135 -191 -107 -189L-98 -181Q-113 -171 -142 -174 -166 -176 -191 -183 -208 -187 -215 -221Z"/>
+<path fill="#13283a" d="M-207 -214q13 2 24 11l30 17-11 5q-29 -2 -39 -16z"/>
+<path fill="#77a7c7" opacity=".7" d="m-202 -206 7 3 5 15-6 -4zm10 5 7 4 3 12-6 -3zm10 5 7 4 3 10-7 -3z"/>
+<path class="dr" stroke-width="2.5" d="M-210 -215q3 20 15 26 24 10 53 12l23 -3 13 -7"/>
+<path class="dr" opacity=".56" stroke-width="1" d="M-205 -214q16 5 30 16t34 16"/>
+<path class="trim" d="M-219 -163q17 8 38 7l19 -1-8 9-10 3-4 74q-3 15 -18 15h-17l6 -67-2 -24-9 -11z"/>
+<path fill="#456f8b" d="m-218 -134 24 1-3 4-21 1zm-4 21 24 -1-2 4-22 2z"/>
+<circle cx="-204" cy="-80" r="9.6" fill="#162c40" stroke="#718fa5" stroke-width="1.2"/>
+<circle cx="-204" cy="-80" r="5.1" fill="url(#lens)"/><path class="dr" opacity=".7" stroke-width="1" d="m-208 -82 6 -2"/>
+<path class="edge" d="M-223 -62q13 5 35 5"/></g>
+        <path class="trim" d="M-108 -189Q-51 -185 -15 -183 0 -188 15 -183 51 -185 108 -189l-9 13Q63 -169 0 -170q-63 1 -99 -6Z"/>
+<path fill="none" stroke="#6892ae" d="M-100 -181Q-48 -175 0 -176t100 -5"/>
+<path d="M-148 -165Q-108 -168 0 -168t148 3l15 11q9 7 12 17l-3 78q-1 12 -14 14Q76 -43 0 -43t-158 -2q-13 -2 -14 -14l-3 -78q3 -10 12 -17Z" class="trim" stroke-width="2"/>
+<path d="M-147 -154Q0 -158 147 -154l15 13-2 79-7 6H-153l-7 -6-2 -79Z" fill="#122433"/>
+<path d="M-147 -151Q0 -156 147 -151l13 12-2 75-7 5H-151l-7 -5-2 -75Z" fill="url(#mesh)"/>
+<path d="M-146 -149v92m292 -92v92M-160 -132q160 -4 320 0M-157 -120q157 -3 314 0M-154 -71h308" fill="none" stroke="#0a1826" stroke-width="4"/>
+<path d="M-137 -142H137M-140 -128H140" fill="none" stroke="#8aa7bb" opacity=".34"/>
+<path d="M-203 -41Q-118 -36 0 -37t203 -4" fill="none" stroke="#5d96bb" stroke-width="2"/>
+<g fill="#102337" stroke="#bfdded" stroke-width="1"><ellipse cy="-181" rx="13" ry="8.5"/><ellipse cy="-181" rx="4.3" ry="7"/><ellipse cy="-183" rx="10" ry="3.5" fill="none"/></g>
+<path d="M119 -143h22v11h-22z" fill="#203c53" stroke="#7397ae" stroke-width=".6"/><path d="M130 -143h11v11h-11z" fill="#446c8e"/><text x="121" y="-134.5" font-size="8.4" font-style="italic" font-weight="800">GR</text>
+      </g>
+      <rect x="-235.65" y="-379.3" width="471.3" height="379.3" fill="url(#hatch)" clip-path="url(#yaris-area)" aria-label="Янтарная штриховка площади A"/>
+      <g>
+        <rect x="-18" y="-339" width="36" height="29" rx="7" fill="#16293a" stroke="#dfab6f" stroke-width="1.15"/>
+        <text x="0" y="-318" class="amber" font-size="19" font-weight="750" text-anchor="middle">A</text>
+      </g>
+      <g fill="none" stroke="#93b9d1" stroke-width="1.15">
+        <path d="M234.65 -378.3H309m-2 0h8M307 0h8M-234.65 2v38m469.3 -38v38" opacity=".68"/>
+        <path d="M-234.65 29H234.65" marker-start="url(#dim-tip)" marker-end="url(#dim-tip)"/>
+        <path d="M311 -378.3V0" marker-start="url(#dim-tip)" marker-end="url(#dim-tip)"/>
+      </g>
+      <rect x="-17" y="17" width="34" height="24" rx="5" fill="#102133"/>
+      <text x="0" y="35" text-anchor="middle" class="dimtext">W</text>
+      <rect x="299" y="-203.15" width="24" height="28" rx="5" fill="#102133"/>
+      <text x="311" y="-183.15" text-anchor="middle" class="dimtext">H</text>
+    </g>
+  </g>
+  <!-- Volkswagen Golf R Mk8: 1789 × 1458 мм, только референс пропорций. Прямоугольник — 0.26 ед. SVG/мм.
+       Заводское фото, передняя часть: https://uploads.vw-mms.de/system/production/images/vwn/035/810/images/f05f4bfb5fac57ccc4509461a6da1e076030e799/DB2021AU00069_web_1600.jpg
+       Дизайн версии 2022: https://media.vw.com/releases/1610
+       Европейские заводские пропорции: https://www.volkswagen-newsroom.com/en/the-volkswagen-r-models-15258/volkswagen-r-models-technical-data-15269 -->
+  <g id="golf" transform="translate(0 623)" role="group" aria-labelledby="golf-title">
+    <rect x="28" y="0" width="944" height="470" rx="17" fill="#102133" stroke="#273e54"/>
+    <path d="M705 32v406" stroke="#294259" stroke-width="1"/>
+    <g transform="translate(729 45)">
+      <text class="eyebrow" y="0">ВАРИАНТ 02</text>
+      <text id="golf-title" y="49" font-size="32" font-weight="680" letter-spacing="-.75">Volkswagen<tspan x="0" dy="35">Golf R Mk8</tspan></text>
+      <text y="113" font-size="16" class="quiet">2022</text>
+      <path d="M0 148h32" stroke="#70afd6" stroke-width="2"/>
+      <text y="178" font-size="15.5" class="quiet"><tspan x="0" >Световая перемычка,</tspan><tspan x="0" dy="23">широкая нижняя решётка</tspan><tspan x="0" dy="23">с горизонтальными</tspan><tspan x="0" dy="23">ламелями.</tspan></text>
+      <rect x="0" y="297" width="201" height="63" rx="8" fill="#13283b" stroke="#30495c"/>
+      <text x="14" y="322" class="amber" font-size="19" font-weight="700">A</text>
+      <text x="41" y="320" font-size="14">Площадь силуэта</text>
+      <text x="41" y="342" font-size="13" class="quiet">На схеме — условно</text>
+    </g>
+    <g transform="translate(345 407)">
+      <defs>
+        <clipPath id="golf-glass"><path d="M0 -366C-58 -366 -119 -366 -151 -360Q-164 -358 -174 -343 -189 -318 -201 -266Q-103 -264 0 -264t201 -2q-12 -52 -27 -77 -10 -15 -23 -17C119 -366 58 -366 0 -366Z"/></clipPath>
+        <clipPath id="golf-area"><path  d="M0 -379.08C-51 -379.08 -107 -378 -142 -374 -162 -372 -171 -366 -181 -350 -192 -333 -201 -300 -209 -267 -215 -249 -220 -232 -225 -209 -230 -191 -232.57 -174 -232.57 -153 -232.57 -119 -230 -81 -224 -57 -220 -43 -215 -37 -195 -36Q-98 -31 0 -31t195 -5c20 -1 25 -7 29 -21 6 -24 8.57 -62 8.57 -96 0 -21 -2.57 -38 -7.57 -56 -5 -23 -10 -40 -16 -58 -8 -33 -17 -66 -28 -83 -10 -16 -19 -22 -39 -24 -35 -4 -91 -5.08 -142 -5.08Z"/><path  d="M-225 -106Q-228 -76 -225 -50l3 36Q-221 -1 -209 0h38q11 -1 12 -12l4 -56-19 -41Z"/><path transform="scale(-1 1)" d="M-225 -106Q-228 -76 -225 -50l3 36Q-221 -1 -209 0h38q11 -1 12 -12l4 -56-19 -41Z"/></clipPath>
+      </defs>
+      <g fill="none" stroke="#6e9db9" stroke-width="1.2">
+        <rect x="-232.57" y="-379.08" width="465.14" height="379.08" stroke-dasharray="6 5"/>
+        <path d="M-256.57 0H-232.57m465.14 0H307" stroke="#496980"/>
+      </g>
+      <text x="221.57" y="-356.08" text-anchor="end" class="dimtext">W·H</text>
+      <g aria-label="Зеркала, не входят в габарит и не заштрихованы">
+        <path fill="url(#mirror)" stroke="#678aa2" stroke-width="1.25" d="M-207 -268q-11 -7 -16 -14 -5 -7 -21 -8 -15 -2 -23 5 -6 5 -4 13 1 11 15 13l31 2 17 10z"/><path class="edge" d="M-268 -280q13 -9 36 -4m-33 20 33 4 13 5"/><g transform="scale(-1 1)"><path fill="url(#mirror)" stroke="#678aa2" stroke-width="1.25" d="M-207 -268q-11 -7 -16 -14 -5 -7 -21 -8 -15 -2 -23 5 -6 5 -4 13 1 11 15 13l31 2 17 10z"/><path class="edge" d="M-268 -280q13 -9 36 -4m-33 20 33 4 13 5"/></g>
+      </g>
+      <g aria-label="Силуэт спереди">
+        <path fill="url(#tyre)" stroke="#2b4355" stroke-width="1.2" d="M-225 -106Q-228 -76 -225 -50l3 36Q-221 -1 -209 0h38q11 -1 12 -12l4 -56-19 -41Z"/><path d="M-214 -35q0 17 2 28m7 -23q0 16 1 24m8 -23 1 25m9 -25v24" fill="none" stroke="#4a5d6b" opacity=".55" stroke-width="1.1"/><g transform="scale(-1 1)"><path fill="url(#tyre)" stroke="#2b4355" stroke-width="1.2" d="M-225 -106Q-228 -76 -225 -50l3 36Q-221 -1 -209 0h38q11 -1 12 -12l4 -56-19 -41Z"/><path d="M-214 -35q0 17 2 28m7 -23q0 16 1 24m8 -23 1 25m9 -25v24" fill="none" stroke="#4a5d6b" opacity=".55" stroke-width="1.1"/></g>
+        <path fill="url(#metal)" class="bodyline" d="M0 -379.08C-51 -379.08 -107 -378 -142 -374 -162 -372 -171 -366 -181 -350 -192 -333 -201 -300 -209 -267 -215 -249 -220 -232 -225 -209 -230 -191 -232.57 -174 -232.57 -153 -232.57 -119 -230 -81 -224 -57 -220 -43 -215 -37 -195 -36Q-98 -31 0 -31t195 -5c20 -1 25 -7 29 -21 6 -24 8.57 -62 8.57 -96 0 -21 -2.57 -38 -7.57 -56 -5 -23 -10 -40 -16 -58 -8 -33 -17 -66 -28 -83 -10 -16 -19 -22 -39 -24 -35 -4 -91 -5.08 -142 -5.08Z"/>
+        <path fill="#346487" stroke="#87a8c0" stroke-width=".9" d="M-179 -352q10 -18 37 -22c82 -6.5 202 -6.5 284 0q27 4 37 22l-8 5q-11 -11 -28 -13c-67 -6 -219 -6 -286 0q-17 2 -28 13Z"/>
+        <path fill="url(#glass)" stroke="#101f30" stroke-width="1.9" d="M0 -366C-58 -366 -119 -366 -151 -360Q-164 -358 -174 -343 -189 -318 -201 -266Q-103 -264 0 -264t201 -2q-12 -52 -27 -77 -10 -15 -23 -17C119 -366 58 -366 0 -366Z"/>
+        <g clip-path="url(#golf-glass)"><path d="M-171 -367-118 -367-30 -236H-90ZM-107 -370h16L-6 -244h-18Z" fill="#93c4e6" opacity=".12"/>
+<path d="M48 -357v36q0 12 -12 12H-38q-12 -2 -12 -13v-34" fill="#101f30" opacity=".23"/>
+<path d="M-181 -279q40 -15 76 -16 25 -2 31 16m153 1q8 -20 36 -20 29 1 67 19" fill="none" stroke="#153149" stroke-width="3" opacity=".7"/>
+<path d="M-163 -272q39 -9 114 -7M-19 -271q66 -10 142 -9" fill="none" stroke="#0d2032" stroke-width="2" opacity=".84"/></g>
+        <path fill="url(#shoulder)" d="M-198 -265q-13 12 -26 56l10 18 -15 30q-5 80 10 112l40 6q12 -76 24 -105l-32 -54Z"/><g transform="scale(-1 1)"><path fill="url(#shoulder)" d="M-198 -265q-13 12 -26 56l10 18 -15 30q-5 80 10 112l40 6q12 -76 24 -105l-32 -54Z"/></g>
+        <path fill="url(#bonnet)" stroke="#315877" stroke-width="1.25" d="M-201 -265Q-101 -266 0 -265t201 0q15 24 24 57l-14 16C161 -194 117 -182 84 -181H-84c-33 -1 -77 -13 -127 -11l-14 -16q9 -33 24 -57Z"/>
+        <path class="edge" d="M-200 -266Q-105 -267 -14 -264m-157 8q21 22 42 46l22 14M-225 -164q19 -8 48 -11"/>
+<path class="seam" d="M-168 -254q21 23 43 48l19 11M-225 -150l22 5"/>
+<path class="bodyline" fill="url(#lens)" d="M-222 -206q10 -1 25 4 27 8 61 12l18 1 5 9q-17 8 -34 9l-51 -3q-12 -1 -18 -11z"/>
+<path fill="#13283a" d="M-215 -200q23 7 42 10l49 7-6 7q-17 5 -37 2l-32 -3q-10 -3 -12 -9z"/>
+<path class="dr" stroke-width="2.3" d="M-216 -202q37 11 94 17"/>
+<path class="dr" stroke-width="1.7" d="M-207 -194l4 10q8 6 22 5l7 -4m4 -6 4 8q9 5 23 4l10 -4"/>
+<path fill="#6c9ebd" opacity=".8" d="m-197 -193 13 4v5l-12 -1zm38 7 14 2v3l-12 1z"/>
+<path class="trim" d="M-219 -148l27 2 23 13-16 68q-19 4 -34 5-7 -15 -7 -38z"/>
+<path d="M-224 -111q17 2 42 3l-2 5q-20 1 -40 -1zm2 15 37 2-2 4h-34zm2 13h31l-2 4h-27z" fill="#375c77"/>
+<path d="M-230 -151q10 -3 22 1 12 3 21 15l16 21-7 12q-19 -22 -36 -34l-14 -4zM-222 -65q19 1 42 -10l11 8 -5 14q-30 5 -45 -1z" fill="url(#shoulder)" stroke="#638daa" stroke-width="1.2"/>
+<path class="edge" d="M-224 -148q17 -1 32 14m-29 70q22 -1 31 -6"/><g transform="scale(-1 1)"><path class="edge" d="M-200 -266Q-105 -267 -14 -264m-157 8q21 22 42 46l22 14M-225 -164q19 -8 48 -11"/>
+<path class="seam" d="M-168 -254q21 23 43 48l19 11M-225 -150l22 5"/>
+<path class="bodyline" fill="url(#lens)" d="M-222 -206q10 -1 25 4 27 8 61 12l18 1 5 9q-17 8 -34 9l-51 -3q-12 -1 -18 -11z"/>
+<path fill="#13283a" d="M-215 -200q23 7 42 10l49 7-6 7q-17 5 -37 2l-32 -3q-10 -3 -12 -9z"/>
+<path class="dr" stroke-width="2.3" d="M-216 -202q37 11 94 17"/>
+<path class="dr" stroke-width="1.7" d="M-207 -194l4 10q8 6 22 5l7 -4m4 -6 4 8q9 5 23 4l10 -4"/>
+<path fill="#6c9ebd" opacity=".8" d="m-197 -193 13 4v5l-12 -1zm38 7 14 2v3l-12 1z"/>
+<path class="trim" d="M-219 -148l27 2 23 13-16 68q-19 4 -34 5-7 -15 -7 -38z"/>
+<path d="M-224 -111q17 2 42 3l-2 5q-20 1 -40 -1zm2 15 37 2-2 4h-34zm2 13h31l-2 4h-27z" fill="#375c77"/>
+<path d="M-230 -151q10 -3 22 1 12 3 21 15l16 21-7 12q-19 -22 -36 -34l-14 -4zM-222 -65q19 1 42 -10l11 8 -5 14q-30 5 -45 -1z" fill="url(#shoulder)" stroke="#638daa" stroke-width="1.2"/>
+<path class="edge" d="M-224 -148q17 -1 32 14m-29 70q22 -1 31 -6"/></g>
+        <path class="trim" d="M-136 -191Q-66 -184 0 -184t136 -7l-6 13Q70 -165 0 -165t-130 -13Z"/>
+<path fill="none" stroke="#49a4e1" stroke-width="2" d="M-214 -205Q-117 -182 0 -185t214 -20"/>
+<path class="dr" stroke-width="2.4" d="M-216 -202Q-117 -178 0 -181t216 -21"/>
+<path class="trim" d="M-172 -138Q-124 -145 0 -145t172 7l13 17-11 60-10 10Q83 -46 0 -46t-164 -5l-10 -10-11 -60Z"/>
+<path d="M-171 -130Q0 -139 171 -130M-175 -118q175 -5 350 0M-175 -103q175 -4 350 0M-172 -89h344M-168 -74h336M-163 -60q163 4 326 0" fill="none" stroke="#52728c" stroke-width="2.1" opacity=".77"/>
+<path d="M-87 -133v77m174 -77v77M-29 -132v74m58 -74v74" fill="none" stroke="#29475e" stroke-width="1.4"/>
+<path d="M-216 -48Q-153 -38 0 -38t216 -10" fill="none" stroke="#507590" stroke-width="2"/>
+<g stroke="#afd2e7" fill="none"><circle cy="-182" r="11.4" fill="#163651" stroke-width="1.35"/><path d="m-6 -188 6 7 6 -7m-13 6 4 6 3 -5 3 5 4 -6" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="70" y="-174" font-size="10" font-style="italic" font-weight="800">R</text>
+      </g>
+      <rect x="-233.57" y="-380.08" width="467.14" height="380.08" fill="url(#hatch)" clip-path="url(#golf-area)" aria-label="Янтарная штриховка площади A"/>
+      <g>
+        <rect x="-18" y="-339" width="36" height="29" rx="7" fill="#16293a" stroke="#dfab6f" stroke-width="1.15"/>
+        <text x="0" y="-318" class="amber" font-size="19" font-weight="750" text-anchor="middle">A</text>
+      </g>
+      <g fill="none" stroke="#93b9d1" stroke-width="1.15">
+        <path d="M232.57 -379.08H309m-2 0h8M307 0h8M-232.57 2v38m465.14 -38v38" opacity=".68"/>
+        <path d="M-232.57 29H232.57" marker-start="url(#dim-tip)" marker-end="url(#dim-tip)"/>
+        <path d="M311 -379.08V0" marker-start="url(#dim-tip)" marker-end="url(#dim-tip)"/>
+      </g>
+      <rect x="-17" y="17" width="34" height="24" rx="5" fill="#102133"/>
+      <text x="0" y="35" text-anchor="middle" class="dimtext">W</text>
+      <rect x="299" y="-203.54" width="24" height="28" rx="5" fill="#102133"/>
+      <text x="311" y="-183.54" text-anchor="middle" class="dimtext">H</text>
+    </g>
+  </g>
+  <!-- Honda Civic Type R FL5: 1890 × 1405 мм, только референс пропорций. Прямоугольник — 0.26 ед. SVG/мм.
+       Заводское фото анфас: https://hondanews.eu/image/cars/low/430083/1_1/5?v=2
+       Пресс-кит 2023: https://hondanews.eu/eu/en/cars/media/pressreleases/429984/2023-honda-civic-type-r
+       Заводские пропорции FL5: https://www.honda.co.jp/CIVICTYPE-R/common/pdf/civictype-r_spec_list.pdf -->
+  <g id="civic" transform="translate(0 1111)" role="group" aria-labelledby="civic-title">
+    <rect x="28" y="0" width="944" height="470" rx="17" fill="#102133" stroke="#273e54"/>
+    <path d="M705 32v406" stroke="#294259" stroke-width="1"/>
+    <g transform="translate(729 45)">
+      <text class="eyebrow" y="0">ВАРИАНТ 03</text>
+      <text id="civic-title" y="49" font-size="32" font-weight="680" letter-spacing="-.75">Honda Civic<tspan x="0" dy="35">Type R FL5</tspan></text>
+      <text y="113" font-size="16" class="quiet">2023</text>
+      <path d="M0 148h32" stroke="#70afd6" stroke-width="2"/>
+      <text y="178" font-size="15.5" class="quiet"><tspan x="0" >Узкие фары, сотовая</tspan><tspan x="0" dy="23">решётка, прорезь</tspan><tspan x="0" dy="23">в капоте и боковые</tspan><tspan x="0" dy="23">воздушные каналы.</tspan></text>
+      <rect x="0" y="297" width="201" height="63" rx="8" fill="#13283b" stroke="#30495c"/>
+      <text x="14" y="322" class="amber" font-size="19" font-weight="700">A</text>
+      <text x="41" y="320" font-size="14">Площадь силуэта</text>
+      <text x="41" y="342" font-size="13" class="quiet">На схеме — условно</text>
+    </g>
+    <g transform="translate(345 407)">
+      <defs>
+        <clipPath id="civic-glass"><path d="M0 -351C-58 -351 -122 -350 -154 -345q-15 2 -25 24 -12 23 -25 72 104 3 204 2t204 -2q-13 -49 -25 -72 -10 -22 -25 -24C122 -350 58 -351 0 -351Z"/></clipPath>
+        <clipPath id="civic-area"><path  d="M0 -365.3C-53 -365.3 -111 -364 -145 -359 -166 -356 -176 -351 -186 -330 -194 -313 -204 -284 -212 -250 -225 -234 -233 -216 -238 -193 -243 -175 -245.7 -153 -245.7 -135 -245.7 -104 -243 -76 -238 -56 -235 -45 -230 -39 -216 -37 -155 -30 -91 -30 0 -30S155 -30 216 -37q19 -2 22 -19c5 -20 7.7 -48 7.7 -79 0 -18 -2.7 -40 -7.7 -58 -5 -23 -13 -41 -26 -57 -8 -34 -18 -63 -26 -80 -10 -21 -20 -26 -41 -29 -34 -5 -92 -6.3 -145 -6.3Z"/><path  d="M-239 -98q-5 24 -3 44l4 42q1 12 13 12h45q12 -1 13 -12l5 -60-15 -28Z"/><path transform="scale(-1 1)" d="M-239 -98q-5 24 -3 44l4 42q1 12 13 12h45q12 -1 13 -12l5 -60-15 -28Z"/></clipPath>
+      </defs>
+      <g fill="none" stroke="#6e9db9" stroke-width="1.2">
+        <rect x="-245.7" y="-365.3" width="491.4" height="365.3" stroke-dasharray="6 5"/>
+        <path d="M-269.7 0H-245.7m491.4 0H307" stroke="#496980"/>
+      </g>
+      <text x="234.7" y="-342.3" text-anchor="end" class="dimtext">W·H</text>
+      <g aria-label="Зеркала, не входят в габарит и не заштрихованы">
+        <path fill="url(#mirror)" stroke="#678aa2" stroke-width="1.25" d="M-209 -253q-13 -6 -21 -20 -7 -12 -24 -11 -19 0 -29 11 -7 8 -3 16 4 9 23 11l30 1 16 11z"/><path class="edge" d="M-281 -267q14 -11 36 -11m-30 27 36 4 13 4"/><g transform="scale(-1 1)"><path fill="url(#mirror)" stroke="#678aa2" stroke-width="1.25" d="M-209 -253q-13 -6 -21 -20 -7 -12 -24 -11 -19 0 -29 11 -7 8 -3 16 4 9 23 11l30 1 16 11z"/><path class="edge" d="M-281 -267q14 -11 36 -11m-30 27 36 4 13 4"/></g>
+      </g>
+      <g aria-label="Силуэт спереди">
+        <path fill="url(#tyre)" stroke="#2b4355" stroke-width="1.2" d="M-239 -98q-5 24 -3 44l4 42q1 12 13 12h45q12 -1 13 -12l5 -60-15 -28Z"/><path d="M-227 -35q0 17 2 28m7 -23q0 16 1 24m8 -23 1 25m9 -25v24" fill="none" stroke="#4a5d6b" opacity=".55" stroke-width="1.1"/><g transform="scale(-1 1)"><path fill="url(#tyre)" stroke="#2b4355" stroke-width="1.2" d="M-239 -98q-5 24 -3 44l4 42q1 12 13 12h45q12 -1 13 -12l5 -60-15 -28Z"/><path d="M-227 -35q0 17 2 28m7 -23q0 16 1 24m8 -23 1 25m9 -25v24" fill="none" stroke="#4a5d6b" opacity=".55" stroke-width="1.1"/></g>
+        <path fill="url(#metal)" class="bodyline" d="M0 -365.3C-53 -365.3 -111 -364 -145 -359 -166 -356 -176 -351 -186 -330 -194 -313 -204 -284 -212 -250 -225 -234 -233 -216 -238 -193 -243 -175 -245.7 -153 -245.7 -135 -245.7 -104 -243 -76 -238 -56 -235 -45 -230 -39 -216 -37 -155 -30 -91 -30 0 -30S155 -30 216 -37q19 -2 22 -19c5 -20 7.7 -48 7.7 -79 0 -18 -2.7 -40 -7.7 -58 -5 -23 -13 -41 -26 -57 -8 -34 -18 -63 -26 -80 -10 -21 -20 -26 -41 -29 -34 -5 -92 -6.3 -145 -6.3Z"/>
+        <path fill="#3e759a" stroke="#87a8c0" stroke-width=".9" d="M-185 -331q9 -21 29 -26c61 -10 251 -10 312 0q20 5 29 26l-8 7q-8 -15 -25 -19c-68 -9 -236 -9 -304 0q-17 4 -25 19Z"/>
+        <path fill="url(#glass)" stroke="#101f30" stroke-width="1.9" d="M0 -351C-58 -351 -122 -350 -154 -345q-15 2 -25 24 -12 23 -25 72 104 3 204 2t204 -2q-13 -49 -25 -72 -10 -22 -25 -24C122 -350 58 -351 0 -351Z"/>
+        <g clip-path="url(#civic-glass)"><path d="M-171 -367-118 -367-30 -236H-90ZM-107 -370h16L-6 -244h-18Z" fill="#93c4e6" opacity=".12"/>
+<path d="M48 -357v36q0 12 -12 12H-38q-12 -2 -12 -13v-34" fill="#101f30" opacity=".23"/>
+<path d="M-181 -279q40 -15 76 -16 25 -2 31 16m153 1q8 -20 36 -20 29 1 67 19" fill="none" stroke="#153149" stroke-width="3" opacity=".7"/>
+<path d="M-163 -272q39 -9 114 -7M-19 -271q66 -10 142 -9" fill="none" stroke="#0d2032" stroke-width="2" opacity=".84"/></g>
+        <path fill="url(#shoulder)" d="M-209 -247q-20 23 -29 55 -9 36 -6 68 2 50 12 72l40 6q16 -13 26 -41l5 -59-24 -49Z"/><g transform="scale(-1 1)"><path fill="url(#shoulder)" d="M-209 -247q-20 23 -29 55 -9 36 -6 68 2 50 12 72l40 6q16 -13 26 -41l5 -59-24 -49Z"/></g>
+        <path fill="url(#bonnet)" stroke="#315877" stroke-width="1.25" d="M-205 -248q85 -1 205 0t205 0q15 19 29 46l-17 7C147 -194 104 -176 0 -176s-147 -18 -217 -19l-17 -7q14 -27 29 -46Z"/>
+        <path class="edge" d="M-206 -250Q-112 -246 -31 -248m-142 6q14 35 48 47m-107 22q20 -9 43 -9"/>
+<path class="seam" d="M-175 -242q12 32 48 47m-103 -19q9 7 28 8m-23 142q11 6 36 4"/>
+<path class="bodyline" fill="url(#lens)" d="M-233 -194q2 -9 11 -11 44 2 90 10 22 4 33 16l-12 9q-21 7 -57 4l-49 -7q-12 -2 -16 -12z"/>
+<path fill="#13283a" d="M-224 -196q25 2 58 7 31 4 55 11l-8 6q-23 3 -48 2l-48 -7q-9 -2 -10 -8z"/>
+<path class="dr" stroke-width="2.3" d="M-226 -180v-13q0 -6 8 -6 37 2 86 12l18 5"/>
+<path fill="#79a7c3" opacity=".8" d="m-215 -192 9 1 1 10-9 -1zm15 1 11 2 1 10-11 -1zm19 4 12 2 1 8-11 -1zm20 4 13 2 3 6-14 -1z"/>
+<path class="trim" d="M-214 -143q6 -5 10 0l-2 64q2 11 15 13l38 1-3 13-38 -1q-25 -1 -26 -16l1 -63q1 -7 5 -11Z"/>
+<path fill="url(#shoulder)" stroke="#5d88a7" stroke-width="1.2" d="M-205 -144q24 -12 51 -2l17 12-22 60-29 7q-14 3 -17 -11z"/>
+<path class="edge" d="M-215 -139l-2 67q0 12 24 15l28 1m-56 -6q-9 -7 -10 -26"/><g transform="scale(-1 1)"><path class="edge" d="M-206 -250Q-112 -246 -31 -248m-142 6q14 35 48 47m-107 22q20 -9 43 -9"/>
+<path class="seam" d="M-175 -242q12 32 48 47m-103 -19q9 7 28 8m-23 142q11 6 36 4"/>
+<path class="bodyline" fill="url(#lens)" d="M-233 -194q2 -9 11 -11 44 2 90 10 22 4 33 16l-12 9q-21 7 -57 4l-49 -7q-12 -2 -16 -12z"/>
+<path fill="#13283a" d="M-224 -196q25 2 58 7 31 4 55 11l-8 6q-23 3 -48 2l-48 -7q-9 -2 -10 -8z"/>
+<path class="dr" stroke-width="2.3" d="M-226 -180v-13q0 -6 8 -6 37 2 86 12l18 5"/>
+<path fill="#79a7c3" opacity=".8" d="m-215 -192 9 1 1 10-9 -1zm15 1 11 2 1 10-11 -1zm19 4 12 2 1 8-11 -1zm20 4 13 2 3 6-14 -1z"/>
+<path class="trim" d="M-214 -143q6 -5 10 0l-2 64q2 11 15 13l38 1-3 13-38 -1q-25 -1 -26 -16l1 -63q1 -7 5 -11Z"/>
+<path fill="url(#shoulder)" stroke="#5d88a7" stroke-width="1.2" d="M-205 -144q24 -12 51 -2l17 12-22 60-29 7q-14 3 -17 -11z"/>
+<path class="edge" d="M-215 -139l-2 67q0 12 24 15l28 1m-56 -6q-9 -7 -10 -26"/></g>
+        <path d="M-83 -227q40 -7 83 -7t83 7l-21 4H-62Z" fill="#1e405b"/>
+<path d="M-68 -227Q0 -232 68 -227l-13 3H-55Z" fill="#0c2234"/>
+<path d="M-123 -188q42 3 67 5 56 5 112 0 25 -2 67 -5l-13 16q-26 20 -64 25h-92q-38 -5 -64 -25Z" class="trim"/>
+<path d="M-120 -186q87 10 120 8t120 -8l-11 13q-27 21 -67 24h-84q-40 -3 -67 -24Z" fill="url(#fine-mesh)"/>
+<path class="trim" d="M-130 -133Q-107 -141 0 -141t130 8q9 3 14 14l25 56-10 13Q75 -46 0 -46t-159 -4l-10 -13 25 -56q5 -11 14 -14Z"/>
+<path d="M-130 -128Q-91 -136 0 -135t130 7l9 12 22 55Q83 -54 0 -55t-161 -6l22 -55Z" fill="url(#fine-mesh)"/>
+<path d="M-160 -59q65 7 160 6t160 -6" class="edge"/>
+<path d="M-219 -43Q-122 -35 0 -36t219 -7" fill="none" stroke="#648da8" stroke-width="2"/>
+<rect x="-11" y="-181" width="22" height="18" rx="3.5" fill="#284968" stroke="#b6d2e6" stroke-width="1"/>
+<path fill="#d2e7f2" d="M-7 -178h4l1 5h4l1 -5h4l-2 12H2v-5h-4v5h-3Z"/>
+<text x="64" y="-163" font-size="10" font-style="italic" font-weight="800">R</text>
+      </g>
+      <rect x="-246.7" y="-366.3" width="493.4" height="366.3" fill="url(#hatch)" clip-path="url(#civic-area)" aria-label="Янтарная штриховка площади A"/>
+      <g>
+        <rect x="-18" y="-326" width="36" height="29" rx="7" fill="#16293a" stroke="#dfab6f" stroke-width="1.15"/>
+        <text x="0" y="-305" class="amber" font-size="19" font-weight="750" text-anchor="middle">A</text>
+      </g>
+      <g fill="none" stroke="#93b9d1" stroke-width="1.15">
+        <path d="M245.7 -365.3H309m-2 0h8M307 0h8M-245.7 2v38m491.4 -38v38" opacity=".68"/>
+        <path d="M-245.7 29H245.7" marker-start="url(#dim-tip)" marker-end="url(#dim-tip)"/>
+        <path d="M311 -365.3V0" marker-start="url(#dim-tip)" marker-end="url(#dim-tip)"/>
+      </g>
+      <rect x="-17" y="17" width="34" height="24" rx="5" fill="#102133"/>
+      <text x="0" y="35" text-anchor="middle" class="dimtext">W</text>
+      <rect x="299" y="-196.65" width="24" height="28" rx="5" fill="#102133"/>
+      <text x="311" y="-176.65" text-anchor="middle" class="dimtext">H</text>
+    </g>
+  </g>
+  <path d="M31 1602H969" stroke="#2d475b"/>
+  <text x="32" y="1624" class="quiet" font-size="14"><tspan fill="#d5e7f4" font-weight="650">W</tspan> — ширина кузова без зеркал · <tspan fill="#d5e7f4" font-weight="650">H</tspan> — высота от дороги · Просвет под днищем и зеркала не заштрихованы.</text>
+  <text x="32" y="1645" class="quiet" font-size="13">Силуэты схематичны. Заводские референсы и размеры для пропорций — в комментариях SVG.</text>
+</svg>

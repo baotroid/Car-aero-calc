@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "notes": [
+    "Sources are manufacturer documents. The SEAT UK brochure is a manufacturer publication hosted by a third-party archive. docs.cd and docs.geometry identify the specific sources; docs.powertrain defaults to docs.cd when omitted, and docs.context contains supplementary URLs.",
+    "year is the model year where explicitly given; otherwise it is the launch or specification year (see yearBasis). family groups related models across generations and trims for leave-family-out evaluation.",
+    "Dimensions are in metres, using factory metric values when published (otherwise 1 in = 0.0254 m, rounded to the nearest millimetre). Width excludes mirrors where the source distinguishes the two widths. Ground clearance follows each manufacturer's definition.",
+    "powerKw is the rated engine/motor output, or combined system output for hybrids. Where needed, US mechanical hp is converted at 0.7456998716 kW/hp, rounded to 0.1 kW.",
+    "Cd is the published dimensionless coefficient, not CdA. cdScope distinguishes an individual named version from values published for a vehicle range or a body style. The manufacturers do not necessarily publish the tested wheels, load, cooling shutter state or wind-tunnel method; do not treat rows as matched-condition experiments. Ford launch data are preliminary and can be filtered out via cdStatus.",
+    "Null means not independently established for the entry. No validated side-profile angles are supplied; published off-road approach, departure and breakover angles are not substitutes."
+  ],
+  "vehicles": [
+    {
+      "id": "toyota-gr-yaris-gen1-2020-gb", "family": "toyota-yaris", "brand": "Toyota", "model": "GR Yaris", "generation": "Gen 1 (launch version)", "year": 2020, "yearBasis": "launch", "market": "GB", "variant": "1.6 Turbo GR-FOUR 6MT", "bodyType": "hatchback",
+      "powertrain": "ICE", "fuel": "gasoline", "powerKw": 192,
+      "widthM": 1.805, "heightM": 1.455, "lengthM": 3.995, "wheelbaseM": 2.560, "clearanceM": 0.124,
+      "cd": 0.352, "cdScope": "version", "cdStatus": "published", "windscreenDeg": null, "rearSlopeDeg": null,
+      "docs": {"cd": "https://media.toyota.co.uk/wp-content/uploads/sites/5/2021/03/1605890857201029MGRYarisTechSpec.pdf", "geometry": "https://media.toyota.co.uk/wp-content/uploads/sites/5/2021/03/1605890857201029MGRYarisTechSpec.pdf", "powertrain": "https://media.toyota.co.uk/wp-content/uploads/sites/5/2021/03/1605890857201029MGRYarisTechSpec.pdf", "context": ["https://media.toyota.co.uk/wp-content/uploads/sites/5/2021/03/1605890847201029MGRYarisFullRelease.pdf", "https://www.toyota.co.uk/content/dam/toyota/nmsc/united-kingdom/brochure-archive/gr-yaris/gr-yaris-mar-22.pdf"]},
+      "sourceNote": "Toyota GB ref. 201029M, November 2020 press release; technical specification, ENGINE and EXTERIOR DIMENSIONS. March 2022 UK brochure, SPECIFICATIONS / PERFORMANCE, repeats Cd for the 192 kW version; not a separate sample. The press sheet does not assign the Cd to a specific optional pack."
+    },
+    {
+      "id": "toyota-yaris-hybrid-gen3-2014-europe", "family": "toyota-yaris", "brand": "Toyota", "model": "Yaris Hybrid", "generation": "Gen 3 (pre-facelift)", "year": 2014, "yearBasis": "specification", "market": "Europe", "variant": "1.5 Hybrid 100 DIN hp", "bodyType": "hatchback",
+      "powertrain": "HEV", "fuel": "gasoline", "powerKw": 74,
+      "widthM": 1.695, "heightM": 1.510, "lengthM": 3.905, "wheelbaseM": 2.510, "clearanceM": null,
+      "cd": 0.286, "cdScope": "version", "cdStatus": "published", "windscreenDeg": null, "rearSlopeDeg": null,
+      "docs": {"cd": "https://newsroom.toyota.eu/2019-2014-toyota-geneva-motor-show-yaris-hybrid---an-ongoing-revolution-in-the-b-segment/", "geometry": "https://newsroom.toyota.eu/2019-2014-toyota-geneva-motor-show-yaris-hybrid---an-ongoing-revolution-in-the-b-segment/", "context": ["https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/Yaris-Hybrid-archive-press-pack.pdf"]},
+      "sourceNote": "Toyota Europe, March 2014 Geneva press release, Yaris Hybrid table: Hybrid powertrain and Main dimensions & capacities; UK archive press pack identifies the generation."
+    },
+    {
+      "id": "toyota-yaris-hybrid-gen4-2022-gb", "family": "toyota-yaris", "brand": "Toyota", "model": "Yaris Hybrid", "generation": "Gen 4", "year": 2022, "yearBasis": "specification", "market": "GB", "variant": "1.5 Hybrid 116 DIN hp", "bodyType": "hatchback",
+      "powertrain": "HEV", "fuel": "gasoline", "powerKw": 85,
+      "widthM": 1.745, "heightM": 1.500, "lengthM": 3.940, "wheelbaseM": 2.560, "clearanceM": null,
+      "cd": 0.31, "cdScope": "range", "cdStatus": "published", "windscreenDeg": null, "rearSlopeDeg": null,
+      "docs": {"cd": "https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/220208M-Yaris-Tech-Spec.pdf", "geometry": "https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/220208M-Yaris-Tech-Spec.pdf", "context": ["https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/230120M-Yaris-Press-Pack.pdf"]},
+      "sourceNote": "Toyota GB ref. 220208M: POWERTRAIN and EXTERIOR DIMENSIONS; shared Cd for the trims covered by this spec sheet. This is not the GR Yaris."
+    },
+    {
+      "id": "vw-golf-mk7-2019-us-14t", "family": "vw-golf", "brand": "Volkswagen", "model": "Golf", "generation": "Mk7 (facelift)", "year": 2019, "yearBasis": "model", "market": "US", "variant": "1.4 TSI", "bodyType": "hatchback",
+      "powertrain": "ICE", "fuel": "gasoline", "powerKw": 109.6,
+      "widthM": 1.799, "heightM": 1.477, "lengthM": 4.258, "wheelbaseM": 2.637, "clearanceM": 0.137,
+      "cd": 0.29, "cdScope": "version", "cdStatus": "published", "windscreenDeg": null, "rearSlopeDeg": null,
+      "docs": {"cd": "https://media.vw.com/assets/documents/original/9069-2019GolfTechSpecsFinal.pdf", "geometry": "https://media.vw.com/assets/documents/original/9069-2019GolfTechSpecsFinal.pdf", "context": ["https://media.vw.com/press-kits/2019-golf-press-kit"]},
+      "sourceNote": "VW of America, 2019 Golf Technical Specifications: ENGINE (147 SAE hp), BODY, CHASSIS AND SUSPENSION, DIMENSIONS."
+    },
+    {
+      "id": "vw-golf-gti-mk7-2019-us", "family": "vw-golf", "brand": "Volkswagen", "model": "Golf GTI", "generation": "Mk7 (facelift)", "year": 2019, "yearBasis": "model", "market": "US", "variant": "2.0 TSI", "bodyType": "hatchback",
+      "powertrain": "ICE", "fuel": "gasoline", "powerKw": 170.0,
+      "widthM": 1.799, "heightM": 1.467, "lengthM": 4.268, "wheelbaseM": 2.631, "clearanceM": 0.129,
+      "cd": 0.31, "cdScope": "version", "cdStatus": "published", "windscreenDeg": null, "rearSlopeDeg": null,
+      "docs": {"cd": "https://media.vw.com/assets/documents/original/9427-2019GolfGTITechSpecsFinal.pdf", "geometry": "https://media.vw.com/assets/documents/original/9427-2019GolfGTITechSpecsFinal.pdf", "context": ["https://media.vw.com/press-kits/2019-golf-gti-press-kit"]},
+      "sourceNote": "VW of America, 2019 Golf GTI Technical Specifications: ENGINE (228 hp with premium gasoline), BODY, CHASSIS AND SUSPENSION, DIMENSIONS."
+    },
+    {
+      "id": "vw-golf-r-mk7-2019-us", "family": "vw-golf", "brand": "Volkswagen", "model": "Golf R", "generation": "Mk7 (facelift)", "year": 2019, "yearBasis": "model", "market": "US", "variant": "2.0 TSI 4Motion", "bodyType": "hatchback",
+      "powertrain": "ICE", "fuel": "gasoline", "powerKw": 214.8,
+      "widthM": 1.799, "heightM": 1.436, "lengthM": 4.276, "wheelbaseM": 2.630, "clearanceM": 0.122,
+      "cd": 0.32, "cdScope": "version", "cdStatus": "published", "windscreenDeg": null, "rearSlopeDeg": null,
+      "docs": {"cd": "https://media.vw.com/assets/documents/original/9073-2019GolfRTechSpecsFINAL.pdf", "geometry": "https://media.vw.com/assets/documents/original/9073-2019GolfRTechSpecsFINAL.pdf", "context": ["https://media.vw.com/press-kits/2019-golf-r-press-kit"]},
+      "sourceNote": "VW of America, 2019 Golf R Technical Specifications: ENGINE (288 SAE hp), BODY, CHASSIS AND SUSPENSION, DIMENSIONS."
+    },
+    {
+      "id": "vw-golf-gti-mk8-2022-us", "family": "vw-golf", "brand": "Volkswagen", "model": "Golf GTI", "generation": "Mk8", "year": 2022, "yearBasis": "model", "market": "US", "variant": "2.0 TSI", "bodyType": "hatchback",
+      "powertrain": "ICE", "fuel": "gasoline", "powerKw": 179.7,
+      "widthM": 1.789, "heightM": 1.464, "lengthM": 4.287, "wheelbaseM": 2.631, "clearanceM": 0.119,
+      "cd": 0.31, "cdScope": "version", "cdStatus": "published", "windscreenDeg": null, "rearSlopeDeg": null,
+      "docs": {"cd": "https://media.vw.com/assets/documents/original/14657-2022GolfGTITechnicalSpecsFinalv2.pdf", "geometry": "https://media.vw.com/assets/documents/original/14657-2022GolfGTITechnicalSpecsFinalv2.pdf", "context": ["https://media.vw.com/press-kits/2022-golf-gti-press-kit"]},
+      "sourceNote": "VW of America, 2022 Golf GTI Technical Specifications, final v2: ENGINE (241 SAE hp), BODY, CHASSIS AND SUSPENSION, DIMENSIONS."
+    },
+    {
+      "id": "vw-golf-r-mk8-2022-us", "family": "vw-golf", "brand": "Volkswagen", "model": "Golf R", "generation": "Mk8", "year": 2022, "yearBasis": "model", "market": "US", "variant": "2.0 TSI 4Motion", "bodyType": "hatchback",
+      "powertrain": "ICE", "fuel": "gasoline", "powerKw": 234.9,
+      "widthM": 1.789, "heightM": 1.465, "lengthM": 4.290, "wheelbaseM": 2.630, "clearanceM": 0.120,
+      "cd": 0.33, "cdScope": "version", "cdStatus": "published", "windscreenDeg": null, "rearSlopeDeg": null,
+      "docs": {"cd": "https://media.vw.com/assets/documents/original/14658-2022GolfRTechnicalSpecsFinalv2.pdf", "geometry": "https://media.vw.com/assets/documents/original/14658-2022GolfRTechnicalSpecsFinalv2.pdf", "context": ["https://media.vw.com/press-kits/2022-golf-r-press-kit"]},
+      "sourceNote": "VW of America, 2022 Golf R Technical Specifications, final v2: ENGINE (315 SAE hp), BODY, CHASSIS AND SUSPENSION, DIMENSIONS."
+    },
+    {
+      "id": "seat-leon-mk2-ecomotive-2012-gb", "family": "seat-leon", "brand": "SEAT", "model": "León", "generation": "Mk2 (facelift)", "year": 2012, "yearBasis": "model", "market": "GB", "variant": "1.6 TDI CR Ecomotive 105 PS (S Copa / SE Copa)", "bodyType": "hatchback",
+      "powertrain": "ICE", "fuel": "diesel", "powerKw": 77,
+      "widthM": 1.768, "heightM": 1.455, "lengthM": 4.315, "wheelbaseM": 2.578, "clearanceM": null,
+      "cd": 0.30, "cdScope": "version", "cdStatus": "published", "windscreenDeg": null, "rearSlopeDeg": null,
+      "docs": {"cd": "https://autocatalogarchive.com/wp-content/uploads/2017/05/Seat-Leon-2012-UK.pdf", "geometry": "https://autocatalogarchive.com/wp-content/uploads/2017/05/Seat-Leon-2012-UK.pdf", "context": ["https://docslib.org/doc/3633289/seat-leon-range-model-year-2012-seat-leon-range", "https://www.seat-cupra-mediacenter.es/SEAT-Brand/presskits/seat-leon-tsi/historia"]},
+      "sourceNote": "SEAT UK brochure SEAT Leon Range — Model Year 2012, p. 14 ECOMOTIVE TECHNOLOGY and pp. 32–33 TECHNICAL SPECIFICATIONS (diesel table). The text also cites a baseline of 0.33 but does not identify a sufficiently specific baseline car; that value is not a separate entry."
+    },
+    {
+      "id": "nissan-leaf-gen1-2017-us", "family": "nissan-leaf", "brand": "Nissan", "model": "LEAF", "generation": "Gen 1 (late)", "year": 2017, "yearBasis": "model", "market": "US", "variant": "30 kWh (S / SV / SL)", "bodyType": "hatchback",
+      "powertrain": "BEV", "fuel": "electricity", "powerKw": 80,
+      "widthM": 1.770, "heightM": 1.549, "lengthM": 4.445, "wheelbaseM": 2.700, "clearanceM": 0.160,
+      "cd": 0.28, "cdScope": "range", "cdStatus": "published", "windscreenDeg": null, "rearSlopeDeg": null,
+      "docs": {"cd": "https://usa.nissannews.com/en-US/releases/2017-nissan-leaf-specifications", "geometry": "https://usa.nissannews.com/en-US/releases/2017-nissan-leaf-specifications", "context": ["https://usa.nissannews.com/en-US/releases/at-a-glance-2017-nissan-leaf"]},
+      "sourceNote": "Nissan USA, 2017 LEAF Specifications, Mechanical and Exterior dimensions. Common Cd in the US MY2017 spec table, not a value averaged across model years."
+    },
+    {
+      "id": "nissan-leaf-gen2-2022-us-s", "family": "nissan-leaf", "brand": "Nissan", "model": "LEAF", "generation": "Gen 2", "year": 2022, "yearBasis": "model", "market": "US", "variant": "S 40 kWh (not PLUS)", "bodyType": "hatchback",
+      "powertrain": "BEV", "fuel": "electricity", "powerKw": 110,
+      "widthM": 1.791, "heightM": 1.560, "lengthM": 4.481, "wheelbaseM": 2.700, "clearanceM": 0.150,
+      "cd": 0.28, "cdScope": "range", "cdStatus": "published", "windscreenDeg": null, "rearSlopeDeg": null,
+      "docs": {"cd": "https://usa.nissannews.com/en-US/releases/2022-nissan-leaf-specifications", "geometry": "https://usa.nissannews.com/en-US/releases/2022-nissan-leaf-specifications", "context": ["https://usa.nissannews.com/en-US/releases/2022-nissan-leaf-press-kit"]},
+      "sourceNote": "Nissan USA MY2022 LEAF (not PLUS) table, Mechanical and Exterior dimensions: Cd is shared by S/SV; height 61.4 in is for S. A later model comparison quotes a different prior-LEAF value without the same model-year/trim specificity; this row follows the dedicated MY2022 sheet."
+    },
+    {
+      "id": "ford-fiesta-2012-belux-tdci-5dr", "family": "ford-fiesta", "brand": "Ford", "model": "Fiesta", "generation": "2008 generation (2012 facelift)", "year": 2012, "yearBasis": "launch", "market": "BeLux", "variant": "5-door 1.6 Duratorq TDCi 95 PS 5MT (non-ECOnetic)", "bodyType": "hatchback",
+      "powertrain": "ICE", "fuel": "diesel", "powerKw": 70,
+      "widthM": 1.722, "heightM": 1.495, "lengthM": 3.969, "wheelbaseM": 2.489, "clearanceM": null,
+      "cd": 0.328, "cdScope": "body_style", "cdStatus": "preliminary", "windscreenDeg": null, "rearSlopeDeg": null,
+      "docs": {"cd": "https://www.fordpers.be/content/old/pdf_2012-11-28_fiesta_dossier_de_presse_fr.pdf", "geometry": "https://www.fordpers.be/content/old/pdf_2012-11-28_fiesta_dossier_de_presse_fr.pdf"},
+      "sourceNote": "Ford Press BeLux, 28 Nov 2012, TECHNICAL SPECIFICATIONS: Diesel Engines, Dimensions (generic 5-dr column) and Aerodynamics (standard 5-dr column, no engine-specific Cd stated). Launch data are preliminary."
+    },
+    {
+      "id": "ford-fiesta-2012-belux-econetic-5dr", "family": "ford-fiesta", "brand": "Ford", "model": "Fiesta", "generation": "2008 generation (2012 facelift)", "year": 2012, "yearBasis": "launch", "market": "BeLux", "variant": "5-door 1.6 Duratorq TDCi ECOnetic Technology 95 PS 5MT", "bodyType": "hatchback",
+      "powertrain": "ICE", "fuel": "diesel", "powerKw": 70,
+      "widthM": null, "heightM": null, "lengthM": null, "wheelbaseM": null, "clearanceM": null,
+      "cd": 0.318, "cdScope": "body_style", "cdStatus": "preliminary", "windscreenDeg": null, "rearSlopeDeg": null,
+      "docs": {"cd": "https://www.fordpers.be/content/old/pdf_2012-11-28_fiesta_persdossier_nl.pdf", "geometry": null, "powertrain": "https://www.fordpers.be/content/old/pdf_2012-11-28_fiesta_dossier_de_presse_fr.pdf"},
+      "sourceNote": "Ford Press BeLux, 28 Nov 2012, TECHNICAL SPECIFICATIONS: Diesel Engines and Aerodynamics (ECOnetic column shared by 3- and 5-door). Generic 5-door dimensions are not separately confirmed for the aerodynamic variant. Launch data are preliminary."
+    }
+  ]
+}

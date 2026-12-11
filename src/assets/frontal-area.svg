@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="39 21 642 438" role="img" aria-labelledby="projection-title">
+  <title id="projection-title">Frontal area diagram</title>
+  <!-- Selected from docs/design/frontal-area-concepts.svg. Grille badges and model captions intentionally omitted. -->
+  <defs>
+    <linearGradient id="metal" x2="0%" y2="100%"><stop stop-color="#487b9f"/><stop offset=".24" stop-color="#234e73"/><stop offset=".53" stop-color="#3c789e"/><stop offset=".76" stop-color="#215278"/><stop offset="1" stop-color="#153652"/></linearGradient>
+    <linearGradient id="bonnet" x2="0%" y2="100%"><stop stop-color="#294d6e"/><stop offset=".37" stop-color="#417ba3"/><stop offset=".81" stop-color="#5593b7"/><stop offset="1" stop-color="#2c6088"/></linearGradient>
+    <linearGradient id="shoulder"><stop stop-color="#12334b"/><stop offset=".24" stop-color="#3a739a"/><stop offset=".68" stop-color="#315f85"/><stop offset="1" stop-color="#1d4667"/></linearGradient>
+    <linearGradient id="glass" x1="22%" x2="76%" y2="100%"><stop stop-color="#3e617d"/><stop offset=".38" stop-color="#203d57"/><stop offset=".76" stop-color="#132e43"/><stop offset="1" stop-color="#142637"/></linearGradient>
+    <linearGradient id="lens" x2="0%" y2="100%"><stop stop-color="#9ec4d9"/><stop offset=".24" stop-color="#3a627f"/><stop offset=".58" stop-color="#10263a"/><stop offset="1" stop-color="#457490"/></linearGradient>
+    <linearGradient id="tyre" x2="100%" y2="0%"><stop stop-color="#09111a"/><stop offset=".2" stop-color="#263949"/><stop offset=".48" stop-color="#1a2935"/><stop offset="1" stop-color="#0a141e"/></linearGradient>
+    <linearGradient id="mirror" x2="0%" y2="100%"><stop stop-color="#58788e"/><stop offset=".45" stop-color="#2a4d64"/><stop offset="1" stop-color="#10283a"/></linearGradient>
+    <linearGradient id="intake" x2="0%" y2="100%"><stop stop-color="#08131f"/><stop offset="1" stop-color="#172a3a"/></linearGradient>
+    <pattern id="mesh" width="18" height="10" patternUnits="userSpaceOnUse"><path d="M0 5 3 0H9l3 5-3 5H3z m12 0h6M3 0 0-5m9 15 3 5" fill="none" stroke="#628399" stroke-width=".8" opacity=".55"/></pattern>
+    <pattern id="fine-mesh" width="10" height="6" patternUnits="userSpaceOnUse"><path d="M0 3 2 0H6l2 3-2 3H2z m8 0h2" fill="none" stroke="#7092aa" stroke-width=".62" opacity=".53"/></pattern>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M.75 0v10" stroke="#ffb958" stroke-width="1.15" opacity=".25"/></pattern>
+    <marker id="dim-tip" viewBox="0 0 7 7" refX="6.4" refY="3.5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M.5.5 6.5 3.5.5 6.5" fill="none" stroke="#a4c9df" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <style>
+      text{font-family:Inter,'Segoe UI',Arial,sans-serif;fill:#e2eef8}
+      .eyebrow{fill:#77c6ef;font-size:12px;font-weight:700;letter-spacing:2.2px}
+      .dimtext{fill:#c5e1f4;font-size:18px;font-weight:650}
+      .quiet{fill:#a8bed0}.amber{fill:#ffd398}
+      .bodyline{stroke:#8ab9d4;stroke-width:1.55;stroke-linejoin:round}
+      .edge{fill:none;stroke:#8db8d3;stroke-width:1.15;opacity:.72}
+      .seam{fill:none;stroke:#142f46;stroke-width:1.5;stroke-linecap:round}
+      .dr{fill:none;stroke:#c3eaff;stroke-linecap:round;stroke-linejoin:round}
+      .trim{fill:url(#intake);stroke:#426783;stroke-width:1.15;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect x="39" y="21" width="642" height="438" fill="#102133"/>
+    <g transform="translate(345 407)">
+      <defs>
+        <clipPath id="frontal-glass"><path d="M0 -351C-58 -351 -122 -350 -154 -345q-15 2 -25 24 -12 23 -25 72 104 3 204 2t204 -2q-13 -49 -25 -72 -10 -22 -25 -24C122 -350 58 -351 0 -351Z"/></clipPath>
+        <clipPath id="frontal-area"><path  d="M0 -365.3C-53 -365.3 -111 -364 -145 -359 -166 -356 -176 -351 -186 -330 -194 -313 -204 -284 -212 -250 -225 -234 -233 -216 -238 -193 -243 -175 -245.7 -153 -245.7 -135 -245.7 -104 -243 -76 -238 -56 -235 -45 -230 -39 -216 -37 -155 -30 -91 -30 0 -30S155 -30 216 -37q19 -2 22 -19c5 -20 7.7 -48 7.7 -79 0 -18 -2.7 -40 -7.7 -58 -5 -23 -13 -41 -26 -57 -8 -34 -18 -63 -26 -80 -10 -21 -20 -26 -41 -29 -34 -5 -92 -6.3 -145 -6.3Z"/><path  d="M-239 -98q-5 24 -3 44l4 42q1 12 13 12h45q12 -1 13 -12l5 -60-15 -28Z"/><path transform="scale(-1 1)" d="M-239 -98q-5 24 -3 44l4 42q1 12 13 12h45q12 -1 13 -12l5 -60-15 -28Z"/></clipPath>
+      </defs>
+      <g fill="none" stroke="#6e9db9" stroke-width="1.2">
+        <rect x="-245.7" y="-365.3" width="491.4" height="365.3" stroke-dasharray="6 5"/>
+        <path d="M-269.7 0H-245.7m491.4 0H307" stroke="#496980"/>
+      </g>
+      <text x="234.7" y="-342.3" text-anchor="end" class="dimtext">W·H</text>
+      <g aria-label="Зеркала, не входят в габарит и не заштрихованы">
+        <path fill="url(#mirror)" stroke="#678aa2" stroke-width="1.25" d="M-209 -253q-13 -6 -21 -20 -7 -12 -24 -11 -19 0 -29 11 -7 8 -3 16 4 9 23 11l30 1 16 11z"/><path class="edge" d="M-281 -267q14 -11 36 -11m-30 27 36 4 13 4"/><g transform="scale(-1 1)"><path fill="url(#mirror)" stroke="#678aa2" stroke-width="1.25" d="M-209 -253q-13 -6 -21 -20 -7 -12 -24 -11 -19 0 -29 11 -7 8 -3 16 4 9 23 11l30 1 16 11z"/><path class="edge" d="M-281 -267q14 -11 36 -11m-30 27 36 4 13 4"/></g>
+      </g>
+      <g aria-label="Силуэт спереди">
+        <path fill="url(#tyre)" stroke="#2b4355" stroke-width="1.2" d="M-239 -98q-5 24 -3 44l4 42q1 12 13 12h45q12 -1 13 -12l5 -60-15 -28Z"/><path d="M-227 -35q0 17 2 28m7 -23q0 16 1 24m8 -23 1 25m9 -25v24" fill="none" stroke="#4a5d6b" opacity=".55" stroke-width="1.1"/><g transform="scale(-1 1)"><path fill="url(#tyre)" stroke="#2b4355" stroke-width="1.2" d="M-239 -98q-5 24 -3 44l4 42q1 12 13 12h45q12 -1 13 -12l5 -60-15 -28Z"/><path d="M-227 -35q0 17 2 28m7 -23q0 16 1 24m8 -23 1 25m9 -25v24" fill="none" stroke="#4a5d6b" opacity=".55" stroke-width="1.1"/></g>
+        <path fill="url(#metal)" class="bodyline" d="M0 -365.3C-53 -365.3 -111 -364 -145 -359 -166 -356 -176 -351 -186 -330 -194 -313 -204 -284 -212 -250 -225 -234 -233 -216 -238 -193 -243 -175 -245.7 -153 -245.7 -135 -245.7 -104 -243 -76 -238 -56 -235 -45 -230 -39 -216 -37 -155 -30 -91 -30 0 -30S155 -30 216 -37q19 -2 22 -19c5 -20 7.7 -48 7.7 -79 0 -18 -2.7 -40 -7.7 -58 -5 -23 -13 -41 -26 -57 -8 -34 -18 -63 -26 -80 -10 -21 -20 -26 -41 -29 -34 -5 -92 -6.3 -145 -6.3Z"/>
+        <path fill="#3e759a" stroke="#87a8c0" stroke-width=".9" d="M-185 -331q9 -21 29 -26c61 -10 251 -10 312 0q20 5 29 26l-8 7q-8 -15 -25 -19c-68 -9 -236 -9 -304 0q-17 4 -25 19Z"/>
+        <path fill="url(#glass)" stroke="#101f30" stroke-width="1.9" d="M0 -351C-58 -351 -122 -350 -154 -345q-15 2 -25 24 -12 23 -25 72 104 3 204 2t204 -2q-13 -49 -25 -72 -10 -22 -25 -24C122 -350 58 -351 0 -351Z"/>
+        <g clip-path="url(#frontal-glass)"><path d="M-171 -367-118 -367-30 -236H-90ZM-107 -370h16L-6 -244h-18Z" fill="#93c4e6" opacity=".12"/>
+<path d="M48 -357v36q0 12 -12 12H-38q-12 -2 -12 -13v-34" fill="#101f30" opacity=".23"/>
+<path d="M-181 -279q40 -15 76 -16 25 -2 31 16m153 1q8 -20 36 -20 29 1 67 19" fill="none" stroke="#153149" stroke-width="3" opacity=".7"/>
+<path d="M-163 -272q39 -9 114 -7M-19 -271q66 -10 142 -9" fill="none" stroke="#0d2032" stroke-width="2" opacity=".84"/></g>
+        <path fill="url(#shoulder)" d="M-209 -247q-20 23 -29 55 -9 36 -6 68 2 50 12 72l40 6q16 -13 26 -41l5 -59-24 -49Z"/><g transform="scale(-1 1)"><path fill="url(#shoulder)" d="M-209 -247q-20 23 -29 55 -9 36 -6 68 2 50 12 72l40 6q16 -13 26 -41l5 -59-24 -49Z"/></g>
+        <path fill="url(#bonnet)" stroke="#315877" stroke-width="1.25" d="M-205 -248q85 -1 205 0t205 0q15 19 29 46l-17 7C147 -194 104 -176 0 -176s-147 -18 -217 -19l-17 -7q14 -27 29 -46Z"/>
+        <path class="edge" d="M-206 -250Q-112 -246 -31 -248m-142 6q14 35 48 47m-107 22q20 -9 43 -9"/>
+<path class="seam" d="M-175 -242q12 32 48 47m-103 -19q9 7 28 8m-23 142q11 6 36 4"/>
+<path class="bodyline" fill="url(#lens)" d="M-233 -194q2 -9 11 -11 44 2 90 10 22 4 33 16l-12 9q-21 7 -57 4l-49 -7q-12 -2 -16 -12z"/>
+<path fill="#13283a" d="M-224 -196q25 2 58 7 31 4 55 11l-8 6q-23 3 -48 2l-48 -7q-9 -2 -10 -8z"/>
+<path class="dr" stroke-width="2.3" d="M-226 -180v-13q0 -6 8 -6 37 2 86 12l18 5"/>
+<path fill="#79a7c3" opacity=".8" d="m-215 -192 9 1 1 10-9 -1zm15 1 11 2 1 10-11 -1zm19 4 12 2 1 8-11 -1zm20 4 13 2 3 6-14 -1z"/>
+<path class="trim" d="M-214 -143q6 -5 10 0l-2 64q2 11 15 13l38 1-3 13-38 -1q-25 -1 -26 -16l1 -63q1 -7 5 -11Z"/>
+<path fill="url(#shoulder)" stroke="#5d88a7" stroke-width="1.2" d="M-205 -144q24 -12 51 -2l17 12-22 60-29 7q-14 3 -17 -11z"/>
+<path class="edge" d="M-215 -139l-2 67q0 12 24 15l28 1m-56 -6q-9 -7 -10 -26"/><g transform="scale(-1 1)"><path class="edge" d="M-206 -250Q-112 -246 -31 -248m-142 6q14 35 48 47m-107 22q20 -9 43 -9"/>
+<path class="seam" d="M-175 -242q12 32 48 47m-103 -19q9 7 28 8m-23 142q11 6 36 4"/>
+<path class="bodyline" fill="url(#lens)" d="M-233 -194q2 -9 11 -11 44 2 90 10 22 4 33 16l-12 9q-21 7 -57 4l-49 -7q-12 -2 -16 -12z"/>
+<path fill="#13283a" d="M-224 -196q25 2 58 7 31 4 55 11l-8 6q-23 3 -48 2l-48 -7q-9 -2 -10 -8z"/>
+<path class="dr" stroke-width="2.3" d="M-226 -180v-13q0 -6 8 -6 37 2 86 12l18 5"/>
+<path fill="#79a7c3" opacity=".8" d="m-215 -192 9 1 1 10-9 -1zm15 1 11 2 1 10-11 -1zm19 4 12 2 1 8-11 -1zm20 4 13 2 3 6-14 -1z"/>
+<path class="trim" d="M-214 -143q6 -5 10 0l-2 64q2 11 15 13l38 1-3 13-38 -1q-25 -1 -26 -16l1 -63q1 -7 5 -11Z"/>
+<path fill="url(#shoulder)" stroke="#5d88a7" stroke-width="1.2" d="M-205 -144q24 -12 51 -2l17 12-22 60-29 7q-14 3 -17 -11z"/>
+<path class="edge" d="M-215 -139l-2 67q0 12 24 15l28 1m-56 -6q-9 -7 -10 -26"/></g>
+        <path d="M-83 -227q40 -7 83 -7t83 7l-21 4H-62Z" fill="#1e405b"/>
+<path d="M-68 -227Q0 -232 68 -227l-13 3H-55Z" fill="#0c2234"/>
+<path d="M-123 -188q42 3 67 5 56 5 112 0 25 -2 67 -5l-13 16q-26 20 -64 25h-92q-38 -5 -64 -25Z" class="trim"/>
+<path d="M-120 -186q87 10 120 8t120 -8l-11 13q-27 21 -67 24h-84q-40 -3 -67 -24Z" fill="url(#fine-mesh)"/>
+<path class="trim" d="M-130 -133Q-107 -141 0 -141t130 8q9 3 14 14l25 56-10 13Q75 -46 0 -46t-159 -4l-10 -13 25 -56q5 -11 14 -14Z"/>
+<path d="M-130 -128Q-91 -136 0 -135t130 7l9 12 22 55Q83 -54 0 -55t-161 -6l22 -55Z" fill="url(#fine-mesh)"/>
+<path d="M-160 -59q65 7 160 6t160 -6" class="edge"/>
+<path d="M-219 -43Q-122 -35 0 -36t219 -7" fill="none" stroke="#648da8" stroke-width="2"/>
+      </g>
+      <rect x="-246.7" y="-366.3" width="493.4" height="366.3" fill="url(#hatch)" clip-path="url(#frontal-area)" aria-label="Янтарная штриховка площади A"/>
+      <g>
+        <rect x="-18" y="-326" width="36" height="29" rx="7" fill="#16293a" stroke="#dfab6f" stroke-width="1.15"/>
+        <text x="0" y="-305" class="amber" font-size="19" font-weight="750" text-anchor="middle">A</text>
+      </g>
+      <g fill="none" stroke="#93b9d1" stroke-width="1.15">
+        <path d="M245.7 -365.3H309m-2 0h8M307 0h8M-245.7 2v38m491.4 -38v38" opacity=".68"/>
+        <path d="M-245.7 29H245.7" marker-start="url(#dim-tip)" marker-end="url(#dim-tip)"/>
+        <path d="M311 -365.3V0" marker-start="url(#dim-tip)" marker-end="url(#dim-tip)"/>
+      </g>
+      <rect x="-17" y="17" width="34" height="24" rx="5" fill="#102133"/>
+      <text x="0" y="35" text-anchor="middle" class="dimtext">W</text>
+      <rect x="299" y="-196.65" width="24" height="28" rx="5" fill="#102133"/>
+      <text x="311" y="-176.65" text-anchor="middle" class="dimtext">H</text>
+    </g>
+</svg>
