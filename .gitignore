@@ -8,3 +8,5 @@ data/models.json
 data/*.tmp
 *.log
 .DS_Store
+tmp-*
+

@@ -176,7 +176,8 @@ export function createApp({ config, store, sessions }: CreateAppOptions) {
   /* ─────────────────────────  public  ───────────────────────── */
 
   app.get('/api/health', (_req, res) => {
-    res.json({ status: 'ok', time: new Date().toISOString() });
+    // service помогает лаунчеру отличить свой сервер от чужого на том же порту.
+    res.json({ status: 'ok', service: 'caraero', time: new Date().toISOString() });
   });
 
   app.get('/api/version', (_req, res) => {

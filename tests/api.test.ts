@@ -10,6 +10,7 @@ const PASSWORD = 'correct-horse-battery';
 function testConfig(overrides: Partial<ServerConfig> = {}): ServerConfig {
   return {
     port: 0,
+    host: '127.0.0.1',
     nodeEnv: 'test',
     adminUsername: 'admin',
     adminPasswordHash: hashPassword(PASSWORD),
