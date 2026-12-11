@@ -65,12 +65,15 @@ npm run build:server                 # dist-server/server.mjs
 ```ini
 NODE_ENV=production
 PORT=8787
+HOST=127.0.0.1
 ADMIN_USERNAME=admin
 ADMIN_PASSWORD_HASH=scrypt$<salt>$<key>
 SESSION_SECRET=<32+ случайных символа>
 SESSION_TTL_MINUTES=120
 ALLOWED_ORIGINS=https://aero.example.com
 COOKIE_SECURE=true
+# За API стоит nginx/Caddy: берём адрес клиента из X-Forwarded-For.
+TRUST_PROXY=true
 DATA_FILE=/var/lib/caraero/models.json
 SEED_FILE=/opt/caraero/data/models.seed.json
 # STATIC_DIR=/opt/caraero/dist          # если API раздаёт статику сам
@@ -81,6 +84,30 @@ SEED_FILE=/opt/caraero/data/models.seed.json
 ```bash
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
+
+### Адрес прослушивания
+
+`HOST` по умолчанию `127.0.0.1`: API доступно только с самой машины, а наружу его выдаёт nginx
+из раздела ниже. Не ставьте `HOST=0.0.0.0` на сервере с публичным IP без TLS и файрвола: при
+`COOKIE_SECURE=true` браузер не отправит cookie по открытому HTTP, и вход в админку будет молча
+не срабатывать.
+
+Если API стоит за прокси, включите `TRUST_PROXY=true`, иначе все клиенты будут выглядеть одним
+адресом (адрес прокси), а ограничение попыток входа станет общим для всех. При прямой привязке к
+сети оставляйте `TRUST_PROXY=false`: иначе клиент подменит IP заголовком `X-Forwarded-For` и обойдёт
+лимит — это проверяется тестом `tests/login-limiter.test.ts`.
+
+Локальный доступ с телефона или планшета (та же сеть, без интернета):
+
+```bash
+HOST=0.0.0.0 STATIC_DIR=./dist node --env-file=.env dist-server/server.mjs
+# в логе появятся адреса вида http://192.168.1.5:8787/
+```
+
+Для обычной локальной проверки по HTTP в `.env` нужны `NODE_ENV=development` и
+`COOKIE_SECURE=false`. В Windows то же самое делает `start-local.cmd lan`. Если клиент открыт по
+адресу в локальной сети, а API — на другом (например, статика из интернета), добавьте адрес клиента
+в `ALLOWED_ORIGINS`, иначе браузер заблокирует запросы CORS.
 
 ### systemd
 
@@ -200,6 +227,7 @@ serverless-функцию (`export default app` для Vercel / `app` в Workers
 ## 7. Чек-лист production
 
 - [ ] `NODE_ENV=production`, `COOKIE_SECURE=true`, HTTPS работает.
+- [ ] `HOST=127.0.0.1` либо явно заданный адрес прокси; порт API не открыт в интернет напрямую.
 - [ ] `SESSION_SECRET` ≥ 32 случайных символов, не из репозитория.
 - [ ] `ADMIN_PASSWORD_HASH` — scrypt, пароль не короче 12 символов, хранится в менеджере паролей.
 - [ ] `ALLOWED_ORIGINS` содержит ровно те домены, где опубликован клиент.
