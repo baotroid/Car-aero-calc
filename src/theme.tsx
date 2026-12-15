@@ -2,32 +2,61 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 
 const THEME_KEY = 'caraero.theme';
 
+/** Разрешённая тема, которая фактически применяется к документу. */
 export type Theme = 'dark' | 'light';
+/** Выбор пользователя: «системная» следует настройке ОС/браузера. */
+export type ThemePreference = 'system' | 'light' | 'dark';
+
+export function preferenceFromStorage(saved: string | null): ThemePreference {
+  return saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'system';
+}
+
+export function resolveTheme(preference: ThemePreference, systemPrefersDark: boolean): Theme {
+  if (preference === 'light' || preference === 'dark') return preference;
+  return systemPrefersDark ? 'dark' : 'light';
+}
+
+export function nextThemePreference(preference: ThemePreference): ThemePreference {
+  return preference === 'system' ? 'light' : preference === 'light' ? 'dark' : 'system';
+}
 
 interface ThemeValue {
+  /** Что выбрал пользователь. */
+  preference: ThemePreference;
+  /** Какая тема применена сейчас (для системной — следует за ОС). */
   theme: Theme;
-  setTheme: (theme: Theme) => void;
+  setPreference: (preference: ThemePreference) => void;
+  /** Переход по кругу: системная → светлая → тёмная → системная. */
+  cycleTheme: () => void;
   toggleTheme: () => void;
 }
 
 const ThemeContext = createContext<ThemeValue | null>(null);
 
-function detectTheme(): Theme {
+function readPreference(): ThemePreference {
   try {
-    const saved = window.localStorage.getItem(THEME_KEY);
-    if (saved === 'light' || saved === 'dark') return saved;
+    return preferenceFromStorage(window.localStorage.getItem(THEME_KEY));
   } catch {
-    /* нет доступа к хранилищу */
+    return 'system';
   }
-  // Тёмная тема — по умолчанию, независимо от системной настройки.
-  return 'dark';
+}
+
+function systemPrefersDark(): boolean {
+  try {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  } catch {
+    return true;
+  }
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(detectTheme);
+  const [preference, setPreferenceState] = useState<ThemePreference>(readPreference);
+  const [systemDark, setSystemDark] = useState<boolean>(systemPrefersDark);
 
-  const setTheme = useCallback((next: Theme) => {
-    setThemeState(next);
+  const theme = resolveTheme(preference, systemDark);
+
+  const setPreference = useCallback((next: ThemePreference) => {
+    setPreferenceState(next);
     try {
       window.localStorage.setItem(THEME_KEY, next);
     } catch {
@@ -35,17 +64,36 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const toggleTheme = useCallback(() => {
-    setTheme(theme === 'dark' ? 'light' : 'dark');
-  }, [theme, setTheme]);
+  const cycleTheme = useCallback(() => {
+    setPreferenceState((current) => {
+      const next = nextThemePreference(current);
+      try {
+        window.localStorage.setItem(THEME_KEY, next);
+      } catch {
+        /* не критично */
+      }
+      return next;
+    });
+  }, []);
+
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-color-scheme: dark)');
+    setSystemDark(query.matches);
+    const onChange = (event: MediaQueryListEvent) => setSystemDark(event.matches);
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b1120' : '#f6f8fc');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b1120' : '#e8e5de');
   }, [theme]);
 
-  const value = useMemo<ThemeValue>(() => ({ theme, setTheme, toggleTheme }), [theme, setTheme, toggleTheme]);
+  const value = useMemo<ThemeValue>(
+    () => ({ preference, theme, setPreference, cycleTheme, toggleTheme: cycleTheme }),
+    [preference, theme, setPreference, cycleTheme],
+  );
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 

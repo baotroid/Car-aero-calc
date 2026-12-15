@@ -20,7 +20,7 @@ type Step = 'search' | 'confirm' | 'result';
 
 export default function App() {
   const { t, locale, setLocale } = useI18n();
-  const { theme, toggleTheme } = useTheme();
+  const { preference, cycleTheme } = useTheme();
   const [view, setView] = useState<View>(() => (isAdminPath() ? 'admin' : 'calc'));
   const [step, setStep] = useState<Step>('search');
   const [selection, setSelection] = useState<{ params: VehicleParams; origin: VehicleOrigin } | null>(null);
@@ -138,9 +138,6 @@ export default function App() {
             <button type="button" className={view === 'method' ? 'active' : ''} onClick={() => goView('method')}>
               {t('nav.method')}
             </button>
-            <button type="button" className={view === 'admin' ? 'active' : ''} onClick={() => goView('admin')}>
-              {t('nav.admin')}
-            </button>
           </nav>
 
           <div className="top-tools">
@@ -159,13 +156,31 @@ export default function App() {
               ))}
             </div>
             <button
+              className="icon-btn admin-link"
+              type="button"
+              onClick={() => goView('admin')}
+              aria-label={t('nav.admin')}
+              aria-current={view === 'admin' ? 'page' : undefined}
+              title={t('nav.admin')}
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+                <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 0 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 0 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 0 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.05a1.7 1.7 0 0 0 1.55 1H21a2 2 0 0 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z" />
+              </svg>
+            </button>
+            <button
               className="icon-btn"
               type="button"
-              onClick={toggleTheme}
-              aria-label={theme === 'dark' ? t('theme.toLight') : t('theme.toDark')}
-              title={theme === 'dark' ? t('theme.toLight') : t('theme.toDark')}
+              onClick={cycleTheme}
+              aria-label={t('theme.current', { theme: t(`theme.${preference}`) })}
+              title={t('theme.current', { theme: t(`theme.${preference}`) })}
             >
-              {theme === 'dark' ? (
+              {preference === 'system' ? (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="13" rx="2" />
+                  <path d="M8 21h8M12 17v4M12 8.5a3.5 3.5 0 0 1 0 7Z" strokeLinejoin="round" />
+                </svg>
+              ) : preference === 'dark' ? (
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                   <circle cx="12" cy="12" r="4.2" />
                   <path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6" strokeLinecap="round" />
@@ -216,6 +231,7 @@ export default function App() {
                 <SearchStep onPick={pickCar} onManual={(identity, engine) => {
                   const value = manualParams(identity);
                   if (engine.kind === 'ev') value.powertrain = 'ev';
+                  else if (engine.kind === 'hybrid') value.powertrain = 'hybrid';
                   else if (engine.kind) value.fuel = engine.kind;
                   if (engine.ratedPowerKw && engine.ratedPowerKw >= 1 && engine.ratedPowerKw <= 3000) value.ratedPowerKw = engine.ratedPowerKw;
                   startWith(value, { kind: 'manual' });
