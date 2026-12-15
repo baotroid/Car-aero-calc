@@ -103,13 +103,6 @@ export function SearchStep({ onPick, onManual }: SearchStepProps) {
           </span>
         </div>
 
-        <div className="grid grid-2" style={{ marginBottom: 12 }}>
-          <SelectField label={l.engineFilter} value={engine.kind ?? ''}
-            options={[{ value: '', label: l.anyEngine }, ...Object.entries(l.engineKinds).map(([value, label]) => ({ value, label }))]}
-            onChange={(kind) => { setEngine((prev) => ({ ...prev, kind: (kind || undefined) as EngineFilter['kind'] })); setOpen(true); }} />
-          <NumberField label={l.ratedPower} value={engine.ratedPowerKw ?? 0} min={1} max={3000} step={1} showZeroAsEmpty hint={l.optional}
-            onChange={(power) => { setEngine((prev) => ({ ...prev, ratedPowerKw: power || undefined })); setOpen(true); }} />
-        </div>
         <div className="search-box" ref={boxRef}>
           <span className="search-icon" aria-hidden>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -150,7 +143,7 @@ export function SearchStep({ onPick, onManual }: SearchStepProps) {
                         cd: car.cd != null ? car.cd.toFixed(2) : t('source.estimateShort'),
                       })}
                     </span>
-                    <span className="suggestion-sub">{l.engineKinds[car.powertrain === 'ev' ? 'ev' : car.fuel]} · {n(car.powerKw, 0)} {t('unit.kw')}</span>
+                    <span className="suggestion-sub">{l.engineKinds[car.powertrain === 'ev' ? 'ev' : car.powertrain === 'hybrid' ? 'hybrid' : car.fuel]} · {n(car.powerKw, 0)} {t('unit.kw')}</span>
                   </span>
                   <span className="meta">{t('search.sourceLocal')}</span>
                 </button>
@@ -173,13 +166,21 @@ export function SearchStep({ onPick, onManual }: SearchStepProps) {
                         cd: item.cd != null ? item.cd.toFixed(2) : t('source.estimateShort'),
                       })}
                     </span>
-                    <span className="suggestion-sub">{l.engineKinds[item.powertrain === 'ev' ? 'ev' : item.fuel]} · {n(item.powerKw, 0)} {t('unit.kw')}</span>
+                    <span className="suggestion-sub">{l.engineKinds[item.powertrain === 'ev' ? 'ev' : item.powertrain === 'hybrid' ? 'hybrid' : item.fuel]} · {n(item.powerKw, 0)} {t('unit.kw')}</span>
                   </span>
                   <span className="meta">{t('search.sourceServer')}</span>
                 </button>
               ))}
             </div>
           ) : null}
+        </div>
+
+        <div className="grid grid-2" style={{ marginTop: 12 }}>
+          <SelectField label={l.engineFilter} value={engine.kind ?? ''}
+            options={[{ value: '', label: l.anyEngine }, ...Object.entries(l.engineKinds).map(([value, label]) => ({ value, label }))]}
+            onChange={(kind) => { setEngine((prev) => ({ ...prev, kind: (kind || undefined) as EngineFilter['kind'] })); setOpen(true); }} />
+          <NumberField label={l.ratedPower} value={engine.ratedPowerKw ?? 0} min={1} max={3000} step={1} showZeroAsEmpty hint={l.optional}
+            onChange={(power) => { setEngine((prev) => ({ ...prev, ratedPowerKw: power || undefined })); setOpen(true); }} />
         </div>
 
         <p className="hint" style={{ marginTop: 10 }}>{l.searchExact}</p>

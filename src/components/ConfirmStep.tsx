@@ -39,7 +39,7 @@ export function ConfirmStep({ params, origin, onChange, onIdentity, onPick, onBa
 
   const cdMode: CdMode = params.cdOverride != null ? 'manual' : params.cd != null ? 'manufacturer' : 'estimate';
   const candidates = origin.kind !== 'catalog' ? matchingDocumentedCars(params).filter((car) => matchesEngine(car, {
-    kind: params.powertrain === 'ev' ? 'ev' : (params.ratedPowerKw || params.fuel !== 'petrol' ? params.fuel : undefined),
+    kind: params.powertrain === 'ev' ? 'ev' : params.powertrain === 'hybrid' ? 'hybrid' : (params.ratedPowerKw || params.fuel !== 'petrol' ? params.fuel : undefined),
     ratedPowerKw: params.ratedPowerKw,
   })) : [];
   const photo = matchGenerationPhoto(params);
@@ -466,13 +466,14 @@ export function ConfirmStep({ params, origin, onChange, onIdentity, onPick, onBa
                 label={t('confirm.powertrain')}
                 options={[
                   { value: 'ice' as const, label: t('confirm.ice') },
+                  { value: 'hybrid' as const, label: t('confirm.hybrid') },
                   { value: 'ev' as const, label: t('confirm.ev') },
                 ]}
                 value={params.powertrain}
                 onChange={(value) => onChange({ powertrain: value })}
-                hint={params.powertrain === 'ev' ? t('confirm.evHint') : t('confirm.iceHint')}
+                hint={params.powertrain === 'ev' ? t('confirm.evHint') : params.powertrain === 'hybrid' ? t('confirm.hybridHint') : t('confirm.iceHint')}
               />
-              {params.powertrain === 'ice' ? (
+              {params.powertrain !== 'ev' ? (
                 <SelectField
                   label={t('confirm.fuel')}
                   value={params.fuel}
@@ -499,7 +500,7 @@ export function ConfirmStep({ params, origin, onChange, onIdentity, onPick, onBa
                 hint={t('confirm.drivetrainHint')}
                 onChange={(value) => onChange({ drivetrainEff: value })}
               />
-              {params.powertrain === 'ice' ? (
+              {params.powertrain !== 'ev' ? (
                 <NumberField
                   label={t('confirm.engineEff')}
                   value={params.engineEff}

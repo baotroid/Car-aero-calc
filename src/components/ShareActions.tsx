@@ -159,7 +159,7 @@ export function ShareActions({ params, result, notify }: ShareActionsProps) {
         brand: t('app.name'),
         bodyLine: `${t(`body.${params.bodyType}`)} · ${n(params.massKg, 0)} ${t('unit.kg')} · ${n(result.speedKmh, 0)} ${t('unit.kmh')}`,
         fuelOrEv:
-          params.powertrain === 'ev' ? t('result.ev') : `${t('result.ice')} · ${t(`fuel.${params.fuel}`)} (${FUEL_TYPES[params.fuel].densityKgPerL} kg/L)`,
+          params.powertrain === 'ev' ? t('result.ev') : `${params.powertrain === 'hybrid' ? t('confirm.hybrid') : t('result.ice')} · ${t(`fuel.${params.fuel}`)} (${FUEL_TYPES[params.fuel].densityKgPerL} kg/L)`,
       });
       const url = drawn ? canvas.toDataURL('image/png') : '';
       setPngUrl(url.startsWith('data:image/png;') ? url : null);

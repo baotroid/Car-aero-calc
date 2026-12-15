@@ -71,7 +71,7 @@ export function ResultStep({ params, result, onEdit, onRestart, notify }: Result
                 speed: n(result.speedKmh, 0),
                 slope: n(params.slopeDeg, 1),
                 mass: n(params.massKg, 0),
-                powertrain: params.powertrain === 'ev' ? t('result.ev') : t('result.ice'),
+                powertrain: params.powertrain === 'ev' ? t('result.ev') : params.powertrain === 'hybrid' ? t('confirm.hybrid') : t('result.ice'),
               })}
             </p>
           </div>

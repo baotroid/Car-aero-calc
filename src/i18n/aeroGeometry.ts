@@ -1,7 +1,7 @@
 import type { Locale } from './dictionary';
 
 const ru = {
-  engineKinds: { petrol: 'Бензиновая', diesel: 'Дизельная', lpg: 'Газовая (СУГ)', ev: 'Электрическая' },
+  engineKinds: { petrol: 'Бензиновая', diesel: 'Дизельная', lpg: 'Газовая (СУГ)', ev: 'Электрическая', hybrid: 'Гибридная' },
   engineFilter: 'Силовая установка', anyEngine: 'Любая', ratedPower: 'Заводская мощность, кВт', searchExact: 'Модель, поколение и год; тип двигателя и заводская мощность уточняют поиск. Комплектацию вводить не нужно.', noMatches: 'Подтверждённой версии с такими фильтрами нет. Попробуйте снять фильтр или внесите характеристики вручную.',
   geometry: 'Форма автомобиля', geometryIntro: 'Ширина и высота берутся из раздела «Габариты». Здесь добавьте длину, колёсную базу и углы остекления. Масса и мощность не определяют C_d.',
   length: 'Длина кузова', wheelbase: 'Колёсная база', windscreen: 'Наклон лобового стекла к горизонту', rear: 'Наклон заднего стекла или ската к горизонту', optional: 'Если неизвестно — оставьте пустым.', angles: 'Углы по боковому фото', angleManual: 'Углы введены вручную.', anglePhoto: 'Углы получены по разметке фото.', invalid: 'Проверьте диапазоны: база должна быть меньше длины, углы — от 1° до 90°.',
@@ -21,7 +21,7 @@ const ru = {
 };
 type Labels = typeof ru;
 const en: Labels = {
-  engineKinds: { petrol: 'Petrol', diesel: 'Diesel', lpg: 'LPG', ev: 'Electric' },
+  engineKinds: { petrol: 'Petrol', diesel: 'Diesel', lpg: 'LPG', ev: 'Electric', hybrid: 'Hybrid' },
   engineFilter: 'Powertrain', anyEngine: 'Any', ratedPower: 'Rated power, kW', searchExact: 'Enter the model, generation and year; filter by powertrain and rated power. An equipment grade is not required.', noMatches: 'No matching documented vehicle. Try removing a filter or enter the parameters manually.',
   geometry: 'Vehicle shape', geometryIntro: 'Width and height come from Dimensions. Add length, wheelbase, and glass angles here. Mass and power do not determine C_d.',
   length: 'Overall length', wheelbase: 'Wheelbase', windscreen: 'Windscreen angle from horizontal', rear: 'Rear glass or roof slope from horizontal', optional: 'Leave blank if unknown.', angles: 'Angles from a side photo', angleManual: 'Angles entered manually.', anglePhoto: 'Angles measured on the photo.', invalid: 'Check the values: wheelbase must be shorter than overall length, angles must be 1°–90°.',
@@ -33,7 +33,7 @@ const en: Labels = {
   lengthToHeight: 'Length / height', widthToHeight: 'Width / height', wheelbaseToLength: 'Wheelbase / length', clearanceToHeight: 'Clearance / height', windscreenAngle: 'Windscreen angle', rearSlopeAngle: 'Rear slope angle', offset: 'Baseline calibration', unused: 'Entered angles were not used: no validated calibration covers them.', referenceShapes: 'Similar proportions: published examples, not your car’s coefficient', findDocuments: 'Search for manufacturer documentation', outline: 'Area from a traced outline', box: 'Area from a bounding box and typical factor',
 };
 const es: Labels = {
-  engineKinds: { petrol: 'Gasolina', diesel: 'Diésel', lpg: 'GLP', ev: 'Eléctrica' },
+  engineKinds: { petrol: 'Gasolina', diesel: 'Diésel', lpg: 'GLP', ev: 'Eléctrica', hybrid: 'Híbrida' },
   engineFilter: 'Propulsión', anyEngine: 'Cualquiera', ratedPower: 'Potencia nominal, kW', searchExact: 'Introduce modelo, generación y año; filtra por propulsión y potencia nominal. No hace falta indicar el acabado.', noMatches: 'No hay una versión documentada que coincida. Quita un filtro o introduce los datos a mano.',
   geometry: 'Forma del vehículo', geometryIntro: 'El ancho y la altura provienen de Dimensiones. Añade la longitud, la batalla y los ángulos. La masa y la potencia no determinan C_d.',
   length: 'Longitud total', wheelbase: 'Batalla', windscreen: 'Ángulo del parabrisas respecto a la horizontal', rear: 'Ángulo de la luneta o del techo trasero respecto a la horizontal', optional: 'Déjalo vacío si no lo conoces.', angles: 'Ángulos de una foto lateral', angleManual: 'Ángulos introducidos a mano.', anglePhoto: 'Ángulos medidos en la foto.', invalid: 'Comprueba los valores: la batalla debe ser menor que la longitud; los ángulos deben estar entre 1° y 90°.',

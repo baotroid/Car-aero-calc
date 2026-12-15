@@ -38,7 +38,7 @@ export const modelInputSchema = z
     heightM: z.number().min(0.8).max(3.5),
     massKg: z.number().min(200).max(8000),
     clearanceM: z.number().min(0.05).max(0.6),
-    powertrain: z.enum(['ice', 'ev']),
+    powertrain: z.enum(['ice', 'ev', 'hybrid']),
     fuel: z.enum(fuelValues as [string, ...string[]]),
     powerKw: z.number().min(1).max(2000),
     drivetrainEff: z.number().min(0.5).max(1.0),

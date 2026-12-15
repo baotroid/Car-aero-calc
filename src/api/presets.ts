@@ -50,12 +50,13 @@ export function presetTitle(p: Pick<CarPreset, 'brand' | 'model' | 'year' | 'tri
 }
 
 export interface EngineFilter {
-  kind?: FuelId | 'ev';
+  kind?: FuelId | 'ev' | 'hybrid';
   ratedPowerKw?: number;
 }
 
 export function matchesEngine(car: Pick<CarPreset, 'powertrain' | 'fuel' | 'powerKw'>, filter: EngineFilter = {}): boolean {
-  if (filter.kind && (car.powertrain === 'ev' ? 'ev' : car.fuel) !== filter.kind) return false;
+  const kind = car.powertrain === 'ev' ? 'ev' : car.powertrain === 'hybrid' ? 'hybrid' : car.fuel;
+  if (filter.kind && kind !== filter.kind) return false;
   return filter.ratedPowerKw == null || Math.abs(car.powerKw - filter.ratedPowerKw) <= 1;
 }
 

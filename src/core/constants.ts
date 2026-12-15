@@ -138,7 +138,7 @@ export const BODY_TYPES: Record<BodyTypeId, BodyType> = {
 
 export const BODY_TYPE_LIST: BodyType[] = Object.values(BODY_TYPES);
 
-export type PowertrainId = 'ice' | 'ev';
+export type PowertrainId = 'ice' | 'ev' | 'hybrid';
 export type FuelId = 'petrol' | 'diesel' | 'lpg';
 export type AreaMode = 'auto' | 'manual' | 'photo';
 

@@ -64,7 +64,7 @@ export function decodeShareParams(token: string): VehicleParams | null {
     params.geometry = sanitizeGeometry(data.geometry);
     if (typeof data.ratedPowerKw === 'number' && data.ratedPowerKw >= 1 && data.ratedPowerKw <= 3000) params.ratedPowerKw = data.ratedPowerKw;
     if (params.areaMode === 'photo' && (data.photoAreaMethod === 'outline' || data.photoAreaMethod === 'box')) params.photoAreaMethod = data.photoAreaMethod;
-    if (data.pt === 'ice' || data.pt === 'ev') params.powertrain = data.pt;
+    if (data.pt === 'ice' || data.pt === 'ev' || data.pt === 'hybrid') params.powertrain = data.pt;
     if (data.f === 'petrol' || data.f === 'diesel' || data.f === 'lpg') params.fuel = data.f;
 
     for (const key of NUMERIC_KEYS) {

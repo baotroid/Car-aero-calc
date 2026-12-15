@@ -66,6 +66,25 @@ const handCheckedCars: readonly CarPreset[] = [
       url: 'https://media.vw.com/assets/documents/original/14658-2022GolfRTechnicalSpecsFinalv2.pdf',
       type: 'manufacturer', fields: ['cd', 'powerKw', 'widthM', 'heightM', 'lengthM', 'wheelbaseM', 'massKg', 'clearanceM'] }],
   },
+  {
+    ...petrolManualHatch,
+    id: 'toyota-prius-xw50-2016-eu', brand: 'Toyota', model: 'Prius', year: 2016,
+    trim: '1.8 VVT-i Hybrid · 90 kW (system) · EU', modelAliases: ['Prius XW50', 'Prius Hybrid'],
+    bodyType: 'liftback', powertrain: 'hybrid', fuel: 'petrol', engineEff: 0.36,
+    widthM: 1.76, heightM: 1.47, lengthM: 4.54, wheelbaseM: 2.7, massKg: 1400, clearanceM: 0.123, powerKw: 90,
+    cd: 0.24, cdSource: 'manufacturer', verified: true,
+    documents: [
+      { title: 'Toyota Motor Europe — Prius, February 2016 specifications (C_d 0.24, dimensions)',
+        url: 'https://newsroom.toyota.eu/download/250600/toyota-prius-dpl-ge.pdf',
+        type: 'manufacturer', fields: ['cd', 'widthM', 'heightM', 'lengthM', 'wheelbaseM', 'clearanceM'] },
+      { title: 'Toyota GB — Prius launch pack: hybrid system output 90 kW',
+        url: 'https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/Prius-Gen4-launch-pack.pdf',
+        type: 'manufacturer', fields: ['powerKw'] },
+      { title: 'Toyota Italia — Prius MY16 scheda tecnica (Cx 0.24, kerb weight 1400 kg)',
+        url: 'https://newsroom.toyota.it/download/459722/schedatecnicapriusmy16.pdf',
+        type: 'manufacturer', fields: ['massKg', 'widthM', 'heightM', 'lengthM', 'wheelbaseM', 'cd'] },
+    ],
+  },
 ];
 
 // Sources lacking a single kerb mass still supply documented aerodynamics and nameplate power.

@@ -54,7 +54,7 @@ export interface ModelRecord {
   heightM: number;
   massKg: number;
   clearanceM: number;
-  powertrain: 'ice' | 'ev';
+  powertrain: 'ice' | 'ev' | 'hybrid';
   fuel: 'petrol' | 'diesel' | 'lpg';
   powerKw: number;
   drivetrainEff: number;

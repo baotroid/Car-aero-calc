@@ -33,7 +33,8 @@ export function validateParams(p: VehicleParams): ValidationReport {
   if (p.areaMode !== 'auto') {
     checkRange(errors, 'area', p.frontalAreaM2 ?? NaN, INPUT_LIMITS.frontalAreaM2, 'm2');
   }
-  if (p.powertrain === 'ice') {
+  // Гибрид расходует топливо, поэтому КПД двигателя относится к нему так же, как к ДВС.
+  if (p.powertrain === 'ice' || p.powertrain === 'hybrid') {
     checkRange(errors, 'engineEff', p.engineEff, INPUT_LIMITS.efficiency, '');
   }
   checkRange(errors, 'drivetrainEff', p.drivetrainEff, INPUT_LIMITS.drivetrainEfficiency, '');
@@ -47,7 +48,7 @@ export function validateParams(p: VehicleParams): ValidationReport {
   if (errors.length === 0) {
     if (p.cd == null && p.cdOverride == null) warnings.push(coreMessage('warn.cdEstimated'));
     if (p.speedKmh === 0) warnings.push(coreMessage('warn.speedZero'));
-    if (p.powertrain === 'ice' && p.engineEff > 0.42) warnings.push(coreMessage('warn.engineEffHigh'));
+    if (p.powertrain !== 'ev' && p.engineEff > 0.42) warnings.push(coreMessage('warn.engineEffHigh'));
     if (p.areaMode === 'auto') {
       const area = frontalAreaFromDimensions(p.bodyType, p.widthM, p.heightM);
       if (!isTypicalArea(area)) warnings.push(coreMessage('warn.areaOutOfRange'));
@@ -105,7 +106,7 @@ export function computeVehicle(params: VehicleParams): CalcResult {
   const requiredPowerW = wheelPowerW / params.drivetrainEff;
 
   const iceL100 =
-    params.powertrain === 'ice'
+    params.powertrain !== 'ev'
       ? iceConsumptionL100({
           wheelPowerW,
           speedKmh: params.speedKmh,
@@ -152,7 +153,7 @@ export function computeVehicle(params: VehicleParams): CalcResult {
   });
   const wheelPowerTarget = (dragAtTarget + rollingN + slopeN) * speedMs;
   const iceTarget =
-    params.powertrain === 'ice'
+    params.powertrain !== 'ev'
       ? iceConsumptionL100({
           wheelPowerW: wheelPowerTarget,
           speedKmh: params.speedKmh,

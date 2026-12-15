@@ -451,12 +451,13 @@ export function AdminPage({ notify }: { notify: (message: string) => void }) {
               />
               <SelectField
                 label={t('admin.powertrain')}
-                value={(draft.powertrain ?? 'ice') as 'ice' | 'ev'}
+                value={(draft.powertrain ?? 'ice') as 'ice' | 'ev' | 'hybrid'}
                 options={[
                   { value: 'ice', label: t('admin.ice') },
+                  { value: 'hybrid', label: t('admin.hybrid') },
                   { value: 'ev', label: t('admin.ev') },
                 ]}
-                onChange={(v) => setDraft({ ...draft, powertrain: v as 'ice' | 'ev' })}
+                onChange={(v) => setDraft({ ...draft, powertrain: v as 'ice' | 'ev' | 'hybrid' })}
               />
               <SelectField
                 label={t('admin.fuel')}
