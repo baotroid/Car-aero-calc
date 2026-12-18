@@ -1,0 +1,266 @@
+{
+  "brand": "Nissan",
+  "records": [
+    {
+      "bodyType": "suv",
+      "powertrain": "ev",
+      "fuel": "petrol",
+      "drivetrainEff": 0.94,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "frontalAreaM2": null,
+      "id": "nissan-ariya-2022",
+      "brand": "Nissan",
+      "model": "Ariya",
+      "year": 2022,
+      "trim": "63 kWh FWD",
+      "widthM": 1.855,
+      "heightM": 1.665,
+      "lengthM": 4.595,
+      "wheelbaseM": 2.775,
+      "massKg": 1925,
+      "clearanceM": 0.18,
+      "powerKw": 160,
+      "cd": 0.29,
+      "cdSource": "manufacturer",
+      "verified": false,
+      "documents": [
+        {
+          "title": "Nissan — Ariya specifications (Cd 0.29)",
+          "url": "https://www3.nissan.co.jp/content/dam/Nissan/jp/vehicles/ariya/2111/pdf/ariya_b6_b6limited_specificationssheet.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "cd"
+          ]
+        }
+      ]
+    },
+    {
+      "bodyType": "hatchback",
+      "powertrain": "ev",
+      "fuel": "petrol",
+      "drivetrainEff": 0.94,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "frontalAreaM2": null,
+      "id": "nissan-leaf-gen2-2022-us-s",
+      "brand": "Nissan",
+      "model": "LEAF",
+      "year": 2022,
+      "trim": "Gen 2 · US · S 40 kWh (not PLUS)",
+      "modelAliases": [
+        "LEAF Gen 2"
+      ],
+      "powerKw": 110,
+      "widthM": 1.791,
+      "heightM": 1.56,
+      "lengthM": 4.481,
+      "wheelbaseM": 2.7,
+      "clearanceM": 0.15,
+      "massKg": 0,
+      "cd": 0.28,
+      "cdSource": "manufacturer",
+      "verified": true,
+      "documents": [
+        {
+          "title": "Nissan USA MY2022 LEAF (not PLUS) table, Mechanical and Exterior dimensions: Cd is shared by S/SV; height 61.4 in is for S. A later model comparison quotes a different prior-LEAF value without the same model-year/trim specificity; this row follows the dedicated MY2022 sheet.",
+          "url": "https://usa.nissannews.com/en-US/releases/2022-nissan-leaf-specifications",
+          "type": "manufacturer",
+          "fields": [
+            "cd"
+          ]
+        },
+        {
+          "title": "Nissan — LEAF 2022: dimensions",
+          "url": "https://usa.nissannews.com/en-US/releases/2022-nissan-leaf-specifications",
+          "type": "manufacturer",
+          "fields": [
+            "widthM",
+            "heightM",
+            "lengthM",
+            "wheelbaseM",
+            "clearanceM"
+          ]
+        },
+        {
+          "title": "Nissan — LEAF 2022: powertrain",
+          "url": "https://usa.nissannews.com/en-US/releases/2022-nissan-leaf-specifications",
+          "type": "manufacturer",
+          "fields": [
+            "powerKw"
+          ]
+        }
+      ]
+    },
+    {
+      "bodyType": "hatchback",
+      "powertrain": "ev",
+      "fuel": "petrol",
+      "drivetrainEff": 0.94,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "frontalAreaM2": null,
+      "id": "nissan-leaf-gen1-2017-us",
+      "brand": "Nissan",
+      "model": "LEAF",
+      "year": 2017,
+      "trim": "Gen 1 (late) · US · 30 kWh (S / SV / SL)",
+      "modelAliases": [
+        "LEAF Gen 1 (late)"
+      ],
+      "powerKw": 80,
+      "widthM": 1.77,
+      "heightM": 1.549,
+      "lengthM": 4.445,
+      "wheelbaseM": 2.7,
+      "clearanceM": 0.16,
+      "massKg": 0,
+      "cd": 0.28,
+      "cdSource": "manufacturer",
+      "verified": true,
+      "documents": [
+        {
+          "title": "Nissan USA, 2017 LEAF Specifications, Mechanical and Exterior dimensions. Common Cd in the US MY2017 spec table, not a value averaged across model years.",
+          "url": "https://usa.nissannews.com/en-US/releases/2017-nissan-leaf-specifications",
+          "type": "manufacturer",
+          "fields": [
+            "cd"
+          ]
+        },
+        {
+          "title": "Nissan — LEAF 2017: dimensions",
+          "url": "https://usa.nissannews.com/en-US/releases/2017-nissan-leaf-specifications",
+          "type": "manufacturer",
+          "fields": [
+            "widthM",
+            "heightM",
+            "lengthM",
+            "wheelbaseM",
+            "clearanceM"
+          ]
+        },
+        {
+          "title": "Nissan — LEAF 2017: powertrain",
+          "url": "https://usa.nissannews.com/en-US/releases/2017-nissan-leaf-specifications",
+          "type": "manufacturer",
+          "fields": [
+            "powerKw"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nissan-qashqai-j12-2022",
+      "brand": "Nissan",
+      "model": "Qashqai (J12)",
+      "year": 2022,
+      "bodyType": "suv",
+      "cd": 0.32,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.84,
+      "heightM": 1.625,
+      "massKg": 1490,
+      "clearanceM": 0.19,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 116,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.35,
+      "evEff": 0.9,
+      "verified": false
+    },
+    {
+      "id": "nissan-rogue-t33-2022",
+      "brand": "Nissan",
+      "model": "Rogue (T33)",
+      "year": 2022,
+      "bodyType": "suv",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.84,
+      "heightM": 1.715,
+      "lengthM": 4.645,
+      "wheelbaseM": 2.705,
+      "massKg": 1560,
+      "clearanceM": 0.21,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 135,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
+    },
+    {
+      "id": "nissan-terrano-2016",
+      "brand": "Nissan",
+      "model": "Terrano",
+      "year": 2016,
+      "bodyType": "suv",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.822,
+      "heightM": 1.675,
+      "lengthM": 4.316,
+      "wheelbaseM": 2.63,
+      "massKg": 1350,
+      "clearanceM": 0.21,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 84,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
+    },
+    {
+      "id": "nissan-xtrail-t32-2019",
+      "brand": "Nissan",
+      "model": "X-Trail (T32)",
+      "year": 2019,
+      "bodyType": "suv",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.82,
+      "heightM": 1.715,
+      "lengthM": 4.64,
+      "wheelbaseM": 2.705,
+      "massKg": 1555,
+      "clearanceM": 0.21,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 130,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
+    },
+    {
+      "id": "nissan-xtrail-epower-2023",
+      "brand": "Nissan",
+      "model": "X-Trail e-Power",
+      "year": 2023,
+      "bodyType": "suv",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.84,
+      "heightM": 1.725,
+      "lengthM": 4.68,
+      "wheelbaseM": 2.705,
+      "massKg": 1700,
+      "clearanceM": 0.21,
+      "powertrain": "hybrid",
+      "fuel": "petrol",
+      "powerKw": 150,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.36,
+      "evEff": 0.9,
+      "verified": false
+    }
+  ]
+}

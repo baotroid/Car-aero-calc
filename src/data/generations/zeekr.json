@@ -1,0 +1,39 @@
+{
+  "brand": "Zeekr",
+  "records": [
+    {
+      "bodyType": "liftback",
+      "powertrain": "ev",
+      "fuel": "petrol",
+      "drivetrainEff": 0.94,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "frontalAreaM2": null,
+      "id": "zeekr-001-2022",
+      "brand": "Zeekr",
+      "model": "001",
+      "year": 2022,
+      "trim": "Long Range RWD",
+      "widthM": 1.999,
+      "heightM": 1.56,
+      "lengthM": 4.97,
+      "wheelbaseM": 3.005,
+      "massKg": 2360,
+      "clearanceM": 0.16,
+      "powerKw": 200,
+      "cd": 0.23,
+      "cdSource": "manufacturer",
+      "verified": false,
+      "documents": [
+        {
+          "title": "Zeekr — 001 (Cd 0.23)",
+          "url": "https://www.zeekr.com/en/001",
+          "type": "manufacturer",
+          "fields": [
+            "cd"
+          ]
+        }
+      ]
+    }
+  ]
+}

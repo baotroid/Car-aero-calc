@@ -1,0 +1,28 @@
+{
+  "brand": "Jetour",
+  "records": [
+    {
+      "id": "jetour-dashing-2023",
+      "brand": "Jetour",
+      "model": "Dashing",
+      "year": 2023,
+      "bodyType": "suv",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.91,
+      "heightM": 1.7,
+      "lengthM": 4.59,
+      "wheelbaseM": 2.72,
+      "massKg": 1550,
+      "clearanceM": 0.19,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 145,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
+    }
+  ]
+}

@@ -3,7 +3,14 @@ import { defaultParams } from '../core/vehicle';
 import type { VehicleParams } from '../core/types';
 import { sanitizeGeometry } from '../core/geometryCd';
 
-/** Параметры, которые переносятся ссылкой «Поделиться» (без фото и прочего мусора). */
+/**
+ * Параметры, которые переносятся ссылкой «Поделиться» (без фото и прочего мусора).
+ *
+ * v1 (legacy, только чтение): JSON с длинными ключами, все числовые поля обязательны.
+ * v2 (запись): короткие ключи, значения по умолчанию опускаются, булевы флаги —
+ * битовой маской. Ссылка получается в разы короче: такой токен не разрывается
+ * при переносе в мессенджерах и QR-код остаётся сканируемым.
+ */
 const NUMERIC_KEYS = [
   'widthM',
   'heightM',
@@ -24,26 +31,43 @@ const BOOLEAN_KEYS = ['roofBox', 'roofRack', 'openWindows', 'aeroKit', 'undertra
 
 const OPTIONAL_NUMERIC = ['cd', 'cdOverride', 'frontalAreaM2', 'cdBaseOverride'] as const;
 
+const NUMERIC_V2: ReadonlyArray<readonly [typeof NUMERIC_KEYS[number], string]> = [
+  ['widthM', 'w'], ['heightM', 'h'], ['massKg', 'ms'], ['clearanceM', 'cl'],
+  ['rollingResistance', 'rr'], ['drivetrainEff', 'de'], ['engineEff', 'ee'], ['evEff', 'ev'],
+  ['availablePowerKw', 'ap'], ['speedKmh', 'sp'], ['slopeDeg', 'sl'], ['airTempC', 'at'],
+  ['airPressureKPa', 'pr'],
+];
+
 type ShareToken = Record<string, unknown>;
 
+function boolMask(params: VehicleParams): number {
+  return BOOLEAN_KEYS.reduce((mask, key, i) => mask | (params[key] ? 1 << i : 0), 0);
+}
+
 export function encodeShareParams(params: VehicleParams): string {
-  const compact: ShareToken = {
-    v: 1,
-    b: params.brand,
-    m: params.model,
-    y: params.year,
-    bt: params.bodyType,
-    am: params.areaMode,
-    pt: params.powertrain,
-    f: params.fuel,
-  };
+  const defaults = defaultParams();
+  const compact: ShareToken = { v: 2 };
+  if (params.brand) compact.b = params.brand;
+  if (params.model) compact.m = params.model;
+  if (params.year != null) compact.y = params.year;
   if (params.trim) compact.tr = params.trim;
-  if (params.geometry) compact.geometry = sanitizeGeometry(params.geometry);
-  if (params.ratedPowerKw) compact.ratedPowerKw = params.ratedPowerKw;
-  if (params.areaMode === 'photo' && params.photoAreaMethod) compact.photoAreaMethod = params.photoAreaMethod;
-  for (const key of NUMERIC_KEYS) compact[key] = params[key];
-  for (const key of BOOLEAN_KEYS) compact[key] = params[key];
-  for (const key of OPTIONAL_NUMERIC) if (params[key] != null) compact[key] = params[key];
+  if (params.bodyType !== defaults.bodyType) compact.bt = params.bodyType;
+  if (params.areaMode !== defaults.areaMode) compact.am = params.areaMode;
+  if (params.powertrain !== defaults.powertrain) compact.pt = params.powertrain;
+  if (params.fuel !== defaults.fuel) compact.f = params.fuel;
+  if (params.geometry) compact.g = sanitizeGeometry(params.geometry);
+  if (params.ratedPowerKw) compact.rp = params.ratedPowerKw;
+  if (params.tireSize) compact.ts = params.tireSize;
+  if (params.areaMode === 'photo' && params.photoAreaMethod) compact.pm = params.photoAreaMethod;
+  for (const [key, short] of NUMERIC_V2) {
+    if (params[key] !== defaults[key]) compact[short] = params[key];
+  }
+  const mask = boolMask(params);
+  if (mask !== boolMask(defaults)) compact.bm = mask;
+  if (params.cd != null) compact.cd = params.cd;
+  if (params.cdOverride != null) compact.co = params.cdOverride;
+  if (params.frontalAreaM2 != null) compact.fa = params.frontalAreaM2;
+  if (params.cdBaseOverride != null) compact.cb = params.cdBaseOverride;
   return toBase64Url(JSON.stringify(compact));
 }
 
@@ -52,41 +76,83 @@ export function decodeShareParams(token: string): VehicleParams | null {
     const raw = fromBase64Url(token);
     if (!raw) return null;
     const data = JSON.parse(raw) as ShareToken;
-    if (!data || typeof data !== 'object' || data.v !== 1) return null;
-
-    const params = defaultParams();
-    if (typeof data.b === 'string') params.brand = clampText(data.b, 60);
-    if (typeof data.m === 'string') params.model = clampText(data.m, 80);
-    if (typeof data.tr === 'string') params.trim = clampText(data.tr, 100);
-    if (typeof data.y === 'number' && Number.isFinite(data.y)) params.year = Math.round(data.y);
-    if (typeof data.bt === 'string' && Object.hasOwn(BODY_TYPES, data.bt)) params.bodyType = data.bt as BodyTypeId;
-    if (data.am === 'auto' || data.am === 'manual' || data.am === 'photo') params.areaMode = data.am;
-    params.geometry = sanitizeGeometry(data.geometry);
-    if (typeof data.ratedPowerKw === 'number' && data.ratedPowerKw >= 1 && data.ratedPowerKw <= 3000) params.ratedPowerKw = data.ratedPowerKw;
-    if (params.areaMode === 'photo' && (data.photoAreaMethod === 'outline' || data.photoAreaMethod === 'box')) params.photoAreaMethod = data.photoAreaMethod;
-    if (data.pt === 'ice' || data.pt === 'ev' || data.pt === 'hybrid') params.powertrain = data.pt;
-    if (data.f === 'petrol' || data.f === 'diesel' || data.f === 'lpg') params.fuel = data.f;
-
-    for (const key of NUMERIC_KEYS) {
-      const value = data[key];
-      if (typeof value !== 'number' || !Number.isFinite(value)) return null;
-      params[key] = value;
-    }
-    for (const key of BOOLEAN_KEYS) {
-      const value = data[key];
-      if (typeof value === 'boolean') params[key] = value;
-    }
-    for (const key of OPTIONAL_NUMERIC) {
-      const value = data[key];
-      if (typeof value === 'number' && Number.isFinite(value)) params[key] = value;
-    }
-    if (params.cdOverride != null) params.cdSource = 'manual';
-    else if (params.cd != null) params.cdSource = 'manufacturer';
-    else params.cdSource = 'estimate';
-    return params;
+    if (data.v === 2) return decodeV2(data);
+    if (data.v !== 1) return null;
+    return decodeV1(data);
   } catch {
     return null;
   }
+}
+
+function finishDecoded(params: VehicleParams): VehicleParams {
+  if (params.cdOverride != null) params.cdSource = 'manual';
+  else if (params.cd != null) params.cdSource = 'manufacturer';
+  else params.cdSource = 'estimate';
+  return params;
+}
+
+function decodeV2(data: ShareToken): VehicleParams | null {
+  const params = defaultParams();
+  if (typeof data.b === 'string') params.brand = clampText(data.b, 60);
+  if (typeof data.m === 'string') params.model = clampText(data.m, 80);
+  if (typeof data.tr === 'string') params.trim = clampText(data.tr, 100);
+  if (typeof data.ts === 'string') params.tireSize = clampText(data.ts, 20);
+  if (typeof data.y === 'number' && Number.isFinite(data.y)) params.year = Math.round(data.y);
+  if (typeof data.bt === 'string' && Object.hasOwn(BODY_TYPES, data.bt)) params.bodyType = data.bt as BodyTypeId;
+  if (data.am === 'auto' || data.am === 'manual' || data.am === 'photo') params.areaMode = data.am;
+  if (data.pt === 'ice' || data.pt === 'ev' || data.pt === 'hybrid') params.powertrain = data.pt;
+  if (data.f === 'petrol' || data.f === 'diesel' || data.f === 'lpg') params.fuel = data.f;
+  params.geometry = sanitizeGeometry(data.g);
+  if (typeof data.rp === 'number' && data.rp >= 1 && data.rp <= 3000) params.ratedPowerKw = data.rp;
+  if (params.areaMode === 'photo' && (data.pm === 'outline' || data.pm === 'box')) params.photoAreaMethod = data.pm;
+  for (const [key, short] of NUMERIC_V2) {
+    const value = data[short];
+    if (value === undefined) continue;
+    if (typeof value !== 'number' || !Number.isFinite(value)) return null;
+    params[key] = value;
+  }
+  if (typeof data.bm === 'number' && Number.isFinite(data.bm)) {
+    BOOLEAN_KEYS.forEach((key, i) => { params[key] = (data.bm as number) & (1 << i) ? true : false; });
+  }
+  const optional: Array<[string, keyof VehicleParams]> = [['cd', 'cd'], ['co', 'cdOverride'], ['fa', 'frontalAreaM2'], ['cb', 'cdBaseOverride']];
+  for (const [short, key] of optional) {
+    const value = data[short];
+    if (value === undefined) continue;
+    if (typeof value !== 'number' || !Number.isFinite(value)) return null;
+    (params[key] as number | null) = value;
+  }
+  return finishDecoded(params);
+}
+
+function decodeV1(data: ShareToken): VehicleParams | null {
+  const params = defaultParams();
+  if (typeof data.b === 'string') params.brand = clampText(data.b, 60);
+  if (typeof data.m === 'string') params.model = clampText(data.m, 80);
+  if (typeof data.tr === 'string') params.trim = clampText(data.tr, 100);
+  if (typeof data.y === 'number' && Number.isFinite(data.y)) params.year = Math.round(data.y);
+  if (typeof data.bt === 'string' && Object.hasOwn(BODY_TYPES, data.bt)) params.bodyType = data.bt as BodyTypeId;
+  if (data.am === 'auto' || data.am === 'manual' || data.am === 'photo') params.areaMode = data.am;
+  params.geometry = sanitizeGeometry(data.geometry);
+  if (typeof data.ratedPowerKw === 'number' && data.ratedPowerKw >= 1 && data.ratedPowerKw <= 3000) params.ratedPowerKw = data.ratedPowerKw;
+  if (typeof data.tireSize === 'string') params.tireSize = clampText(data.tireSize, 20);
+  if (params.areaMode === 'photo' && (data.photoAreaMethod === 'outline' || data.photoAreaMethod === 'box')) params.photoAreaMethod = data.photoAreaMethod;
+  if (data.pt === 'ice' || data.pt === 'ev' || data.pt === 'hybrid') params.powertrain = data.pt;
+  if (data.f === 'petrol' || data.f === 'diesel' || data.f === 'lpg') params.fuel = data.f;
+
+  for (const key of NUMERIC_KEYS) {
+    const value = data[key];
+    if (typeof value !== 'number' || !Number.isFinite(value)) return null;
+    params[key] = value;
+  }
+  for (const key of BOOLEAN_KEYS) {
+    const value = data[key];
+    if (typeof value === 'boolean') params[key] = value;
+  }
+  for (const key of OPTIONAL_NUMERIC) {
+    const value = data[key];
+    if (typeof value === 'number' && Number.isFinite(value)) params[key] = value;
+  }
+  return finishDecoded(params);
 }
 
 export function buildShareLink(params: VehicleParams): string {
@@ -116,10 +182,16 @@ function fromBase64Url(token: string): string | null {
   try {
     const base64 = token.replace(/-/g, '+').replace(/_/g, '/');
     const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
-    const binary = atob(padded);
-    const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+    const bytes = Uint8Array.from(binaryToBytes(padded));
     return new TextDecoder().decode(bytes);
   } catch {
     return null;
   }
+}
+
+function binaryToBytes(base64: string): Uint8Array {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return bytes;
 }

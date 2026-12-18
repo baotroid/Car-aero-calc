@@ -4,7 +4,7 @@ import type { DocumentedField } from '../data/vehicleEvidence';
 import { useI18n } from '../i18n/I18nProvider';
 import { aeroText } from '../i18n/aeroGeometry';
 import type { VehicleOrigin } from '../state/vehicleSelection';
-import { presetTitle } from '../api/presets';
+import { presetTitle } from '../api/presetCore';
 
 const recordId = 'vehicle-specification-record';
 

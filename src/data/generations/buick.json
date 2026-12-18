@@ -1,0 +1,28 @@
+{
+  "brand": "Buick",
+  "records": [
+    {
+      "id": "buick-encore-2022",
+      "brand": "Buick",
+      "model": "Encore",
+      "year": 2022,
+      "bodyType": "suv",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.775,
+      "heightM": 1.65,
+      "lengthM": 4.275,
+      "wheelbaseM": 2.575,
+      "massKg": 1360,
+      "clearanceM": 0.16,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 101,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
+    }
+  ]
+}

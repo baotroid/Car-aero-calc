@@ -1,0 +1,39 @@
+{
+  "brand": "XPeng",
+  "records": [
+    {
+      "bodyType": "liftback",
+      "powertrain": "ev",
+      "fuel": "petrol",
+      "drivetrainEff": 0.94,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "frontalAreaM2": null,
+      "id": "xpeng-p7-2022",
+      "brand": "XPeng",
+      "model": "P7",
+      "year": 2022,
+      "trim": "Long Range RWD",
+      "widthM": 1.896,
+      "heightM": 1.45,
+      "lengthM": 4.88,
+      "wheelbaseM": 2.999,
+      "massKg": 2120,
+      "clearanceM": 0.14,
+      "powerKw": 203,
+      "cd": 0.236,
+      "cdSource": "manufacturer",
+      "verified": false,
+      "documents": [
+        {
+          "title": "XPeng — P7 (Cd 0.236)",
+          "url": "https://www.xpeng.com/p7",
+          "type": "manufacturer",
+          "fields": [
+            "cd"
+          ]
+        }
+      ]
+    }
+  ]
+}

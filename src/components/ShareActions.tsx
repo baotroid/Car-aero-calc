@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { buildShareLink, encodeShareParams } from '../state/shareUrl';
+import { qrSvgForLink } from '../state/shareQr';
 import { useI18n } from '../i18n/I18nProvider';
 import type { Locale } from '../i18n/dictionary';
 import { aeroText } from '../i18n/aeroGeometry';
@@ -159,7 +160,9 @@ export function ShareActions({ params, result, notify }: ShareActionsProps) {
         brand: t('app.name'),
         bodyLine: `${t(`body.${params.bodyType}`)} · ${n(params.massKg, 0)} ${t('unit.kg')} · ${n(result.speedKmh, 0)} ${t('unit.kmh')}`,
         fuelOrEv:
-          params.powertrain === 'ev' ? t('result.ev') : `${params.powertrain === 'hybrid' ? t('confirm.hybrid') : t('result.ice')} · ${t(`fuel.${params.fuel}`)} (${FUEL_TYPES[params.fuel].densityKgPerL} kg/L)`,
+          params.powertrain === 'ev'
+            ? `${t('result.ev')}${params.ratedPowerKw ? ` · ${n(params.ratedPowerKw, 0)} ${t('unit.kw')}` : ''}`
+            : `${params.powertrain === 'hybrid' ? t('confirm.hybrid') : t('result.ice')} · ${t(`fuel.${params.fuel}`)}${params.ratedPowerKw ? ` · ${n(params.ratedPowerKw, 0)} ${t('unit.kw')}` : ''} (${FUEL_TYPES[params.fuel].densityKgPerL} kg/L)`,
       });
       const url = drawn ? canvas.toDataURL('image/png') : '';
       setPngUrl(url.startsWith('data:image/png;') ? url : null);
@@ -207,6 +210,8 @@ export function ShareActions({ params, result, notify }: ShareActionsProps) {
     if (!copyStatus.copied) return labels.manualCopy;
     return t(target === 'text' ? 'share.copiedText' : 'share.copiedLink');
   };
+
+  const qrSvg = useMemo(() => qrSvgForLink(link), [link]);
 
   const filename = `aero-${(params.brand || 'car').toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${result.cd.toFixed(3)}.png`;
 
@@ -280,6 +285,12 @@ export function ShareActions({ params, result, notify }: ShareActionsProps) {
             <button className="btn" type="button" onClick={() => void copy('link')}>
               {t('share.copyLink')}
             </button>
+            {qrSvg ? (
+              <figure className="share-qr" style={{ margin: '10px 0 0', maxWidth: 240 }}>
+                <div dangerouslySetInnerHTML={{ __html: qrSvg }} />
+                <figcaption className="hint">{t('share.qrCaption')}</figcaption>
+              </figure>
+            ) : null}
             <p className="share-dialog__status" role="status">{statusMessage('link')}</p>
           </div>
 
@@ -363,8 +374,8 @@ function drawCard(canvas: HTMLCanvasElement, data: CardData) {
   ctx.stroke();
 
   ctx.fillStyle = '#94a3b8';
-  ctx.font = font(600, 19);
-  ctx.fillText(clip(ctx, data.cardCd, 320), 116, 280);
+  ctx.font = font(600, 18);
+  ctx.fillText(clip(ctx, data.cardCd, 332), 116, 280);
 
   ctx.fillStyle = '#e0f2fe';
   ctx.font = font(700, data.cd.startsWith('≈') ? 88 : 112);
@@ -389,12 +400,14 @@ function drawCard(canvas: HTMLCanvasElement, data: CardData) {
     ctx.textAlign = 'right';
     ctx.fillText(clip(ctx, value, 250), W - 96, y + 2);
     ctx.textAlign = 'left';
-    y += 58;
+    // Разделитель — сразу под строкой текста (базовая линия + 18), а не между строками.
     ctx.strokeStyle = 'rgba(148,163,184,0.14)';
+    ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(522, y - 22);
-    ctx.lineTo(W - 96, y - 22);
+    ctx.moveTo(522, y + 18);
+    ctx.lineTo(W - 96, y + 18);
     ctx.stroke();
+    y += 58;
   }
 
   ctx.fillStyle = 'rgba(148,163,184,0.9)';

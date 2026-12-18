@@ -1,0 +1,39 @@
+{
+  "brand": "Rivian",
+  "records": [
+    {
+      "bodyType": "offroad",
+      "powertrain": "ev",
+      "fuel": "petrol",
+      "drivetrainEff": 0.94,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "frontalAreaM2": null,
+      "id": "rivian-r1t-2022",
+      "brand": "Rivian",
+      "model": "R1T",
+      "year": 2022,
+      "trim": "Quad-Motor",
+      "widthM": 2.022,
+      "heightM": 1.76,
+      "lengthM": 5.522,
+      "wheelbaseM": 3.449,
+      "massKg": 3140,
+      "clearanceM": 0.36,
+      "powerKw": 620,
+      "cd": 0.3,
+      "cdSource": "manufacturer",
+      "verified": false,
+      "documents": [
+        {
+          "title": "Rivian — R1T (Cd 0.30)",
+          "url": "https://rivian.com/r1t",
+          "type": "manufacturer",
+          "fields": [
+            "cd"
+          ]
+        }
+      ]
+    }
+  ]
+}

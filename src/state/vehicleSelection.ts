@@ -1,4 +1,4 @@
-import type { CarPreset } from '../api/presets';
+import type { CarPreset } from '../api/presetCore';
 import type { VehicleParams } from '../core/types';
 import { defaultParams } from '../core/vehicle';
 

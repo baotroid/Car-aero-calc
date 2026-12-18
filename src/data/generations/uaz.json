@@ -1,0 +1,26 @@
+{
+  "brand": "UAZ",
+  "records": [
+    {
+      "id": "uaz-patriot-2020",
+      "brand": "UAZ",
+      "model": "Patriot",
+      "year": 2020,
+      "bodyType": "offroad",
+      "cd": 0.45,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 2.09,
+      "heightM": 1.91,
+      "massKg": 2170,
+      "clearanceM": 0.21,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 110,
+      "drivetrainEff": 0.88,
+      "engineEff": 0.3,
+      "evEff": 0.9,
+      "verified": false
+    }
+  ]
+}

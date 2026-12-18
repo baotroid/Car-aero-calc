@@ -1,0 +1,61 @@
+{
+  "brand": "Volvo",
+  "records": [
+    {
+      "bodyType": "suv",
+      "powertrain": "ev",
+      "fuel": "petrol",
+      "drivetrainEff": 0.94,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "frontalAreaM2": null,
+      "id": "volvo-ex30-2024",
+      "brand": "Volvo",
+      "model": "EX30",
+      "year": 2024,
+      "trim": "Single Motor Extended Range",
+      "widthM": 1.838,
+      "heightM": 1.555,
+      "lengthM": 4.233,
+      "wheelbaseM": 2.65,
+      "massKg": 1772,
+      "clearanceM": 0.18,
+      "powerKw": 200,
+      "cd": 0.28,
+      "cdSource": "manufacturer",
+      "verified": false,
+      "documents": [
+        {
+          "title": "Volvo Cars — EX30 (Cd 0.28)",
+          "url": "https://www.volvocars.com/intl/v/fully-electric/ex30",
+          "type": "manufacturer",
+          "fields": [
+            "cd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "volvo-xc90-2020",
+      "brand": "Volvo",
+      "model": "XC90 II",
+      "year": 2020,
+      "bodyType": "suv",
+      "cd": 0.3,
+      "cdSource": "manufacturer",
+      "frontalAreaM2": 2.79,
+      "widthM": 1.928,
+      "heightM": 1.776,
+      "massKg": 2100,
+      "clearanceM": 0.227,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 184,
+      "drivetrainEff": 0.91,
+      "engineEff": 0.36,
+      "evEff": 0.9,
+      "verified": false,
+      "generation": "II"
+    }
+  ]
+}

@@ -1,0 +1,517 @@
+{
+  "brand": "Volkswagen",
+  "records": [
+    {
+      "bodyType": "hatchback",
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "frontalAreaM2": null,
+      "id": "vw-golf-mk7-2019-us-14t",
+      "brand": "Volkswagen",
+      "model": "Golf",
+      "year": 2019,
+      "trim": "Mk7 (facelift) · US · 1.4 TSI",
+      "modelAliases": [
+        "Golf Mk7 (facelift)"
+      ],
+      "powerKw": 109.6,
+      "widthM": 1.799,
+      "heightM": 1.477,
+      "lengthM": 4.258,
+      "wheelbaseM": 2.637,
+      "clearanceM": 0.137,
+      "massKg": 0,
+      "cd": 0.29,
+      "cdSource": "manufacturer",
+      "verified": true,
+      "documents": [
+        {
+          "title": "VW of America, 2019 Golf Technical Specifications: ENGINE (147 SAE hp), BODY, CHASSIS AND SUSPENSION, DIMENSIONS.",
+          "url": "https://media.vw.com/assets/documents/original/9069-2019GolfTechSpecsFinal.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "cd"
+          ]
+        },
+        {
+          "title": "Volkswagen — Golf 2019: dimensions",
+          "url": "https://media.vw.com/assets/documents/original/9069-2019GolfTechSpecsFinal.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "widthM",
+            "heightM",
+            "lengthM",
+            "wheelbaseM",
+            "clearanceM"
+          ]
+        },
+        {
+          "title": "Volkswagen — Golf 2019: powertrain",
+          "url": "https://media.vw.com/assets/documents/original/9069-2019GolfTechSpecsFinal.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "powerKw"
+          ]
+        }
+      ]
+    },
+    {
+      "bodyType": "hatchback",
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "frontalAreaM2": null,
+      "id": "vw-golf-gti-mk8-2022-us",
+      "brand": "Volkswagen",
+      "model": "Golf GTI",
+      "year": 2022,
+      "trim": "Mk8 · US · 2.0 TSI",
+      "modelAliases": [
+        "Golf GTI Mk8"
+      ],
+      "powerKw": 179.7,
+      "widthM": 1.789,
+      "heightM": 1.464,
+      "lengthM": 4.287,
+      "wheelbaseM": 2.631,
+      "clearanceM": 0.119,
+      "massKg": 0,
+      "cd": 0.31,
+      "cdSource": "manufacturer",
+      "verified": true,
+      "documents": [
+        {
+          "title": "VW of America, 2022 Golf GTI Technical Specifications, final v2: ENGINE (241 SAE hp), BODY, CHASSIS AND SUSPENSION, DIMENSIONS.",
+          "url": "https://media.vw.com/assets/documents/original/14657-2022GolfGTITechnicalSpecsFinalv2.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "cd"
+          ]
+        },
+        {
+          "title": "Volkswagen — Golf GTI 2022: dimensions",
+          "url": "https://media.vw.com/assets/documents/original/14657-2022GolfGTITechnicalSpecsFinalv2.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "widthM",
+            "heightM",
+            "lengthM",
+            "wheelbaseM",
+            "clearanceM"
+          ]
+        },
+        {
+          "title": "Volkswagen — Golf GTI 2022: powertrain",
+          "url": "https://media.vw.com/assets/documents/original/14657-2022GolfGTITechnicalSpecsFinalv2.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "powerKw"
+          ]
+        }
+      ]
+    },
+    {
+      "bodyType": "hatchback",
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "frontalAreaM2": null,
+      "id": "vw-golf-gti-mk7-2019-us",
+      "brand": "Volkswagen",
+      "model": "Golf GTI",
+      "year": 2019,
+      "trim": "Mk7 (facelift) · US · 2.0 TSI",
+      "modelAliases": [
+        "Golf GTI Mk7 (facelift)"
+      ],
+      "powerKw": 170,
+      "widthM": 1.799,
+      "heightM": 1.467,
+      "lengthM": 4.268,
+      "wheelbaseM": 2.631,
+      "clearanceM": 0.129,
+      "massKg": 0,
+      "cd": 0.31,
+      "cdSource": "manufacturer",
+      "verified": true,
+      "documents": [
+        {
+          "title": "VW of America, 2019 Golf GTI Technical Specifications: ENGINE (228 hp with premium gasoline), BODY, CHASSIS AND SUSPENSION, DIMENSIONS.",
+          "url": "https://media.vw.com/assets/documents/original/9427-2019GolfGTITechSpecsFinal.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "cd"
+          ]
+        },
+        {
+          "title": "Volkswagen — Golf GTI 2019: dimensions",
+          "url": "https://media.vw.com/assets/documents/original/9427-2019GolfGTITechSpecsFinal.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "widthM",
+            "heightM",
+            "lengthM",
+            "wheelbaseM",
+            "clearanceM"
+          ]
+        },
+        {
+          "title": "Volkswagen — Golf GTI 2019: powertrain",
+          "url": "https://media.vw.com/assets/documents/original/9427-2019GolfGTITechSpecsFinal.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "powerKw"
+          ]
+        }
+      ]
+    },
+    {
+      "bodyType": "hatchback",
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "frontalAreaM2": null,
+      "id": "vw-golf-iv-generation-my04-au",
+      "brand": "Volkswagen",
+      "model": "Golf IV",
+      "year": 2004,
+      "trim": "1.6 Generation · 5d · 5MT · MY04 AU",
+      "modelAliases": [
+        "Golf",
+        "Golf Mk4",
+        "Golf 4",
+        "Golf 1J"
+      ],
+      "widthM": 1.735,
+      "heightM": 1.439,
+      "lengthM": 4.149,
+      "wheelbaseM": 2.511,
+      "massKg": 1151,
+      "powerKw": 75,
+      "clearanceM": 0.12,
+      "cd": null,
+      "cdSource": "estimate",
+      "verified": false,
+      "documents": [
+        {
+          "title": "CarsGuide — Volkswagen Golf 2004 1.6 Generation, 5 SP Manual (Australia)",
+          "url": "https://www.carsguide.com.au/volkswagen/golf/price/2004/16-generation",
+          "type": "secondary",
+          "fields": [
+            "widthM",
+            "heightM",
+            "lengthM",
+            "wheelbaseM",
+            "massKg",
+            "powerKw",
+            "clearanceM"
+          ]
+        }
+      ],
+      "generation": "IV"
+    },
+    {
+      "bodyType": "hatchback",
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "frontalAreaM2": null,
+      "id": "vw-golf-r-mk7-2019-us",
+      "brand": "Volkswagen",
+      "model": "Golf R",
+      "year": 2019,
+      "trim": "Mk7 (facelift) · US · 2.0 TSI 4Motion",
+      "modelAliases": [
+        "Golf R Mk7 (facelift)"
+      ],
+      "powerKw": 214.8,
+      "widthM": 1.799,
+      "heightM": 1.436,
+      "lengthM": 4.276,
+      "wheelbaseM": 2.63,
+      "clearanceM": 0.122,
+      "massKg": 0,
+      "cd": 0.32,
+      "cdSource": "manufacturer",
+      "verified": true,
+      "documents": [
+        {
+          "title": "VW of America, 2019 Golf R Technical Specifications: ENGINE (288 SAE hp), BODY, CHASSIS AND SUSPENSION, DIMENSIONS.",
+          "url": "https://media.vw.com/assets/documents/original/9073-2019GolfRTechSpecsFINAL.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "cd"
+          ]
+        },
+        {
+          "title": "Volkswagen — Golf R 2019: dimensions",
+          "url": "https://media.vw.com/assets/documents/original/9073-2019GolfRTechSpecsFINAL.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "widthM",
+            "heightM",
+            "lengthM",
+            "wheelbaseM",
+            "clearanceM"
+          ]
+        },
+        {
+          "title": "Volkswagen — Golf R 2019: powertrain",
+          "url": "https://media.vw.com/assets/documents/original/9073-2019GolfRTechSpecsFINAL.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "powerKw"
+          ]
+        }
+      ]
+    },
+    {
+      "bodyType": "hatchback",
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "frontalAreaM2": null,
+      "id": "vw-golf-r-mk8-my22-us",
+      "brand": "Volkswagen",
+      "model": "Golf R Mk8",
+      "year": 2022,
+      "trim": "2.0 TSI · 315 hp SAE · US · 6MT",
+      "modelAliases": [
+        "Golf R",
+        "Golf R VIII"
+      ],
+      "widthM": 1.789,
+      "heightM": 1.465,
+      "lengthM": 4.29,
+      "wheelbaseM": 2.63,
+      "massKg": 1550,
+      "clearanceM": 0.12,
+      "powerKw": 234.9,
+      "cd": 0.33,
+      "cdSource": "manufacturer",
+      "verified": true,
+      "documents": [
+        {
+          "title": "Volkswagen of America — 2022 Golf R Technical Specifications",
+          "url": "https://media.vw.com/assets/documents/original/14658-2022GolfRTechnicalSpecsFinalv2.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "cd",
+            "powerKw",
+            "widthM",
+            "heightM",
+            "lengthM",
+            "wheelbaseM",
+            "massKg",
+            "clearanceM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vw-golf-8-2021",
+      "brand": "Volkswagen",
+      "model": "Golf VIII",
+      "year": 2021,
+      "bodyType": "hatchback",
+      "cd": 0.28,
+      "cdSource": "manufacturer",
+      "frontalAreaM2": 2.19,
+      "widthM": 1.799,
+      "heightM": 1.452,
+      "massKg": 1320,
+      "clearanceM": 0.145,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 110,
+      "drivetrainEff": 0.93,
+      "engineEff": 0.36,
+      "evEff": 0.9,
+      "verified": false,
+      "generation": "VIII"
+    },
+    {
+      "bodyType": "suv",
+      "powertrain": "ev",
+      "fuel": "petrol",
+      "drivetrainEff": 0.94,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "frontalAreaM2": null,
+      "id": "vw-id4-2021",
+      "brand": "Volkswagen",
+      "model": "ID.4",
+      "year": 2021,
+      "trim": "Pro Performance",
+      "widthM": 1.852,
+      "heightM": 1.631,
+      "lengthM": 4.584,
+      "wheelbaseM": 2.765,
+      "massKg": 2124,
+      "clearanceM": 0.16,
+      "powerKw": 195,
+      "cd": 0.28,
+      "cdSource": "manufacturer",
+      "verified": false,
+      "documents": [
+        {
+          "title": "Volkswagen DE — ID.4 (Cd 0.28)",
+          "url": "https://www.volkswagen.de/de/modelle-und-konfigurator/id4.html",
+          "type": "manufacturer",
+          "fields": [
+            "cd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vw-jetta-mk7-2022",
+      "brand": "Volkswagen",
+      "model": "Jetta (Mk7)",
+      "year": 2022,
+      "bodyType": "sedan",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.799,
+      "heightM": 1.471,
+      "lengthM": 4.725,
+      "wheelbaseM": 2.686,
+      "massKg": 1345,
+      "clearanceM": 0.14,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 110,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
+    },
+    {
+      "id": "vw-passat-b8-2019",
+      "brand": "Volkswagen",
+      "model": "Passat B8",
+      "year": 2019,
+      "bodyType": "sedan",
+      "cd": 0.26,
+      "cdSource": "manufacturer",
+      "frontalAreaM2": 2.25,
+      "widthM": 1.832,
+      "heightM": 1.456,
+      "massKg": 1465,
+      "clearanceM": 0.145,
+      "powertrain": "ice",
+      "fuel": "diesel",
+      "powerKw": 110,
+      "drivetrainEff": 0.93,
+      "engineEff": 0.4,
+      "evEff": 0.9,
+      "verified": false,
+      "generation": "B8"
+    },
+    {
+      "id": "vw-polo-2020",
+      "brand": "Volkswagen",
+      "model": "Polo",
+      "year": 2020,
+      "bodyType": "hatchback",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.751,
+      "heightM": 1.461,
+      "lengthM": 4.053,
+      "wheelbaseM": 2.548,
+      "massKg": 1150,
+      "clearanceM": 0.16,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 81,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
+    },
+    {
+      "id": "vw-polo-liftback-2021",
+      "brand": "Volkswagen",
+      "model": "Polo Liftback",
+      "year": 2021,
+      "bodyType": "sedan",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.783,
+      "heightM": 1.499,
+      "lengthM": 4.543,
+      "wheelbaseM": 2.605,
+      "massKg": 1165,
+      "clearanceM": 0.17,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 81,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
+    },
+    {
+      "id": "vw-tiguan-2-2021",
+      "brand": "Volkswagen",
+      "model": "Tiguan II",
+      "year": 2021,
+      "bodyType": "suv",
+      "cd": 0.31,
+      "cdSource": "manufacturer",
+      "frontalAreaM2": 2.56,
+      "widthM": 1.839,
+      "heightM": 1.673,
+      "massKg": 1660,
+      "clearanceM": 0.19,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 110,
+      "drivetrainEff": 0.93,
+      "engineEff": 0.36,
+      "evEff": 0.9,
+      "verified": false,
+      "generation": "II"
+    },
+    {
+      "id": "vw-touareg-cr-2021",
+      "brand": "Volkswagen",
+      "model": "Touareg (CR)",
+      "year": 2021,
+      "bodyType": "suv",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.984,
+      "heightM": 1.716,
+      "lengthM": 4.878,
+      "wheelbaseM": 2.895,
+      "massKg": 1980,
+      "clearanceM": 0.19,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 210,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
+    }
+  ]
+}

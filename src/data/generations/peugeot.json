@@ -1,0 +1,51 @@
+{
+  "brand": "Peugeot",
+  "records": [
+    {
+      "id": "peugeot-3008-p84-2019",
+      "brand": "Peugeot",
+      "model": "3008 (P84)",
+      "year": 2019,
+      "bodyType": "suv",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.841,
+      "heightM": 1.624,
+      "lengthM": 4.447,
+      "wheelbaseM": 2.73,
+      "massKg": 1360,
+      "clearanceM": 0.17,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 121,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
+    },
+    {
+      "id": "peugeot-408-p54-2019",
+      "brand": "Peugeot",
+      "model": "408",
+      "year": 2019,
+      "bodyType": "sedan",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.82,
+      "heightM": 1.488,
+      "lengthM": 4.75,
+      "wheelbaseM": 2.73,
+      "massKg": 1450,
+      "clearanceM": 0.13,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 123,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
+    }
+  ]
+}

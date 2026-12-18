@@ -1,0 +1,39 @@
+{
+  "brand": "NIO",
+  "records": [
+    {
+      "bodyType": "sedan",
+      "powertrain": "ev",
+      "fuel": "petrol",
+      "drivetrainEff": 0.94,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "frontalAreaM2": null,
+      "id": "nio-et5-2023",
+      "brand": "NIO",
+      "model": "ET5",
+      "year": 2023,
+      "trim": "Dual-Motor AWD",
+      "widthM": 1.96,
+      "heightM": 1.499,
+      "lengthM": 4.79,
+      "wheelbaseM": 2.888,
+      "massKg": 2180,
+      "clearanceM": 0.14,
+      "powerKw": 360,
+      "cd": 0.24,
+      "cdSource": "manufacturer",
+      "verified": false,
+      "documents": [
+        {
+          "title": "NIO — ET5 (Cd 0.24)",
+          "url": "https://www.nio.com/et5",
+          "type": "manufacturer",
+          "fields": [
+            "cd"
+          ]
+        }
+      ]
+    }
+  ]
+}

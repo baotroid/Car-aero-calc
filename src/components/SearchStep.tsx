@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api, type ModelRecord } from '../api/client';
-import { catalogCount, matchesEngine, presetTitle, presets, searchPresets, type CarPreset, type EngineFilter } from '../api/presets';
+import { matchesEngine, presetTitle, type CarPreset, type EngineFilter } from '../api/presetCore';
+import { generationBrandForQuery, generationBrands, loadGenerationBrand } from '../data/generationCatalog';
+
+type CatalogModule = typeof import('../api/presets');
 import { aeroText } from '../i18n/aeroGeometry';
 import { NumberField, SelectField } from './controls';
 import { BODY_TYPES } from '../core/constants';
@@ -8,13 +11,17 @@ import { useI18n } from '../i18n/I18nProvider';
 import { identityFromQuery, type Identity } from '../state/vehicleSelection';
 import { AeroMark } from './AeroMark';
 import { BrandBadge } from './BrandBadge';
+import type { VehicleParams } from '../core/types';
+import { carKey, clearRecent, listRecent, loadDraft, type StoredCar } from '../state/localCars';
 
 interface SearchStepProps {
   onPick: (record: CarPreset, catalog: 'local' | 'server') => void;
   onManual: (identity: Identity, engine: EngineFilter) => void;
+  /** T6.4: возобновить черновик/недавний автомобиль из localStorage. */
+  onResume?: (params: VehicleParams) => void;
 }
 
-export function SearchStep({ onPick, onManual }: SearchStepProps) {
+export function SearchStep({ onPick, onManual, onResume }: SearchStepProps) {
   const { t, n, locale } = useI18n();
   const l = aeroText[locale];
   const [query, setQuery] = useState('');
@@ -22,10 +29,35 @@ export function SearchStep({ onPick, onManual }: SearchStepProps) {
   const [open, setOpen] = useState(false);
   const [remoteResult, setRemote] = useState<{ query: string; items: ModelRecord[] } | null>(null);
   const [serverOnline, setServerOnline] = useState<boolean | null>(null);
+  const [catalog, setCatalog] = useState<CatalogModule | null>(null);
+  const [genRecords, setGenRecords] = useState<CarPreset[]>([]);
+  const [recent, setRecent] = useState<StoredCar[]>(() => listRecent());
+  const [draft] = useState<StoredCar | null>(() => loadDraft());
+  const draftEntry = draft && onResume && (recent.length === 0 || carKey(draft.params) !== carKey(recent[0].params) || draft.savedAt > recent[0].savedAt) ? draft : null;
   const boxRef = useRef<HTMLDivElement | null>(null);
 
-  const local = useMemo(() => searchPresets(query, 8, engine), [query, engine]);
-  const remote = remoteResult?.query === query ? remoteResult.items.filter((item) => matchesEngine(item, engine) && !local.some((car) => car.id === item.id)) : [];
+  // Каталог (пресеты + документированные записи) — ленивый чанк, не в стартовой загрузке.
+  useEffect(() => {
+    let cancelled = false;
+    import('../api/presets').then((m) => { if (!cancelled) setCatalog(m); }).catch(() => undefined);
+    return () => { cancelled = true; };
+  }, []);
+
+  // T6.1: файл поколения марки подгружается только при вводе марки.
+  useEffect(() => {
+    const brand = generationBrandForQuery(query);
+    if (!brand) { setGenRecords([]); return; }
+    let cancelled = false;
+    const timer = window.setTimeout(() => {
+      loadGenerationBrand(brand.slug).then((records) => { if (!cancelled) setGenRecords(records); }).catch(() => undefined);
+    }, 150);
+    return () => { cancelled = true; window.clearTimeout(timer); };
+  }, [query]);
+
+  const local = useMemo(() => (catalog ? catalog.searchPresets(query, 8, engine) : []), [catalog, query, engine]);
+  const generations = useMemo(() => (catalog ? catalog.searchCars(genRecords, query, 8, engine).filter((car) => !local.some((c) => c.id === car.id)) : []), [catalog, genRecords, query, engine, local]);
+  const suggestions = [...local, ...generations];
+  const remote = remoteResult?.query === query ? remoteResult.items.filter((item) => matchesEngine(item, engine) && !suggestions.some((car) => car.id === item.id)) : [];
   const hasEngineFilter = !!engine.kind || engine.ratedPowerKw != null;
 
   useEffect(() => {
@@ -123,9 +155,9 @@ export function SearchStep({ onPick, onManual }: SearchStepProps) {
             }}
           />
 
-          {open && (local.length > 0 || remote.length > 0) ? (
+          {open && (suggestions.length > 0 || remote.length > 0) ? (
             <div className="suggestions" role="listbox">
-              {local.map((car) => (
+              {suggestions.map((car) => (
                 <button
                   key={car.id}
                   className="suggestion"
@@ -184,12 +216,12 @@ export function SearchStep({ onPick, onManual }: SearchStepProps) {
         </div>
 
         <p className="hint" style={{ marginTop: 10 }}>{l.searchExact}</p>
-        {(hasEngineFilter || query.trim().length > 1) && !local.length && !remote.length && <p className="hint" role="status">{l.noMatches}</p>}
+        {(hasEngineFilter || query.trim().length > 1) && !suggestions.length && !remote.length && <p className="hint" role="status">{l.noMatches}</p>}
         {query.trim().length > 2 && <p className="hint">
           <a href={`https://www.google.com/search?${new URLSearchParams({ q: `${query.trim()} ${engine.kind ? `${engine.kind} ` : ''}${engine.ratedPowerKw ? `${engine.ratedPowerKw} kW ` : ''}manufacturer technical specifications drag coefficient PDF` })}`}
             target="_blank" rel="noreferrer">{l.findDocuments}</a>
         </p>}
-        {(hasEngineFilter || query.trim().length > 1) && !open && (local.length || remote.length) ?
+        {(hasEngineFilter || query.trim().length > 1) && !open && (suggestions.length || remote.length) ?
           <button type="button" className="btn btn-sm" style={{ marginTop: 8 }} onClick={() => setOpen(true)}>{t('search.findTitle')}</button> : null}
 
         <div className="btn-row" style={{ marginTop: 14 }}>
@@ -199,14 +231,40 @@ export function SearchStep({ onPick, onManual }: SearchStepProps) {
           <button
             className="btn"
             type="button"
+            disabled={!catalog?.presets.cars[0]}
             onClick={() => {
-              const first = presets.cars[0];
+              const first = catalog?.presets.cars[0];
               if (first) pickPreset(first);
             }}
           >
-            {t('search.exampleBtn', { car: presetTitle(presets.cars[0]) })}
+            {t('search.exampleBtn', { car: catalog?.presets.cars[0] ? presetTitle(catalog.presets.cars[0]) : '…' })}
           </button>
         </div>
+
+        {onResume && (draftEntry || recent.length > 0) ? (
+          <div style={{ marginTop: 14 }}>
+            <div className="flex-between">
+              <span className="section-label" style={{ marginBottom: 0 }}>{t('search.recent')}</span>
+              {recent.length > 0 ? (
+                <button type="button" className="btn btn-ghost btn-sm"
+                  onClick={() => { clearRecent(); setRecent([]); }}>{t('search.clearRecent')}</button>
+              ) : null}
+            </div>
+            <div className="btn-row" style={{ marginTop: 8 }}>
+              {draftEntry ? (
+                <button type="button" className="btn btn-primary btn-sm" onClick={() => onResume(draftEntry.params)}>
+                  {t('search.resumeDraft')}: {[draftEntry.params.brand, draftEntry.params.model, draftEntry.params.year].filter(Boolean).join(' ')}
+                </button>
+              ) : null}
+              {recent.map((entry) => (
+                <button key={`${carKey(entry.params)}-${entry.savedAt}`} type="button" className="btn btn-sm"
+                  onClick={() => onResume(entry.params)}>
+                  {[entry.params.brand, entry.params.model, entry.params.year].filter(Boolean).join(' ')}
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : null}
       </div>
 
       <div>
@@ -215,12 +273,12 @@ export function SearchStep({ onPick, onManual }: SearchStepProps) {
             {t('search.popular')}
           </span>
           <span className="hint">
-            {t('search.modelsCount', { count: catalogCount })} ·{' '}
+            {t('search.modelsCount', { count: catalog?.catalogCount ?? generationBrands.reduce((s, b) => s + b.count, 0) })} ·{' '}
             {serverOnline ? t('search.apiOnline') : t('search.apiOffline')}
           </span>
         </div>
         <div className="preset-grid">
-          {presets.cars.slice(0, 12).map((car) => (
+          {(catalog?.presets.cars.slice(0, 12) ?? []).map((car) => (
             <button key={car.id} className="preset-card" type="button" onClick={() => pickPreset(car)}>
               <div className="flex-between">
                 <span className="title">{car.brand}</span>

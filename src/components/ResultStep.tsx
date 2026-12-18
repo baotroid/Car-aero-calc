@@ -74,6 +74,12 @@ export function ResultStep({ params, result, onEdit, onRestart, notify }: Result
                 powertrain: params.powertrain === 'ev' ? t('result.ev') : params.powertrain === 'hybrid' ? t('confirm.hybrid') : t('result.ice'),
               })}
             </p>
+            <p className="soft" style={{ fontSize: '0.88rem', marginTop: 2 }}>
+              {params.powertrain === 'ev'
+                ? t('result.ev')
+                : `${params.powertrain === 'hybrid' ? t('confirm.hybrid') : t('result.ice')} · ${t(`fuel.${params.fuel}`)}`}
+              {params.ratedPowerKw ? ` · ${n(params.ratedPowerKw, 0)} ${t('unit.kw')}` : ''}
+            </p>
           </div>
           <div className="btn-row">
             <button className="btn" type="button" onClick={onEdit}>
@@ -230,6 +236,20 @@ P_d = F_d · v = ${n(result.forces.dragN, 1)} · ${n(result.speedMs, 2)} = ${n(r
           </p>
         </section>
       </div>
+
+      <section className="panel">
+        <div className="panel-head">
+          <div>
+            <h2>{t('result.explainTitle')}</h2>
+            <p>{t('result.explainIntro')}</p>
+          </div>
+        </div>
+        <ul className="soft list">
+          {(['result.explainCd', 'result.explainArea', 'result.explainCdA', 'result.explainForce', 'result.explainPower', 'result.explainCons', 'result.explainShare', 'result.explainVmax'] as const).map((key) => (
+            <li key={key}>{t(key)}</li>
+          ))}
+        </ul>
+      </section>
 
       {result.cdEstimate ? (
         <section className="panel">

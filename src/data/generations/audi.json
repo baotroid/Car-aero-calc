@@ -1,0 +1,49 @@
+{
+  "brand": "Audi",
+  "records": [
+    {
+      "id": "audi-a4-b9-2019",
+      "brand": "Audi",
+      "model": "A4 40 TFSI (B9)",
+      "year": 2019,
+      "bodyType": "sedan",
+      "cd": 0.26,
+      "cdSource": "manufacturer",
+      "frontalAreaM2": 2.2,
+      "widthM": 1.842,
+      "heightM": 1.427,
+      "massKg": 1500,
+      "clearanceM": 0.137,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 140,
+      "drivetrainEff": 0.93,
+      "engineEff": 0.36,
+      "evEff": 0.9,
+      "verified": false
+    },
+    {
+      "id": "audi-q5-fy-2022",
+      "brand": "Audi",
+      "model": "Q5 (FY)",
+      "year": 2022,
+      "bodyType": "suv",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.893,
+      "heightM": 1.662,
+      "lengthM": 4.682,
+      "wheelbaseM": 2.819,
+      "massKg": 1750,
+      "clearanceM": 0.21,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 195,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
+    }
+  ]
+}

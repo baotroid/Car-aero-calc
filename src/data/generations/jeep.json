@@ -1,0 +1,51 @@
+{
+  "brand": "Jeep",
+  "records": [
+    {
+      "id": "jeep-cherokee-kl-2022",
+      "brand": "Jeep",
+      "model": "Cherokee (KL)",
+      "year": 2022,
+      "bodyType": "suv",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.844,
+      "heightM": 1.671,
+      "lengthM": 4.658,
+      "wheelbaseM": 2.705,
+      "massKg": 1600,
+      "clearanceM": 0.19,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 134,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
+    },
+    {
+      "id": "jeep-wrangler-jl-2022",
+      "brand": "Jeep",
+      "model": "Wrangler (JL)",
+      "year": 2022,
+      "bodyType": "offroad",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.894,
+      "heightM": 1.849,
+      "lengthM": 4.882,
+      "wheelbaseM": 3.008,
+      "massKg": 1990,
+      "clearanceM": 0.242,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 201,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
+    }
+  ]
+}

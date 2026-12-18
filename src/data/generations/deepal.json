@@ -1,0 +1,28 @@
+{
+  "brand": "Deepal",
+  "records": [
+    {
+      "id": "deepal-s07-2024",
+      "brand": "Deepal",
+      "model": "S07",
+      "year": 2024,
+      "bodyType": "suv",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.93,
+      "heightM": 1.625,
+      "lengthM": 4.75,
+      "wheelbaseM": 2.9,
+      "massKg": 2026,
+      "clearanceM": 0.17,
+      "powertrain": "ev",
+      "fuel": "petrol",
+      "powerKw": 190,
+      "drivetrainEff": 0.94,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
+    }
+  ]
+}

@@ -2,9 +2,10 @@ import { useId, useRef, useState, type PointerEvent } from 'react';
 import { frontalAreaFromPhoto, kFillFor } from '../core/area';
 import { INPUT_LIMITS, type BodyTypeId } from '../core/constants';
 import {
-  MAX_OUTLINE_POINTS, measureFrontSilhouette, scaleFrontSilhouette,
+  MAX_OUTLINE_POINTS, measureFrontSilhouette, scaleFrontSilhouette, scaleMeasuredBySpanPx,
   type OutlineError, type OutlineGeometry, type PointPx,
 } from '../core/frontSilhouette';
+import { parseTireSize } from '../core/tire';
 import { useI18n } from '../i18n/I18nProvider';
 import './PhotoArea.css';
 
@@ -21,6 +22,8 @@ const messages = {
     degenerate: 'Контур вырожден: уберите повторяющиеся точки и обведите силуэт целиком.',
     intersection: 'Линии контура пересекаются или накладываются. Исправьте порядок точек.',
     range: 'Проверьте размер и выделение: допустимы ширина 1–3 м, высота 0,8–3,5 м, площадь 0,5–10 м².',
+    tireAxis: 'Шина', tireSize: 'Типоразмер шин, напр. 225/55 R17', tireDia: 'Ø колеса, м',
+    tireMark: 'Режим «Шина»: поставьте две точки на диаметре колеса (верх и низ шины на фото) — масштаб возьмётся из типоразмера.',
     result: 'Оценка по контуру', m: 'м', m2: 'м²',
   },
   en: {
@@ -35,6 +38,8 @@ const messages = {
     degenerate: 'The outline has no usable area. Remove duplicate points and trace the full silhouette.',
     intersection: 'Outline edges cross or overlap. Correct the point order.',
     range: 'Check the dimension and selection: width 1–3 m, height 0.8–3.5 m, area 0.5–10 m².',
+    tireAxis: 'Tyre', tireSize: 'Tyre size, e.g. 225/55 R17', tireDia: 'Wheel Ø, m',
+    tireMark: 'Tyre mode: place two points across the wheel diameter (top and bottom of the tyre in the photo) — scale comes from the tyre size.',
     result: 'Outline estimate', m: 'm', m2: 'm²',
   },
   es: {
@@ -49,6 +54,8 @@ const messages = {
     degenerate: 'El contorno no tiene un área válida. Quita los puntos repetidos y traza toda la silueta.',
     intersection: 'Los segmentos del contorno se cruzan o se solapan. Corrige el orden de los puntos.',
     range: 'Revisa la medida y la selección: anchura de 1–3 m, altura de 0,8–3,5 m y área de 0,5–10 m².',
+    tireAxis: 'Neumático', tireSize: 'Medida del neumático, ej. 225/55 R17', tireDia: 'Ø de rueda, m',
+    tireMark: 'Modo neumático: marca dos puntos en el diámetro de la rueda (arriba y abajo del neumático en la foto); la escala viene de la medida.',
     result: 'Estimación por contorno', m: 'm', m2: 'm²',
   },
 };
@@ -60,6 +67,8 @@ interface Rect { x0: number; y0: number; x1: number; y1: number }
 
 interface PhotoAreaProps {
   bodyType: BodyTypeId;
+  /** Типоразмер шин из записи поколения, если известен (T6.3). */
+  tireSize?: string;
   onApply: (result: PhotoMeasurement) => void;
   onCancel: () => void;
 }
@@ -70,7 +79,7 @@ const makeRect = (a: PointPx, b: PointPx): Rect => ({
 });
 const inRange = (value: number, [min, max]: readonly [number, number]) => value >= min && value <= max;
 
-export function PhotoArea({ bodyType, onApply, onCancel }: PhotoAreaProps) {
+export function PhotoArea({ bodyType, tireSize, onApply, onCancel }: PhotoAreaProps) {
   const { t, n, locale } = useI18n();
   const copy = messages[locale];
   const [method, setMethod] = useState<Method>('outline');
@@ -79,7 +88,10 @@ export function PhotoArea({ bodyType, onApply, onCancel }: PhotoAreaProps) {
   const [rect, setRect] = useState<Rect | null>(null);
   const [points, setPoints] = useState<PointPx[]>([]);
   const [outline, setOutline] = useState<MeasuredOutline | null>(null);
-  const [axis, setAxis] = useState<'width' | 'height'>('width');
+  const [axis, setAxis] = useState<'width' | 'height' | 'tire'>('width');
+  const [tirePoints, setTirePoints] = useState<PointPx[]>([]);
+  const [tireText, setTireText] = useState(tireSize ?? '');
+  const tireDiameterM = parseTireSize(tireText)?.diameterM ?? null;
   const [knownByMethod, setKnownByMethod] = useState<Record<Method, string>>({ outline: '', box: '1.8' });
   const known = knownByMethod[method];
   const [fileError, setFileError] = useState<'photo.errType' | 'photo.errSize' | null>(null);
@@ -110,6 +122,7 @@ export function PhotoArea({ bodyType, onApply, onCancel }: PhotoAreaProps) {
     setPhoto(null);
     setNatural({ w: 0, h: 0 });
     setRect(null);
+    setTirePoints([]);
     drag.current = null;
     reviseOutline([]);
     setFileError(null);
@@ -137,6 +150,10 @@ export function PhotoArea({ bodyType, onApply, onCancel }: PhotoAreaProps) {
     if (event.button !== 0 || !event.isPrimary) return;
     const point = toPixels(event);
     if (!point) return;
+    if (axis === 'tire') {
+      setTirePoints((prev) => (prev.length >= 2 ? [point] : [...prev, point]));
+      return;
+    }
     if (method === 'outline') {
       if (outline) return;
       if (points.length >= MAX_OUTLINE_POINTS) setOutlineError('tooMany');
@@ -171,9 +188,23 @@ export function PhotoArea({ bodyType, onApply, onCancel }: PhotoAreaProps) {
 
   const hasKnownValue = known.trim() !== '';
   const compute = (): PhotoMeasurement | null => {
-    if (!hasKnownValue) return null;
-    const knownValueM = Number(known.replace(',', '.'));
     try {
+      if (axis === 'tire') {
+        if (!tireDiameterM || tirePoints.length < 2) return null;
+        const spanPx = Math.hypot(tirePoints[1].x - tirePoints[0].x, tirePoints[1].y - tirePoints[0].y);
+        const base = method === 'outline'
+          ? outline
+          : rect && { widthPx: rect.x1 - rect.x0, heightPx: rect.y1 - rect.y0 };
+        const scaled = base && scaleMeasuredBySpanPx(base, spanPx, tireDiameterM);
+        if (!scaled) return null;
+        const areaM2 = method === 'outline' ? scaled.areaM2 : kFillFor(bodyType) * scaled.widthM * scaled.heightM;
+        if (areaM2 == null || !inRange(scaled.widthM, INPUT_LIMITS.widthM) ||
+            !inRange(scaled.heightM, INPUT_LIMITS.heightM) ||
+            !inRange(areaM2, INPUT_LIMITS.frontalAreaM2)) return null;
+        return { widthM: scaled.widthM, heightM: scaled.heightM, areaM2, method };
+      }
+      if (!hasKnownValue) return null;
+      const knownValueM = Number(known.replace(',', '.'));
       const dimensions = method === 'outline'
         ? outline && scaleFrontSilhouette(outline, axis, knownValueM)
         : rect && frontalAreaFromPhoto({
@@ -244,6 +275,14 @@ export function PhotoArea({ bodyType, onApply, onCancel }: PhotoAreaProps) {
                 ))}
               </svg>
             )}
+            {tirePoints.length > 0 && natural.w > 0 && (
+              <svg className="photo-trace-overlay" aria-hidden="true" viewBox={`0 0 ${natural.w} ${natural.h}`}>
+                {tirePoints.length === 2 && <line x1={tirePoints[0].x} y1={tirePoints[0].y} x2={tirePoints[1].x} y2={tirePoints[1].y} vectorEffect="non-scaling-stroke" />}
+                {tirePoints.map(({ x, y }, i) => (
+                  <circle key={i} cx={x} cy={y} r={Math.min(natural.w, natural.h) * 0.004} vectorEffect="non-scaling-stroke" />
+                ))}
+              </svg>
+            )}
             {method === 'box' && rect && natural.w > 0 && (
               <div className="photo-rect" style={{
                 left: `${100 * rect.x0 / natural.w}%`, top: `${100 * rect.y0 / natural.h}%`,
@@ -279,18 +318,30 @@ export function PhotoArea({ bodyType, onApply, onCancel }: PhotoAreaProps) {
               onClick={() => setAxis('width')}>{t('photo.width')}</button>
             <button type="button" className={axis === 'height' ? 'active' : ''} aria-pressed={axis === 'height'}
               onClick={() => setAxis('height')}>{t('photo.height')}</button>
+            <button type="button" className={axis === 'tire' ? 'active' : ''} aria-pressed={axis === 'tire'}
+              onClick={() => setAxis('tire')}>{copy.tireAxis}</button>
           </div>
         </div>
-        <div className="field">
-          <label className="field-label" htmlFor={knownId}>{t('photo.value')}</label>
-          <input id={knownId} className="input" type="text" inputMode="decimal" value={known}
-            onChange={(event) => {
-              const value = event.target.value;
-              setKnownByMethod((previous) => ({ ...previous, [method]: value }));
-            }} />
-        </div>
+        {axis === 'tire' ? (
+          <div className="field">
+            <label className="field-label" htmlFor={knownId}>{copy.tireSize}</label>
+            <input id={knownId} className="input" type="text" value={tireText}
+              placeholder="225/55 R17"
+              onChange={(event) => setTireText(event.target.value)} />
+            {tireDiameterM ? <span className="hint">{copy.tireDia}: {n(tireDiameterM, 3)} {copy.m}</span> : null}
+          </div>
+        ) : (
+          <div className="field">
+            <label className="field-label" htmlFor={knownId}>{t('photo.value')}</label>
+            <input id={knownId} className="input" type="text" inputMode="decimal" value={known}
+              onChange={(event) => {
+                const value = event.target.value;
+                setKnownByMethod((previous) => ({ ...previous, [method]: value }));
+              }} />
+          </div>
+        )}
       </div>
-      <span className="hint">{copy.scale}</span>
+      <span className="hint">{axis === 'tire' ? copy.tireMark : copy.scale}</span>
 
       {preview && (
         <div className="banner info" role="status">

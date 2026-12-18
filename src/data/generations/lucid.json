@@ -1,0 +1,39 @@
+{
+  "brand": "Lucid",
+  "records": [
+    {
+      "bodyType": "sedan",
+      "powertrain": "ev",
+      "fuel": "petrol",
+      "drivetrainEff": 0.94,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "frontalAreaM2": null,
+      "id": "lucid-air-dream-2022",
+      "brand": "Lucid",
+      "model": "Air",
+      "year": 2022,
+      "trim": "Dream Edition",
+      "widthM": 1.935,
+      "heightM": 1.41,
+      "lengthM": 4.975,
+      "wheelbaseM": 2.96,
+      "massKg": 2362,
+      "clearanceM": 0.13,
+      "powerKw": 618,
+      "cd": 0.21,
+      "cdSource": "manufacturer",
+      "verified": false,
+      "documents": [
+        {
+          "title": "Lucid Motors — Air (Cd 0.21)",
+          "url": "https://lucidmotors.com/air",
+          "type": "manufacturer",
+          "fields": [
+            "cd"
+          ]
+        }
+      ]
+    }
+  ]
+}

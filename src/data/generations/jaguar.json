@@ -1,0 +1,28 @@
+{
+  "brand": "Jaguar",
+  "records": [
+    {
+      "id": "jaguar-fpace-2022",
+      "brand": "Jaguar",
+      "model": "F-Pace",
+      "year": 2022,
+      "bodyType": "suv",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.937,
+      "heightM": 1.666,
+      "lengthM": 4.747,
+      "wheelbaseM": 2.874,
+      "massKg": 1800,
+      "clearanceM": 0.21,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 184,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { presetTitle, type CarPreset } from '../api/presets';
+import { presetTitle, type CarPreset } from '../api/presetCore';
 import { matchGenerationPhoto, matchingDocumentedCars } from '../data/vehicleEvidence';
-import { matchesEngine } from '../api/presets';
+import { matchesEngine } from '../api/presetCore';
 import type { Identity, VehicleOrigin } from '../state/vehicleSelection';
 import { frontalAreaFromDimensions, kFillFor } from '../core/area';
 import { estimateVehicleCd } from '../core/vehicleGeometry';
@@ -340,6 +340,7 @@ export function ConfirmStep({ params, origin, onChange, onIdentity, onPick, onBa
                 <PhotoArea
                   key={JSON.stringify([params.brand, params.model, params.year])}
                   bodyType={params.bodyType}
+                  tireSize={params.tireSize}
                   onApply={(result) =>
                     onChange({
                       widthM: result.widthM,

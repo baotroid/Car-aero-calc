@@ -1,0 +1,117 @@
+{
+  "brand": "Tesla",
+  "records": [
+    {
+      "bodyType": "sedan",
+      "powertrain": "ev",
+      "fuel": "petrol",
+      "drivetrainEff": 0.94,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "frontalAreaM2": null,
+      "id": "tesla-model3-highland-2024",
+      "brand": "Tesla",
+      "model": "Model 3",
+      "year": 2024,
+      "trim": "Long Range RWD (Highland)",
+      "widthM": 1.933,
+      "heightM": 1.441,
+      "lengthM": 4.72,
+      "wheelbaseM": 2.875,
+      "massKg": 1760,
+      "clearanceM": 0.14,
+      "powerKw": 208,
+      "cd": 0.219,
+      "cdSource": "manufacturer",
+      "verified": false,
+      "documents": [
+        {
+          "title": "Tesla — Model 3 (Cd 0.219)",
+          "url": "https://www.tesla.com/model3",
+          "type": "manufacturer",
+          "fields": [
+            "cd"
+          ]
+        }
+      ],
+      "generation": "3"
+    },
+    {
+      "id": "tesla-model-3-2021",
+      "brand": "Tesla",
+      "model": "Model 3",
+      "year": 2021,
+      "bodyType": "sedan",
+      "cd": 0.23,
+      "cdSource": "manufacturer",
+      "frontalAreaM2": 2.22,
+      "widthM": 1.849,
+      "heightM": 1.443,
+      "massKg": 1750,
+      "clearanceM": 0.14,
+      "powertrain": "ev",
+      "fuel": "petrol",
+      "powerKw": 208,
+      "drivetrainEff": 0.94,
+      "engineEff": 0.36,
+      "evEff": 0.9,
+      "verified": false,
+      "generation": "3"
+    },
+    {
+      "bodyType": "liftback",
+      "powertrain": "ev",
+      "fuel": "petrol",
+      "drivetrainEff": 0.94,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "frontalAreaM2": null,
+      "id": "tesla-model-s-2022",
+      "brand": "Tesla",
+      "model": "Model S",
+      "year": 2022,
+      "trim": "Long Range",
+      "widthM": 1.964,
+      "heightM": 1.445,
+      "lengthM": 4.979,
+      "wheelbaseM": 2.96,
+      "massKg": 2162,
+      "clearanceM": 0.14,
+      "powerKw": 493,
+      "cd": 0.208,
+      "cdSource": "manufacturer",
+      "verified": false,
+      "documents": [
+        {
+          "title": "Tesla — Model S (Cd 0.208)",
+          "url": "https://www.tesla.com/models",
+          "type": "manufacturer",
+          "fields": [
+            "cd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tesla-model-y-2022",
+      "brand": "Tesla",
+      "model": "Model Y",
+      "year": 2022,
+      "bodyType": "suv",
+      "cd": 0.23,
+      "cdSource": "manufacturer",
+      "frontalAreaM2": 2.55,
+      "widthM": 1.921,
+      "heightM": 1.624,
+      "massKg": 1909,
+      "clearanceM": 0.167,
+      "powertrain": "ev",
+      "fuel": "petrol",
+      "powerKw": 220,
+      "drivetrainEff": 0.94,
+      "engineEff": 0.36,
+      "evEff": 0.9,
+      "verified": false
+    }
+  ]
+}

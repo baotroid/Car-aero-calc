@@ -1,0 +1,28 @@
+{
+  "brand": "Mini",
+  "records": [
+    {
+      "id": "mini-cooper-f56-2022",
+      "brand": "Mini",
+      "model": "Cooper (F56)",
+      "year": 2022,
+      "bodyType": "hatchback",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.727,
+      "heightM": 1.414,
+      "lengthM": 3.858,
+      "wheelbaseM": 2.495,
+      "massKg": 1150,
+      "clearanceM": 0.14,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 100,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
+    }
+  ]
+}

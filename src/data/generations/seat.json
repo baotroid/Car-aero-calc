@@ -1,0 +1,107 @@
+{
+  "brand": "SEAT",
+  "records": [
+    {
+      "bodyType": "hatchback",
+      "powertrain": "ice",
+      "fuel": "diesel",
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "frontalAreaM2": null,
+      "id": "seat-leon-mk2-ecomotive-2012-gb",
+      "brand": "SEAT",
+      "model": "León",
+      "year": 2012,
+      "trim": "Mk2 (facelift) · GB · 1.6 TDI CR Ecomotive 105 PS (S Copa / SE Copa)",
+      "modelAliases": [
+        "León Mk2 (facelift)"
+      ],
+      "powerKw": 77,
+      "widthM": 1.768,
+      "heightM": 1.455,
+      "lengthM": 4.315,
+      "wheelbaseM": 2.578,
+      "clearanceM": 0,
+      "massKg": 0,
+      "cd": 0.3,
+      "cdSource": "manufacturer",
+      "verified": true,
+      "documents": [
+        {
+          "title": "SEAT UK brochure SEAT Leon Range — Model Year 2012, p. 14 ECOMOTIVE TECHNOLOGY and pp. 32–33 TECHNICAL SPECIFICATIONS (diesel table). The text also cites a baseline of 0.33 but does not identify a sufficiently specific baseline car; that value is not a separate entry.",
+          "url": "https://autocatalogarchive.com/wp-content/uploads/2017/05/Seat-Leon-2012-UK.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "cd"
+          ]
+        },
+        {
+          "title": "SEAT — León 2012: dimensions",
+          "url": "https://autocatalogarchive.com/wp-content/uploads/2017/05/Seat-Leon-2012-UK.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "widthM",
+            "heightM",
+            "lengthM",
+            "wheelbaseM"
+          ]
+        },
+        {
+          "title": "SEAT — León 2012: powertrain",
+          "url": "https://autocatalogarchive.com/wp-content/uploads/2017/05/Seat-Leon-2012-UK.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "powerKw"
+          ]
+        }
+      ]
+    },
+    {
+      "bodyType": "hatchback",
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "frontalAreaM2": null,
+      "id": "seat-leon-i-stella-2002-es",
+      "brand": "SEAT",
+      "model": "León I",
+      "year": 2002,
+      "trim": "1.6 16V Stella · 5d · 5MT · ES",
+      "modelAliases": [
+        "Leon",
+        "Leon 1M",
+        "Leon Mk1"
+      ],
+      "widthM": 1.742,
+      "heightM": 1.439,
+      "lengthM": 4.184,
+      "wheelbaseM": 2.511,
+      "massKg": 1150,
+      "powerKw": 77,
+      "clearanceM": 0,
+      "cd": 0.32,
+      "cdSource": "manufacturer",
+      "verified": true,
+      "documents": [
+        {
+          "title": "SEAT León, Mayo 2002 — Gama León / Características técnicas (1.6 16V Stella)",
+          "url": "https://www.museoseat.com/modelos/leon-1/eslelf00.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "widthM",
+            "heightM",
+            "lengthM",
+            "wheelbaseM",
+            "massKg",
+            "powerKw",
+            "cd"
+          ]
+        }
+      ],
+      "generation": "I"
+    }
+  ]
+}

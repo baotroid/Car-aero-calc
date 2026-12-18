@@ -1,0 +1,254 @@
+{
+  "brands": [
+    {
+      "brand": "Alfa Romeo",
+      "slug": "alfa-romeo",
+      "count": 2
+    },
+    {
+      "brand": "Audi",
+      "slug": "audi",
+      "count": 2
+    },
+    {
+      "brand": "Belgee",
+      "slug": "belgee",
+      "count": 3
+    },
+    {
+      "brand": "BMW",
+      "slug": "bmw",
+      "count": 7
+    },
+    {
+      "brand": "Buick",
+      "slug": "buick",
+      "count": 1
+    },
+    {
+      "brand": "BYD",
+      "slug": "byd",
+      "count": 6
+    },
+    {
+      "brand": "Chevrolet",
+      "slug": "chevrolet",
+      "count": 5
+    },
+    {
+      "brand": "Citroen",
+      "slug": "citroen",
+      "count": 1
+    },
+    {
+      "brand": "Deepal",
+      "slug": "deepal",
+      "count": 1
+    },
+    {
+      "brand": "Dodge",
+      "slug": "dodge",
+      "count": 1
+    },
+    {
+      "brand": "Dongfeng",
+      "slug": "dongfeng",
+      "count": 3
+    },
+    {
+      "brand": "FAW",
+      "slug": "faw",
+      "count": 1
+    },
+    {
+      "brand": "Ford",
+      "slug": "ford",
+      "count": 5
+    },
+    {
+      "brand": "Geely",
+      "slug": "geely",
+      "count": 9
+    },
+    {
+      "brand": "GMC",
+      "slug": "gmc",
+      "count": 1
+    },
+    {
+      "brand": "Haval",
+      "slug": "haval",
+      "count": 1
+    },
+    {
+      "brand": "Honda",
+      "slug": "honda",
+      "count": 2
+    },
+    {
+      "brand": "Hyundai",
+      "slug": "hyundai",
+      "count": 8
+    },
+    {
+      "brand": "Jaguar",
+      "slug": "jaguar",
+      "count": 1
+    },
+    {
+      "brand": "Jeep",
+      "slug": "jeep",
+      "count": 2
+    },
+    {
+      "brand": "Jetour",
+      "slug": "jetour",
+      "count": 1
+    },
+    {
+      "brand": "Kia",
+      "slug": "kia",
+      "count": 8
+    },
+    {
+      "brand": "Lada",
+      "slug": "lada",
+      "count": 5
+    },
+    {
+      "brand": "Leapmotor",
+      "slug": "leapmotor",
+      "count": 3
+    },
+    {
+      "brand": "Li Auto",
+      "slug": "li-auto",
+      "count": 1
+    },
+    {
+      "brand": "Lincoln",
+      "slug": "lincoln",
+      "count": 1
+    },
+    {
+      "brand": "Lucid",
+      "slug": "lucid",
+      "count": 1
+    },
+    {
+      "brand": "Mazda",
+      "slug": "mazda",
+      "count": 1
+    },
+    {
+      "brand": "Mercedes-Benz",
+      "slug": "mercedes-benz",
+      "count": 4
+    },
+    {
+      "brand": "Mini",
+      "slug": "mini",
+      "count": 1
+    },
+    {
+      "brand": "Mitsubishi",
+      "slug": "mitsubishi",
+      "count": 1
+    },
+    {
+      "brand": "NIO",
+      "slug": "nio",
+      "count": 1
+    },
+    {
+      "brand": "Nissan",
+      "slug": "nissan",
+      "count": 8
+    },
+    {
+      "brand": "Opel",
+      "slug": "opel",
+      "count": 4
+    },
+    {
+      "brand": "Peugeot",
+      "slug": "peugeot",
+      "count": 2
+    },
+    {
+      "brand": "Polestar",
+      "slug": "polestar",
+      "count": 1
+    },
+    {
+      "brand": "Porsche",
+      "slug": "porsche",
+      "count": 1
+    },
+    {
+      "brand": "Renault",
+      "slug": "renault",
+      "count": 6
+    },
+    {
+      "brand": "Rivian",
+      "slug": "rivian",
+      "count": 1
+    },
+    {
+      "brand": "SEAT",
+      "slug": "seat",
+      "count": 2
+    },
+    {
+      "brand": "Skoda",
+      "slug": "skoda",
+      "count": 3
+    },
+    {
+      "brand": "Smart",
+      "slug": "smart",
+      "count": 1
+    },
+    {
+      "brand": "Tesla",
+      "slug": "tesla",
+      "count": 4
+    },
+    {
+      "brand": "Toyota",
+      "slug": "toyota",
+      "count": 9
+    },
+    {
+      "brand": "UAZ",
+      "slug": "uaz",
+      "count": 1
+    },
+    {
+      "brand": "Volkswagen",
+      "slug": "volkswagen",
+      "count": 14
+    },
+    {
+      "brand": "Volvo",
+      "slug": "volvo",
+      "count": 2
+    },
+    {
+      "brand": "Voyah",
+      "slug": "voyah",
+      "count": 1
+    },
+    {
+      "brand": "XPeng",
+      "slug": "xpeng",
+      "count": 1
+    },
+    {
+      "brand": "Zeekr",
+      "slug": "zeekr",
+      "count": 1
+    }
+  ]
+}

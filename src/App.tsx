@@ -1,19 +1,24 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { AdminPage } from './components/AdminPage';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { AeroMark } from './components/AeroMark';
-import { ConfirmStep } from './components/ConfirmStep';
-import { MethodPage } from './components/MethodPage';
 import { PageScroll } from './components/PageScroll';
-import { ResultStep } from './components/ResultStep';
+import { clearDraft, pushRecent, saveDraft } from './state/localCars';
 import { SearchStep } from './components/SearchStep';
 import { computeVehicle, validateParams } from './core/vehicle';
-import { paramsFromPreset, type CarPreset } from './api/presets';
+import { paramsFromPreset, type CarPreset } from './api/presetCore';
 import { identityChanged, manualParams, replaceIdentity, type Identity, type VehicleOrigin } from './state/vehicleSelection';
 import type { CalcResult, VehicleParams } from './core/types';
 import { useI18n } from './i18n/I18nProvider';
 import { LOCALES, type Locale } from './i18n/dictionary';
 import { readShareHash } from './state/shareUrl';
 import { useTheme } from './theme';
+
+// T6.4: админка, методика и шаги проверки/результата — ленивые чанки,
+// стартовый экран (поиск) их не тянет.
+const AdminPage = lazy(() => import('./components/AdminPage').then((m) => ({ default: m.AdminPage })));
+const MethodPage = lazy(() => import('./components/MethodPage').then((m) => ({ default: m.MethodPage })));
+const ConfirmStep = lazy(() => import('./components/ConfirmStep').then((m) => ({ default: m.ConfirmStep })));
+const ResultStep = lazy(() => import('./components/ResultStep').then((m) => ({ default: m.ResultStep })));
+const LazyFallback = ({ label }: { label: string }) => <p className="hint" role="status">{label}</p>;
 
 type View = 'calc' | 'method' | 'admin';
 type Step = 'search' | 'confirm' | 'result';
@@ -48,6 +53,13 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
+  // T6.4: автосохранение черновика (debounce), только локально в браузере.
+  useEffect(() => {
+    if (!params) return;
+    const timer = window.setTimeout(() => saveDraft(params), 600);
+    return () => window.clearTimeout(timer);
+  }, [params]);
+
   const notify = useCallback((message: string) => {
     setToast(message);
     window.setTimeout(() => setToast(null), 2600);
@@ -69,7 +81,20 @@ export default function App() {
   }, [params, validation.errors.length]);
 
   const update = useCallback((patch: Partial<VehicleParams>) => {
-    setSelection((prev) => prev ? { ...prev, params: { ...prev.params, ...patch } } : prev);
+    setSelection((prev) => {
+      if (!prev) return prev;
+      // Название модели остаётся каталожным, а двигатель — пользовательским:
+      // если тип топлива/привода или мощность изменились, каталожный trim
+      // (часто содержащий обозначение исходного мотора, напр. «1.6 16V»)
+      // больше не описывает выбранную конфигурацию — убираем его.
+      const engineChanged =
+        (patch.powertrain !== undefined && patch.powertrain !== prev.params.powertrain) ||
+        (patch.fuel !== undefined && patch.fuel !== prev.params.fuel) ||
+        (patch.ratedPowerKw !== undefined && patch.ratedPowerKw !== prev.params.ratedPowerKw) ||
+        (patch.availablePowerKw !== undefined && patch.availablePowerKw !== prev.params.availablePowerKw);
+      const params = { ...prev.params, ...patch, ...(engineChanged ? { trim: undefined } : {}) };
+      return { ...prev, params };
+    });
   }, []);
 
   const updateIdentity = useCallback((patch: Partial<Identity>) => {
@@ -83,6 +108,7 @@ export default function App() {
   }, []);
 
   const startWith = (next: VehicleParams, source: VehicleOrigin) => {
+    pushRecent(next);
     setSelection({ params: next, origin: source });
     setStep('confirm');
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
@@ -95,6 +121,7 @@ export default function App() {
   };
 
   const restart = () => {
+    clearDraft();
     setSelection(null);
     setStep('search');
     history.replaceState(null, '', location.pathname);
@@ -228,7 +255,7 @@ export default function App() {
               </div>
 
               {step === 'search' || !params ? (
-                <SearchStep onPick={pickCar} onManual={(identity, engine) => {
+                <SearchStep onPick={pickCar} onResume={(resumed) => startWith(resumed, { kind: 'manual' })} onManual={(identity, engine) => {
                   const value = manualParams(identity);
                   if (engine.kind === 'ev') value.powertrain = 'ev';
                   else if (engine.kind === 'hybrid') value.powertrain = 'hybrid';
@@ -237,31 +264,35 @@ export default function App() {
                   startWith(value, { kind: 'manual' });
                 }} />
               ) : step === 'result' && result ? (
-                <ResultStep
-                  params={params}
-                  result={result}
-                  onEdit={() => goStep('confirm')}
-                  onRestart={restart}
-                  notify={notify}
-                />
+                <Suspense fallback={<LazyFallback label={t('app.loading')} />}>
+                  <ResultStep
+                    params={params}
+                    result={result}
+                    onEdit={() => goStep('confirm')}
+                    onRestart={restart}
+                    notify={notify}
+                  />
+                </Suspense>
               ) : (
-                <ConfirmStep
-                  params={params}
-                  origin={origin!}
-                  onChange={update}
-                  onIdentity={updateIdentity}
-                  onPick={(car) => pickCar(car, 'local')}
-                  onBack={() => goStep('search')}
-                  onCalculate={() => goStep('result')}
-                  preview={result}
-                  errors={validation.errors}
-                />
+                <Suspense fallback={<LazyFallback label={t('app.loading')} />}>
+                  <ConfirmStep
+                    params={params}
+                    origin={origin!}
+                    onChange={update}
+                    onIdentity={updateIdentity}
+                    onPick={(car) => pickCar(car, 'local')}
+                    onBack={() => goStep('search')}
+                    onCalculate={() => goStep('result')}
+                    preview={result}
+                    errors={validation.errors}
+                  />
+                </Suspense>
               )}
             </>
           ) : view === 'method' ? (
-            <MethodPage />
+            <Suspense fallback={<LazyFallback label={t('app.loading')} />}><MethodPage /></Suspense>
           ) : (
-            <AdminPage notify={notify} />
+            <Suspense fallback={<LazyFallback label={t('app.loading')} />}><AdminPage notify={notify} /></Suspense>
           )}
         </div>
       </main>

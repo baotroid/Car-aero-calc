@@ -1,0 +1,39 @@
+{
+  "brand": "Porsche",
+  "records": [
+    {
+      "bodyType": "sport",
+      "powertrain": "ev",
+      "fuel": "petrol",
+      "drivetrainEff": 0.94,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "frontalAreaM2": null,
+      "id": "porsche-taycan-2021",
+      "brand": "Porsche",
+      "model": "Taycan",
+      "year": 2021,
+      "trim": "RWD",
+      "widthM": 1.966,
+      "heightM": 1.395,
+      "lengthM": 4.963,
+      "wheelbaseM": 2.898,
+      "massKg": 2130,
+      "clearanceM": 0.11,
+      "powerKw": 300,
+      "cd": 0.22,
+      "cdSource": "manufacturer",
+      "verified": false,
+      "documents": [
+        {
+          "title": "Porsche Newsroom — Taycan world premiere (Cd 0.22)",
+          "url": "https://newsroom.porsche.com/en/2019/products/porsche-taycan-world-premiere-live-all-electric-sports-car-18445.html",
+          "type": "manufacturer",
+          "fields": [
+            "cd"
+          ]
+        }
+      ]
+    }
+  ]
+}

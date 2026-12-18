@@ -84,6 +84,18 @@ export function measureFrontSilhouette(
   return { ok: true, widthPx, heightPx, areaPx2 };
 }
 
+/** Масштаб по произвольной отмеченной длине в пикселях (например, по диаметру шины на фото, T6.3). */
+export function scaleMeasuredBySpanPx(
+  measured: { widthPx: number; heightPx: number; areaPx2?: number }, spanPx: number, knownValueM: number,
+): { widthM: number; heightM: number; areaM2: number | null; scaleMperPx: number } | null {
+  if (!Number.isFinite(spanPx) || spanPx <= 0 || !Number.isFinite(knownValueM) || knownValueM <= 0) return null;
+  const scaleMperPx = knownValueM / spanPx;
+  const widthM = measured.widthPx * scaleMperPx;
+  const heightM = measured.heightPx * scaleMperPx;
+  const areaM2 = measured.areaPx2 != null ? measured.areaPx2 * scaleMperPx ** 2 : null;
+  return [widthM, heightM].every((v) => Number.isFinite(v) && v > 0) ? { widthM, heightM, areaM2, scaleMperPx } : null;
+}
+
 /** Converts a measured silhouette using a known full span of the same ring. */
 export function scaleFrontSilhouette(
   geometry: Extract<OutlineGeometry, { ok: true }>,

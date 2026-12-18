@@ -1,0 +1,81 @@
+{
+  "brand": "Skoda",
+  "records": [
+    {
+      "bodyType": "suv",
+      "powertrain": "ev",
+      "fuel": "petrol",
+      "drivetrainEff": 0.94,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "frontalAreaM2": null,
+      "id": "skoda-enyaq-2021",
+      "brand": "Skoda",
+      "model": "Enyaq iV",
+      "year": 2021,
+      "trim": "60",
+      "widthM": 1.879,
+      "heightM": 1.616,
+      "lengthM": 4.649,
+      "wheelbaseM": 2.765,
+      "massKg": 1987,
+      "clearanceM": 0.16,
+      "powerKw": 132,
+      "cd": 0.257,
+      "cdSource": "manufacturer",
+      "verified": false,
+      "documents": [
+        {
+          "title": "Skoda Auto — Enyaq (Cd 0.257)",
+          "url": "http://www.skoda-auto.com/news/news-detail/enyaq",
+          "type": "manufacturer",
+          "fields": [
+            "cd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skoda-kodiaq-2021",
+      "brand": "Skoda",
+      "model": "Kodiaq",
+      "year": 2021,
+      "bodyType": "suv",
+      "cd": 0.32,
+      "cdSource": "manufacturer",
+      "frontalAreaM2": 2.6,
+      "widthM": 1.882,
+      "heightM": 1.676,
+      "massKg": 1720,
+      "clearanceM": 0.19,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 110,
+      "drivetrainEff": 0.93,
+      "engineEff": 0.36,
+      "evEff": 0.9,
+      "verified": false
+    },
+    {
+      "id": "skoda-octavia-nx-2021",
+      "brand": "Skoda",
+      "model": "Octavia NX",
+      "year": 2021,
+      "bodyType": "liftback",
+      "cd": 0.26,
+      "cdSource": "manufacturer",
+      "frontalAreaM2": 2.24,
+      "widthM": 1.829,
+      "heightM": 1.47,
+      "massKg": 1350,
+      "clearanceM": 0.145,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 110,
+      "drivetrainEff": 0.93,
+      "engineEff": 0.36,
+      "evEff": 0.9,
+      "verified": false
+    }
+  ]
+}

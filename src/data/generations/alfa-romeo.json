@@ -1,0 +1,51 @@
+{
+  "brand": "Alfa Romeo",
+  "records": [
+    {
+      "id": "alfa-romeo-giulia-2017",
+      "brand": "Alfa Romeo",
+      "model": "Giulia",
+      "year": 2017,
+      "bodyType": "sedan",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.86,
+      "heightM": 1.438,
+      "lengthM": 4.644,
+      "wheelbaseM": 2.82,
+      "massKg": 1510,
+      "clearanceM": 0.13,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 206,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
+    },
+    {
+      "id": "alfa-romeo-stelvio-2018",
+      "brand": "Alfa Romeo",
+      "model": "Stelvio",
+      "year": 2018,
+      "bodyType": "suv",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.903,
+      "heightM": 1.648,
+      "lengthM": 4.687,
+      "wheelbaseM": 2.818,
+      "massKg": 1660,
+      "clearanceM": 0.17,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 206,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
+    }
+  ]
+}

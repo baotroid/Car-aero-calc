@@ -1,0 +1,51 @@
+{
+  "brand": "Honda",
+  "records": [
+    {
+      "id": "honda-civic-2022",
+      "brand": "Honda",
+      "model": "Civic",
+      "year": 2022,
+      "bodyType": "sedan",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.818,
+      "heightM": 1.415,
+      "lengthM": 4.674,
+      "wheelbaseM": 2.736,
+      "massKg": 1283,
+      "clearanceM": 0.14,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 134,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
+    },
+    {
+      "id": "honda-crv-2022",
+      "brand": "Honda",
+      "model": "CR-V",
+      "year": 2022,
+      "bodyType": "suv",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.855,
+      "heightM": 1.679,
+      "lengthM": 4.622,
+      "wheelbaseM": 2.661,
+      "massKg": 1550,
+      "clearanceM": 0.2,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 140,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
+    }
+  ]
+}

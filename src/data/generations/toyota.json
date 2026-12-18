@@ -1,0 +1,392 @@
+{
+  "brand": "Toyota",
+  "records": [
+    {
+      "bodyType": "suv",
+      "powertrain": "ev",
+      "fuel": "petrol",
+      "drivetrainEff": 0.94,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "frontalAreaM2": null,
+      "id": "toyota-bz4x-2022",
+      "brand": "Toyota",
+      "model": "bZ4X",
+      "year": 2022,
+      "trim": "FWD",
+      "widthM": 1.86,
+      "heightM": 1.65,
+      "lengthM": 4.69,
+      "wheelbaseM": 2.855,
+      "massKg": 1928,
+      "clearanceM": 0.21,
+      "powerKw": 150,
+      "cd": 0.28,
+      "cdSource": "manufacturer",
+      "verified": false,
+      "documents": [
+        {
+          "title": "Toyota Europe Newsroom — bZ4X launch (Cd 0.28)",
+          "url": "https://newsroom.toyota.eu/all-new-electric-toyota-bz4x-ready-for-european-sales-launch/",
+          "type": "manufacturer",
+          "fields": [
+            "cd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toyota-camry-xv70-2020",
+      "brand": "Toyota",
+      "model": "Camry XV70",
+      "year": 2020,
+      "bodyType": "sedan",
+      "cd": 0.27,
+      "cdSource": "manufacturer",
+      "frontalAreaM2": 2.28,
+      "widthM": 1.84,
+      "heightM": 1.455,
+      "massKg": 1560,
+      "clearanceM": 0.15,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 131,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.36,
+      "evEff": 0.9,
+      "verified": false,
+      "generation": "XV70"
+    },
+    {
+      "bodyType": "hatchback",
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "frontalAreaM2": null,
+      "id": "toyota-gr-yaris-xp210-2022-gb",
+      "brand": "Toyota",
+      "model": "GR Yaris",
+      "year": 2022,
+      "trim": "1.6 Turbo · 192 kW · UK",
+      "modelAliases": [
+        "GR Yaris XP210",
+        "GR Yaris GXPA16"
+      ],
+      "widthM": 1.805,
+      "heightM": 1.455,
+      "lengthM": 3.995,
+      "wheelbaseM": 2.56,
+      "massKg": 1280,
+      "massRangeKg": [
+        1280,
+        1305
+      ],
+      "clearanceM": 0.124,
+      "powerKw": 192,
+      "cd": 0.352,
+      "cdSource": "manufacturer",
+      "verified": true,
+      "documents": [
+        {
+          "title": "Toyota GB — GR Yaris, March 2022, Specifications",
+          "url": "https://www.toyota.co.uk/content/dam/toyota/nmsc/united-kingdom/brochure-archive/gr-yaris/gr-yaris-mar-22.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "cd",
+            "powerKw",
+            "massKg"
+          ]
+        },
+        {
+          "title": "Toyota GB — Technical Specifications (kerb weight 1280–1310 kg)",
+          "url": "https://media.toyota.co.uk/wp-content/uploads/sites/5/2021/03/1605890857201029MGRYarisTechSpec.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "widthM",
+            "heightM",
+            "lengthM",
+            "wheelbaseM",
+            "clearanceM"
+          ]
+        }
+      ]
+    },
+    {
+      "bodyType": "hatchback",
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "frontalAreaM2": null,
+      "id": "toyota-gr-yaris-gen1-2020-gb",
+      "brand": "Toyota",
+      "model": "GR Yaris",
+      "year": 2020,
+      "trim": "Gen 1 (launch version) · GB · 1.6 Turbo GR-FOUR 6MT",
+      "modelAliases": [
+        "GR Yaris Gen 1 (launch version)"
+      ],
+      "powerKw": 192,
+      "widthM": 1.805,
+      "heightM": 1.455,
+      "lengthM": 3.995,
+      "wheelbaseM": 2.56,
+      "clearanceM": 0.124,
+      "massKg": 0,
+      "cd": 0.352,
+      "cdSource": "manufacturer",
+      "verified": true,
+      "documents": [
+        {
+          "title": "Toyota GB ref. 201029M, November 2020 press release; technical specification, ENGINE and EXTERIOR DIMENSIONS. March 2022 UK brochure, SPECIFICATIONS / PERFORMANCE, repeats Cd for the 192 kW version; not a separate sample. The press sheet does not assign the Cd to a specific optional pack.",
+          "url": "https://media.toyota.co.uk/wp-content/uploads/sites/5/2021/03/1605890857201029MGRYarisTechSpec.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "cd"
+          ]
+        },
+        {
+          "title": "Toyota — GR Yaris 2020: dimensions",
+          "url": "https://media.toyota.co.uk/wp-content/uploads/sites/5/2021/03/1605890857201029MGRYarisTechSpec.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "widthM",
+            "heightM",
+            "lengthM",
+            "wheelbaseM",
+            "clearanceM"
+          ]
+        },
+        {
+          "title": "Toyota — GR Yaris 2020: powertrain",
+          "url": "https://media.toyota.co.uk/wp-content/uploads/sites/5/2021/03/1605890857201029MGRYarisTechSpec.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "powerKw"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toyota-lc300-2022",
+      "brand": "Toyota",
+      "model": "Land Cruiser 300",
+      "year": 2022,
+      "bodyType": "offroad",
+      "cd": 0.36,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.98,
+      "heightM": 1.945,
+      "massKg": 2495,
+      "clearanceM": 0.235,
+      "powertrain": "ice",
+      "fuel": "diesel",
+      "powerKw": 227,
+      "drivetrainEff": 0.9,
+      "engineEff": 0.4,
+      "evEff": 0.9,
+      "verified": false
+    },
+    {
+      "bodyType": "liftback",
+      "powertrain": "hybrid",
+      "fuel": "petrol",
+      "drivetrainEff": 0.92,
+      "engineEff": 0.36,
+      "evEff": 0.9,
+      "frontalAreaM2": null,
+      "id": "toyota-prius-xw50-2016-eu",
+      "brand": "Toyota",
+      "model": "Prius",
+      "year": 2016,
+      "trim": "1.8 VVT-i Hybrid · 90 kW (system) · EU",
+      "modelAliases": [
+        "Prius XW50",
+        "Prius Hybrid"
+      ],
+      "widthM": 1.76,
+      "heightM": 1.47,
+      "lengthM": 4.54,
+      "wheelbaseM": 2.7,
+      "massKg": 1400,
+      "clearanceM": 0.123,
+      "powerKw": 90,
+      "cd": 0.24,
+      "cdSource": "manufacturer",
+      "verified": true,
+      "documents": [
+        {
+          "title": "Toyota Motor Europe — Prius, February 2016 specifications (C_d 0.24, dimensions)",
+          "url": "https://newsroom.toyota.eu/download/250600/toyota-prius-dpl-ge.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "cd",
+            "widthM",
+            "heightM",
+            "lengthM",
+            "wheelbaseM",
+            "clearanceM"
+          ]
+        },
+        {
+          "title": "Toyota GB — Prius launch pack: hybrid system output 90 kW",
+          "url": "https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/Prius-Gen4-launch-pack.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "powerKw"
+          ]
+        },
+        {
+          "title": "Toyota Italia — Prius MY16 scheda tecnica (Cx 0.24, kerb weight 1400 kg)",
+          "url": "https://newsroom.toyota.it/download/459722/schedatecnicapriusmy16.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "massKg",
+            "widthM",
+            "heightM",
+            "lengthM",
+            "wheelbaseM",
+            "cd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toyota-rav4-xa50-2020",
+      "brand": "Toyota",
+      "model": "RAV4 (XA50)",
+      "year": 2020,
+      "bodyType": "suv",
+      "cd": 0.32,
+      "cdSource": "manufacturer",
+      "frontalAreaM2": 2.62,
+      "widthM": 1.855,
+      "heightM": 1.685,
+      "massKg": 1620,
+      "clearanceM": 0.195,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 131,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.37,
+      "evEff": 0.9,
+      "verified": false
+    },
+    {
+      "bodyType": "hatchback",
+      "powertrain": "hybrid",
+      "fuel": "petrol",
+      "drivetrainEff": 0.92,
+      "engineEff": 0.36,
+      "evEff": 0.9,
+      "frontalAreaM2": null,
+      "id": "toyota-yaris-hybrid-gen4-2022-gb",
+      "brand": "Toyota",
+      "model": "Yaris Hybrid",
+      "year": 2022,
+      "trim": "Gen 4 · GB · 1.5 Hybrid 116 DIN hp",
+      "modelAliases": [
+        "Yaris Hybrid Gen 4"
+      ],
+      "powerKw": 85,
+      "widthM": 1.745,
+      "heightM": 1.5,
+      "lengthM": 3.94,
+      "wheelbaseM": 2.56,
+      "clearanceM": 0,
+      "massKg": 0,
+      "cd": 0.31,
+      "cdSource": "manufacturer",
+      "verified": true,
+      "documents": [
+        {
+          "title": "Toyota GB ref. 220208M: POWERTRAIN and EXTERIOR DIMENSIONS; shared Cd for the trims covered by this spec sheet. This is not the GR Yaris.",
+          "url": "https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/220208M-Yaris-Tech-Spec.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "cd"
+          ]
+        },
+        {
+          "title": "Toyota — Yaris Hybrid 2022: dimensions",
+          "url": "https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/220208M-Yaris-Tech-Spec.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "widthM",
+            "heightM",
+            "lengthM",
+            "wheelbaseM"
+          ]
+        },
+        {
+          "title": "Toyota — Yaris Hybrid 2022: powertrain",
+          "url": "https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/220208M-Yaris-Tech-Spec.pdf",
+          "type": "manufacturer",
+          "fields": [
+            "powerKw"
+          ]
+        }
+      ]
+    },
+    {
+      "bodyType": "hatchback",
+      "powertrain": "hybrid",
+      "fuel": "petrol",
+      "drivetrainEff": 0.92,
+      "engineEff": 0.36,
+      "evEff": 0.9,
+      "frontalAreaM2": null,
+      "id": "toyota-yaris-hybrid-gen3-2014-europe",
+      "brand": "Toyota",
+      "model": "Yaris Hybrid",
+      "year": 2014,
+      "trim": "Gen 3 (pre-facelift) · Europe · 1.5 Hybrid 100 DIN hp",
+      "modelAliases": [
+        "Yaris Hybrid Gen 3 (pre-facelift)"
+      ],
+      "powerKw": 74,
+      "widthM": 1.695,
+      "heightM": 1.51,
+      "lengthM": 3.905,
+      "wheelbaseM": 2.51,
+      "clearanceM": 0,
+      "massKg": 0,
+      "cd": 0.286,
+      "cdSource": "manufacturer",
+      "verified": true,
+      "documents": [
+        {
+          "title": "Toyota Europe, March 2014 Geneva press release, Yaris Hybrid table: Hybrid powertrain and Main dimensions & capacities; UK archive press pack identifies the generation.",
+          "url": "https://newsroom.toyota.eu/2019-2014-toyota-geneva-motor-show-yaris-hybrid---an-ongoing-revolution-in-the-b-segment/",
+          "type": "manufacturer",
+          "fields": [
+            "cd"
+          ]
+        },
+        {
+          "title": "Toyota — Yaris Hybrid 2014: dimensions",
+          "url": "https://newsroom.toyota.eu/2019-2014-toyota-geneva-motor-show-yaris-hybrid---an-ongoing-revolution-in-the-b-segment/",
+          "type": "manufacturer",
+          "fields": [
+            "widthM",
+            "heightM",
+            "lengthM",
+            "wheelbaseM"
+          ]
+        },
+        {
+          "title": "Toyota — Yaris Hybrid 2014: powertrain",
+          "url": "https://newsroom.toyota.eu/2019-2014-toyota-geneva-motor-show-yaris-hybrid---an-ongoing-revolution-in-the-b-segment/",
+          "type": "manufacturer",
+          "fields": [
+            "powerKw"
+          ]
+        }
+      ]
+    }
+  ]
+}

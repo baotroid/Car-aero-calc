@@ -1,0 +1,28 @@
+{
+  "brand": "Citroen",
+  "records": [
+    {
+      "id": "citroen-c5-aircross-2019",
+      "brand": "Citroen",
+      "model": "C5 Aircross",
+      "year": 2019,
+      "bodyType": "suv",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.86,
+      "heightM": 1.689,
+      "lengthM": 4.5,
+      "wheelbaseM": 2.73,
+      "massKg": 1395,
+      "clearanceM": 0.17,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 110,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
+    }
+  ]
+}

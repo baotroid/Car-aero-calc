@@ -1,0 +1,28 @@
+{
+  "brand": "Voyah",
+  "records": [
+    {
+      "id": "voyah-free-2023",
+      "brand": "Voyah",
+      "model": "Free",
+      "year": 2023,
+      "bodyType": "suv",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.95,
+      "heightM": 1.645,
+      "lengthM": 4.905,
+      "wheelbaseM": 2.965,
+      "massKg": 2350,
+      "clearanceM": 0.17,
+      "powertrain": "ev",
+      "fuel": "petrol",
+      "powerKw": 360,
+      "drivetrainEff": 0.94,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
+    }
+  ]
+}

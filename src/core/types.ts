@@ -16,6 +16,8 @@ export interface VehicleParams {
   geometry?: AeroGeometry;
   /** Documented nameplate power; separate from assumed wheel power. */
   ratedPowerKw?: number;
+  /** Типоразмер шин из документированного источника, например «225/55 R17»; масштаб фото по колесу. */
+  tireSize?: string;
   /** Photo tracing vs. legacy bounding-box approximation, when known. */
   photoAreaMethod?: 'outline' | 'box';
 

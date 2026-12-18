@@ -1,0 +1,28 @@
+{
+  "brand": "Dodge",
+  "records": [
+    {
+      "id": "dodge-journey-2020",
+      "brand": "Dodge",
+      "model": "Journey",
+      "year": 2020,
+      "bodyType": "suv",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.83,
+      "heightM": 1.693,
+      "lengthM": 4.886,
+      "wheelbaseM": 2.89,
+      "massKg": 1750,
+      "clearanceM": 0.18,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 127,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
+    }
+  ]
+}

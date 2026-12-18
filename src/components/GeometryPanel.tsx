@@ -6,6 +6,7 @@ import { useI18n } from '../i18n/I18nProvider';
 import type { VehicleOrigin } from '../state/vehicleSelection';
 import { NumberField } from './controls';
 import { SideGeometryPhoto } from './SideGeometryPhoto';
+import { BodySilhouette } from './BodySilhouette';
 
 export function GeometryPanel({ params, origin, onChange }: { params: VehicleParams; origin: VehicleOrigin; onChange: (patch: Partial<VehicleParams>) => void }) {
   const { locale, t, n } = useI18n();
@@ -14,7 +15,6 @@ export function GeometryPanel({ params, origin, onChange }: { params: VehiclePar
   const outcome = assessVehicleShape(params);
   const clean = sanitizeGeometry(values);
   const invalid = (Object.keys(GEOMETRY_RANGES) as (keyof typeof GEOMETRY_RANGES)[]).some((key) => values[key] != null && clean?.[key] == null);
-  const manualAngle = (key: 'windscreenDeg' | 'rearSlopeDeg', angle: number) => onChange({ geometry: { ...values, [key]: angle || undefined, anglesSource: 'manual' } });
   const source = (key: 'lengthM' | 'wheelbaseM') => {
     if (!values[key] || origin.kind !== 'catalog' || values[key] !== origin.record[key]) return null;
     const doc = origin.record.documents?.find((item) => item.fields.includes(key));
@@ -31,11 +31,25 @@ export function GeometryPanel({ params, origin, onChange }: { params: VehiclePar
           onChange={(lengthM) => onChange({ geometry: { ...values, lengthM: lengthM || undefined } })} />
         <NumberField label={l.wheelbase} unit={t('unit.m')} value={values.wheelbaseM ?? 0} step={.001} showZeroAsEmpty hint={l.optional} detail={source('wheelbaseM')}
           onChange={(wheelbaseM) => onChange({ geometry: { ...values, wheelbaseM: wheelbaseM || undefined } })} />
-        <NumberField label={l.windscreen} unit={t('unit.deg')} value={values.windscreenDeg ?? 0} step={1} showZeroAsEmpty hint={l.optional}
-          onChange={(angle) => manualAngle('windscreenDeg', angle)} />
-        <NumberField label={l.rear} unit={t('unit.deg')} value={values.rearSlopeDeg ?? 0} step={1} showZeroAsEmpty hint={l.optional}
-          onChange={(angle) => manualAngle('rearSlopeDeg', angle)} />
       </div>
+      <BodySilhouette
+        bodyType={params.bodyType}
+        lengthM={values.lengthM}
+        heightM={params.heightM}
+        wheelbaseM={values.wheelbaseM}
+        clearanceM={params.clearanceM}
+        windscreenDeg={values.windscreenDeg}
+        rearSlopeDeg={values.rearSlopeDeg}
+        caption={`${l.silhouette}. ${l.silhouetteHint}`}
+        windscreenLabel={l.windscreen}
+        rearLabel={l.rear}
+        onAngleChange={(patch) => {
+          const next = { ...values, anglesSource: 'manual' as const };
+          if (patch.windscreenDeg != null) next.windscreenDeg = patch.windscreenDeg;
+          if (patch.rearSlopeDeg != null) next.rearSlopeDeg = patch.rearSlopeDeg;
+          onChange({ geometry: next });
+        }}
+      />
       {invalid && <p className="hint error" role="status">{l.invalid}</p>}
       {values.anglesSource && (values.windscreenDeg || values.rearSlopeDeg) ? <p className="hint">{values.anglesSource === 'photo' ? l.anglePhoto : l.angleManual}</p> : null}
       <details style={{ marginTop: 12 }}>

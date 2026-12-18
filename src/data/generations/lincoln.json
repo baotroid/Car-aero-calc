@@ -1,0 +1,28 @@
+{
+  "brand": "Lincoln",
+  "records": [
+    {
+      "id": "lincoln-mkz-2020",
+      "brand": "Lincoln",
+      "model": "MKZ",
+      "year": 2020,
+      "bodyType": "sedan",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.864,
+      "heightM": 1.475,
+      "lengthM": 4.925,
+      "wheelbaseM": 2.85,
+      "massKg": 1700,
+      "clearanceM": 0.15,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 183,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
+    }
+  ]
+}

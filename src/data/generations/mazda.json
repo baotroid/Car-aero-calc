@@ -1,0 +1,26 @@
+{
+  "brand": "Mazda",
+  "records": [
+    {
+      "id": "mazda-cx5-kf-2021",
+      "brand": "Mazda",
+      "model": "CX-5 (KF)",
+      "year": 2021,
+      "bodyType": "suv",
+      "cd": 0.33,
+      "cdSource": "manufacturer",
+      "frontalAreaM2": 2.56,
+      "widthM": 1.84,
+      "heightM": 1.68,
+      "massKg": 1585,
+      "clearanceM": 0.19,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 121,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.36,
+      "evEff": 0.9,
+      "verified": false
+    }
+  ]
+}

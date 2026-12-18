@@ -1,0 +1,28 @@
+{
+  "brand": "Li Auto",
+  "records": [
+    {
+      "id": "li-auto-l6-2024",
+      "brand": "Li Auto",
+      "model": "L6",
+      "year": 2024,
+      "bodyType": "suv",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.96,
+      "heightM": 1.735,
+      "lengthM": 4.925,
+      "wheelbaseM": 2.92,
+      "massKg": 2180,
+      "clearanceM": 0.18,
+      "powertrain": "hybrid",
+      "fuel": "petrol",
+      "powerKw": 300,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.36,
+      "evEff": 0.9,
+      "verified": false
+    }
+  ]
+}

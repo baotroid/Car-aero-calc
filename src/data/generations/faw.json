@@ -1,0 +1,29 @@
+{
+  "brand": "FAW",
+  "records": [
+    {
+      "id": "faw-bestune-t77-2019",
+      "brand": "FAW",
+      "model": "Bestune T77",
+      "year": 2019,
+      "bodyType": "suv",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.845,
+      "heightM": 1.615,
+      "lengthM": 4.525,
+      "wheelbaseM": 2.7,
+      "massKg": 1480,
+      "clearanceM": 0.19,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 105,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false,
+      "generation": "T77"
+    }
+  ]
+}
