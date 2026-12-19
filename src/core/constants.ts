@@ -170,6 +170,21 @@ export const CD_FACTORS = {
   openWindows: 0.012,
   aeroKit: -0.014,
   undertray: -0.01,
+  /**
+   * Сценарные поправки по введённой форме (НЕ валидированная модель прогноза —
+   * см. docs/AERO-VALIDATION.md). На 1° отклонения угла от типового для кузова:
+   * более крутая стойка/скат — больше C_d, более пологая — меньше.
+   */
+  windscreenPerDeg: 0.0006,
+  windscreenDeltaMin: -0.02,
+  windscreenDeltaMax: 0.02,
+  rearSlopePerDeg: 0.0008,
+  rearSlopeDeltaMin: -0.03,
+  rearSlopeDeltaMax: 0.03,
+  /** Заполнение фронтального силуэта A/(W·H) относительно k_fill кузова: более «тупой» перед — больше C_d */
+  fillPerUnit: 0.5,
+  fillDeltaMin: -0.02,
+  fillDeltaMax: 0.02,
 } as const;
 
 /** Допустимые диапазоны ввода (используются и в клиенте, и в валидации API). */

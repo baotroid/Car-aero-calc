@@ -1,5 +1,6 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import { useI18n } from '../i18n/I18nProvider';
+import { hpToKw, kwToHp } from '../core/format';
 
 /* ─────────────────────────  Числовое поле  ───────────────────────── */
 interface NumberFieldProps {
@@ -16,6 +17,8 @@ interface NumberFieldProps {
   detail?: ReactNode;
   /** Показывать 0 как пустое поле, если 0 не является допустимым вводом. */
   showZeroAsEmpty?: boolean;
+  /** Дополнительный элемент рядом с подписью (например, переключатель единиц). */
+  labelExtra?: ReactNode;
 }
 
 export function NumberField({
@@ -31,6 +34,7 @@ export function NumberField({
   disabled,
   detail,
   showZeroAsEmpty = false,
+  labelExtra,
 }: NumberFieldProps) {
   const id = useId();
   const [text, setText] = useState(() => (showZeroAsEmpty && value === 0 ? '' : formatForInput(value)));
@@ -47,10 +51,13 @@ export function NumberField({
 
   return (
     <div className="field">
-      <label htmlFor={id} className="field-label">
-        {label}
-        {unit ? <span className="unit">, {unit}</span> : null}
-      </label>
+      <div className="field-label-row">
+        <label htmlFor={id} className="field-label">
+          {label}
+          {unit ? <span className="unit">, {unit}</span> : null}
+        </label>
+        {labelExtra}
+      </div>
       <div className="input-affix">
         <input
           id={id}
@@ -77,6 +84,74 @@ export function NumberField({
       {error ? <span className="hint error">{error}</span> : hint ? <span className="hint">{hint}</span> : null}
       {detail}
     </div>
+  );
+}
+
+/**
+ * Поле мощности с переключателем единиц: кВт / л.с.
+ * Наружу и в модель всегда отдаётся кВт — л.с. только способ ввода.
+ */
+export function PowerField({
+  label,
+  valueKw,
+  onChangeKw,
+  minKw = 1,
+  maxKw = 3000,
+  stepKw = 1,
+  showZeroAsEmpty,
+  hint,
+  error,
+  disabled,
+  detail,
+}: {
+  label: string;
+  /** Значение в кВт (единственное хранимое). */
+  valueKw: number;
+  onChangeKw: (kw: number) => void;
+  minKw?: number;
+  maxKw?: number;
+  stepKw?: number;
+  showZeroAsEmpty?: boolean;
+  hint?: string;
+  error?: string;
+  disabled?: boolean;
+  detail?: ReactNode;
+}) {
+  const { t } = useI18n();
+  const [unit, setUnit] = useState<'kw' | 'hp'>('kw');
+  const hp = unit === 'hp';
+  // В л.с. показываем один знак после запятой, чтобы обратное округление не «дрожало».
+  const shown = hp ? Math.round((kwToHp(valueKw) ?? 0) * 10) / 10 : valueKw;
+  // Возврат к кВт: 150 л.с. — это 110,3 кВт, а не 110,3249…
+  const switchUnit = (next: 'kw' | 'hp') => {
+    if (next === 'kw' && hp) onChangeKw(Math.round(valueKw * 10) / 10);
+    setUnit(next);
+  };
+  return (
+    <NumberField
+      label={label}
+      unit={hp ? t('unit.hp') : t('unit.kw')}
+      value={shown}
+      min={hp ? Math.round(hpToKw(minKw)! * 10) / 10 : minKw}
+      max={hp ? Math.round(hpToKw(maxKw)! * 10) / 10 : maxKw}
+      step={hp ? 1 : stepKw}
+      showZeroAsEmpty={showZeroAsEmpty}
+      hint={hint}
+      error={error}
+      disabled={disabled}
+      detail={detail}
+      onChange={(v) => onChangeKw(hp ? (hpToKw(v) ?? 0) : v)}
+      labelExtra={
+        <div className="segmented unit-toggle" role="group" aria-label={t('unit.power')}>
+          <button type="button" className={!hp ? 'active' : ''} aria-pressed={!hp} onClick={() => switchUnit('kw')}>
+            {t('unit.kw')}
+          </button>
+          <button type="button" className={hp ? 'active' : ''} aria-pressed={hp} onClick={() => switchUnit('hp')}>
+            {t('unit.hp')}
+          </button>
+        </div>
+      }
+    />
   );
 }
 

@@ -1,5 +1,6 @@
 import { BODY_TYPES } from '../core/constants';
 import type { VehicleParams } from '../core/types';
+import { metersFromInput } from '../core/format';
 import { normalizeVehicleQuery } from './vehicleSelection';
 
 /**
@@ -40,12 +41,29 @@ function isVehicleParams(value: unknown): value is VehicleParams {
     typeof p.massKg === 'number';
 }
 
+/** Габариты в черновиках/недавних могли быть введены в мм (4150) — приводим к метрам. */
+function normalizeDims(params: VehicleParams): VehicleParams {
+  const geometry = params.geometry
+    ? {
+        ...params.geometry,
+        ...(params.geometry.lengthM != null ? { lengthM: metersFromInput(params.geometry.lengthM) } : {}),
+        ...(params.geometry.wheelbaseM != null ? { wheelbaseM: metersFromInput(params.geometry.wheelbaseM) } : {}),
+      }
+    : undefined;
+  return {
+    ...params,
+    widthM: metersFromInput(params.widthM),
+    heightM: metersFromInput(params.heightM),
+    ...(geometry ? { geometry } : {}),
+  };
+}
+
 export function parseStoredCar(raw: string | null): StoredCar | null {
   if (!raw) return null;
   try {
     const data = JSON.parse(raw) as { v?: unknown; savedAt?: unknown; params?: unknown };
     if (data.v !== 1 || !isVehicleParams(data.params)) return null;
-    return { savedAt: typeof data.savedAt === 'number' ? data.savedAt : 0, params: data.params };
+    return { savedAt: typeof data.savedAt === 'number' ? data.savedAt : 0, params: normalizeDims(data.params) };
   } catch {
     return null;
   }

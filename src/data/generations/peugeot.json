@@ -46,6 +46,29 @@
       "engineEff": 0.34,
       "evEff": 0.9,
       "verified": false
+    },
+    {
+      "id": "peugeot-5008-2019",
+      "brand": "Peugeot",
+      "model": "5008",
+      "year": 2019,
+      "bodyType": "suv",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.84,
+      "heightM": 1.64,
+      "lengthM": 4.64,
+      "wheelbaseM": 2.84,
+      "massKg": 1500,
+      "clearanceM": 0.17,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 121,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
     }
   ]
 }

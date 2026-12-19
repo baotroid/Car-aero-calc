@@ -1,6 +1,7 @@
 import { benchmarkReferences, geometryReferences } from '../data/geometryReference';
 import { BODY_TYPES, CD_MAX, CD_MIN } from './constants';
 import { estimateCd } from './cd';
+import { defaultSilhouetteAngles } from './bodySilhouette';
 import { observeGeometry, sanitizeGeometry, trainGeometryModels, type GeometryPrediction } from './geometryCd';
 import type { CdEstimate, VehicleParams } from './types';
 
@@ -25,9 +26,21 @@ export function assessVehicleShape(p: VehicleParams): GeometryOutcome {
 }
 
 export function estimateVehicleCd(p: VehicleParams): CdEstimate {
+  // Введённая пользователем форма ( длина/углы/площадь по фото ) учитывается
+  // в сценарии: углы сравниваются с типовыми для кузова, заполнение силуэта —
+  // с k_fill кузова. Это прозрачные сценарные поправки, не валидированная модель.
+  const shape = sanitizeGeometry(p.geometry);
+  const angles = defaultSilhouetteAngles(p.bodyType);
+  const body = BODY_TYPES[p.bodyType];
+  const fill = body && p.areaMode !== 'auto' && p.frontalAreaM2 != null && p.widthM > 0 && p.heightM > 0
+    ? { ratio: p.frontalAreaM2 / (p.widthM * p.heightM), ref: body.kFill }
+    : undefined;
   const legacy = estimateCd({
     bodyType: p.bodyType, clearanceM: p.clearanceM, roofBox: p.roofBox, roofRack: p.roofRack,
     openWindows: p.openWindows, aeroKit: p.aeroKit, undertray: p.undertray, baseOverride: p.cdBaseOverride,
+    windscreen: shape?.windscreenDeg != null ? { deg: shape.windscreenDeg, refDeg: angles.windscreenDeg } : undefined,
+    rearSlope: shape?.rearSlopeDeg != null ? { deg: shape.rearSlopeDeg, refDeg: angles.rearSlopeDeg } : undefined,
+    fill,
   });
   const outcome = assessVehicleShape(p);
   if (outcome.status !== 'prediction') return legacy;

@@ -69,6 +69,29 @@
       "engineEff": 0.34,
       "evEff": 0.9,
       "verified": false
+    },
+    {
+      "id": "belgee-x80-phev-2025",
+      "brand": "Belgee",
+      "model": "X80 PHEV",
+      "year": 2025,
+      "bodyType": "suv",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.9,
+      "heightM": 1.7,
+      "lengthM": 4.77,
+      "wheelbaseM": 2.8,
+      "massKg": 1850,
+      "clearanceM": 0.19,
+      "powertrain": "hybrid",
+      "fuel": "petrol",
+      "powerKw": 240,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.36,
+      "evEff": 0.9,
+      "verified": false
     }
   ]
 }

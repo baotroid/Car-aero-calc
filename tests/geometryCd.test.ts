@@ -65,6 +65,21 @@ describe('geometry C_d', () => {
     expect(sanitizeGeometry({ lengthM: 4, wheelbaseM: 4.1, rearSlopeDeg: 100, windscreenDeg: 31, anglesSource: 'photo' })).toEqual({ lengthM: 4, windscreenDeg: 31, anglesSource: 'photo' });
   });
 
+  it('scenario uses entered shape: clearance, photo angles and traced area change the estimate (Dolphin case)', () => {
+    const base = { ...defaultParams(), bodyType: 'hatchback' as const, widthM: 1.77, heightM: 1.587, clearanceM: 0.14, massKg: 1405 };
+    const plain = estimateVehicleCd(base);
+    expect(plain.cd).toBeCloseTo(0.319, 3);
+    const shaped = estimateVehicleCd({
+      ...base,
+      geometry: { lengthM: 4.15, wheelbaseM: 2.7, windscreenDeg: 25.6, rearSlopeDeg: 38, anglesSource: 'photo' as const },
+      areaMode: 'photo' as const, frontalAreaM2: 2.32,
+    });
+    expect(shaped.cd).toBeLessThan(plain.cd);
+    expect(shaped.cd).toBeCloseTo(0.308, 3);
+    const ids = shaped.contributions.map((c) => c.id);
+    expect(ids).toEqual(expect.arrayContaining(['clearance', 'windscreen', 'rearSlope', 'fill']));
+  });
+
   it('returns labelled body scenarios, not a purported prediction, when geometry is missing', () => {
     const params = { ...defaultParams(), bodyType: 'hatchback' as const };
     expect(assessVehicleShape(params)).toEqual({ status: 'notEnough' });

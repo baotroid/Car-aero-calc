@@ -7,7 +7,7 @@ import { frontalAreaFromDimensions, kFillFor } from '../core/area';
 import { estimateVehicleCd } from '../core/vehicleGeometry';
 import { aeroText } from '../i18n/aeroGeometry';
 import { BODY_TYPE_LIST, FUEL_LIST, INPUT_LIMITS, type BodyTypeId } from '../core/constants';
-import { kwToHp } from '../core/format';
+import { kwToHp, metersFromInput } from '../core/format';
 import type { CalcResult, VehicleParams } from '../core/types';
 import type { CoreMessage } from '../core/messages';
 import { useI18n } from '../i18n/I18nProvider';
@@ -15,7 +15,7 @@ import { AeroMark } from './AeroMark';
 import { BrandBadge } from './BrandBadge';
 import { FieldEvidence, InputsOrigin } from './VehicleEvidence';
 import { CdBreakdown } from './CdBreakdown';
-import { NumberField, Segmented, SelectField, SourceBadge, TextField, Toggle } from './controls';
+import { NumberField, PowerField, Segmented, SelectField, SourceBadge, TextField, Toggle } from './controls';
 import { PhotoArea } from './PhotoArea';
 import { GeometryPanel } from './GeometryPanel';
 
@@ -57,6 +57,13 @@ export function ConfirmStep({ params, origin, onChange, onIdentity, onPick, onBa
     const issue = errors.find((error) => error.params?.field === field);
     return issue ? tm(issue) : undefined;
   };
+
+  // В режиме «По фото» без применённой оценки ошибка «требуется значение A»
+  // непонятна: поля A там нет, надо нажать «Применить к расчёту» под фото.
+  const errorText = (error: CoreMessage): string =>
+    error.params?.field === 'area' && params.areaMode === 'photo' && params.frontalAreaM2 == null
+      ? t('confirm.areaPhotoPending')
+      : tm(error);
 
   const setCdMode = (mode: CdMode) => {
     if (mode === 'estimate') onChange({ cd: null, cdOverride: null, cdSource: 'estimate' });
@@ -243,7 +250,7 @@ export function ConfirmStep({ params, origin, onChange, onIdentity, onPick, onBa
                 value={params.widthM}
                 min={INPUT_LIMITS.widthM[0]}
                 max={INPUT_LIMITS.widthM[1]}
-                onChange={(value) => onChange({ widthM: value, ...(params.areaMode === 'photo' ? { areaMode: 'auto', frontalAreaM2: null } : {}) })}
+                onChange={(value) => onChange({ widthM: metersFromInput(value), ...(params.areaMode === 'photo' ? { areaMode: 'auto', frontalAreaM2: null } : {}) })}
                 showZeroAsEmpty
                 error={fieldError('width')}
                 detail={<FieldEvidence field="widthM" params={params} origin={origin} />}
@@ -254,7 +261,7 @@ export function ConfirmStep({ params, origin, onChange, onIdentity, onPick, onBa
                 value={params.heightM}
                 min={INPUT_LIMITS.heightM[0]}
                 max={INPUT_LIMITS.heightM[1]}
-                onChange={(value) => onChange({ heightM: value, ...(params.areaMode === 'photo' ? { areaMode: 'auto', frontalAreaM2: null } : {}) })}
+                onChange={(value) => onChange({ heightM: metersFromInput(value), ...(params.areaMode === 'photo' ? { areaMode: 'auto', frontalAreaM2: null } : {}) })}
                 showZeroAsEmpty
                 error={fieldError('height')}
                 detail={<FieldEvidence field="heightM" params={params} origin={origin} />}
@@ -315,11 +322,11 @@ export function ConfirmStep({ params, origin, onChange, onIdentity, onPick, onBa
                   {params.areaMode === 'auto'
                     ? autoArea != null ? t('confirm.areaHintAuto', { area: n(autoArea, 2) }) : t('confirm.areaNeedsDimensions')
                     : params.areaMode === 'photo'
-                      ? t('confirm.areaHintPhoto')
+                      ? params.frontalAreaM2 == null ? t('confirm.areaPhotoPending') : t('confirm.areaHintPhoto')
                       : t('confirm.areaHintManual')}
                 </span>
               </div>
-              {params.areaMode !== 'auto' ? (
+              {params.areaMode === 'manual' ? (
                 <NumberField
                   label={t('confirm.areaValue')}
                   unit={t('unit.m2')}
@@ -340,16 +347,18 @@ export function ConfirmStep({ params, origin, onChange, onIdentity, onPick, onBa
                 <PhotoArea
                   key={JSON.stringify([params.brand, params.model, params.year])}
                   bodyType={params.bodyType}
-                  tireSize={params.tireSize}
-                  onApply={(result) =>
+                  widthM={params.widthM}
+                  heightM={params.heightM}
+                  onApply={(result) => {
+                    const r3 = (v: number) => Math.round(v * 1000) / 1000;
                     onChange({
-                      widthM: result.widthM,
-                      heightM: result.heightM,
-                      frontalAreaM2: result.areaM2,
+                      widthM: r3(result.widthM),
+                      heightM: r3(result.heightM),
+                      frontalAreaM2: r3(result.areaM2),
                       areaMode: 'photo',
                       photoAreaMethod: result.method,
-                    })
-                  }
+                    });
+                  }}
                   onCancel={() => onChange({ areaMode: 'auto', frontalAreaM2: null })}
                 />
               </div>
@@ -523,25 +532,24 @@ export function ConfirmStep({ params, origin, onChange, onIdentity, onPick, onBa
                 />
               )}
               <div className="field">
-                <NumberField label={l.ratedPower} value={params.ratedPowerKw ?? 0} min={1} max={3000} step={1} showZeroAsEmpty hint={l.optional}
-                  onChange={(value) => onChange({ ratedPowerKw: value >= 1 && value <= 3000 ? value : undefined })}
+                <PowerField label={l.ratedPower} valueKw={params.ratedPowerKw ?? 0} minKw={1} maxKw={3000} stepKw={1} showZeroAsEmpty hint={l.optional}
+                  onChangeKw={(kw) => onChange({ ratedPowerKw: kw > 0 && kw <= 3000 ? kw : undefined })}
                   detail={<FieldEvidence field="ratedPowerKw" params={params} origin={origin} />} />
                 {params.ratedPowerKw && params.drivetrainEff > 0 && <button type="button" className="btn btn-sm" style={{ justifySelf: 'start' }}
-                  onClick={() => onChange({ availablePowerKw: Math.round(params.ratedPowerKw! * params.drivetrainEff) })}>
+                  onClick={() => onChange({ availablePowerKw: Math.round((params.ratedPowerKw ?? 0) * params.drivetrainEff) })}>
                   {t('confirm.power')}: {n(Math.round(params.ratedPowerKw * params.drivetrainEff), 0)} {t('unit.kw')} (P × η)
                 </button>}
               </div>
-              <NumberField
+              <PowerField
                 label={t('confirm.power')}
-                unit={t('unit.kw')}
-                value={params.availablePowerKw}
-                min={INPUT_LIMITS.availablePowerKw[0]}
-                max={INPUT_LIMITS.availablePowerKw[1]}
-                step={1}
+                valueKw={params.availablePowerKw}
+                minKw={INPUT_LIMITS.availablePowerKw[0]}
+                maxKw={INPUT_LIMITS.availablePowerKw[1]}
+                stepKw={1}
                 hint={t('confirm.powerHint', {
                   hp: n(kwToHp(params.availablePowerKw / params.drivetrainEff) ?? 0, 0),
                 })}
-                onChange={(value) => onChange({ availablePowerKw: value })}
+                onChangeKw={(kw) => onChange({ availablePowerKw: kw })}
                 showZeroAsEmpty
                 error={fieldError('power')}
                 detail={<FieldEvidence field="availablePowerKw" params={params} origin={origin} />}
@@ -669,7 +677,7 @@ export function ConfirmStep({ params, origin, onChange, onIdentity, onPick, onBa
                   <strong>{t('confirm.summaryErrors')}</strong>
                   <ul>
                     {errors.slice(0, 6).map((error) => (
-                      <li key={`${error.code}-${error.params?.field ?? ''}`}>{tm(error)}</li>
+                      <li key={`${error.code}-${error.params?.field ?? ''}`}>{errorText(error)}</li>
                     ))}
                   </ul>
                 </span>

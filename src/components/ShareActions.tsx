@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { buildShareLink, encodeShareParams } from '../state/shareUrl';
 import { qrSvgForLink } from '../state/shareQr';
+import { copyToClipboard } from '../state/clipboard';
 import { useI18n } from '../i18n/I18nProvider';
 import type { Locale } from '../i18n/dictionary';
 import { aeroText } from '../i18n/aeroGeometry';
@@ -194,15 +195,14 @@ export function ShareActions({ params, result, notify }: ShareActionsProps) {
     const attempt = ++copyAttempt.current;
     const isCurrent = () => copyAttempt.current === attempt && dialogRef.current?.open;
     setCopyStatus(null);
-    try {
-      await navigator.clipboard.writeText(field.value);
-      if (isCurrent()) setCopyStatus({ target, copied: true });
-    } catch {
-      if (!isCurrent()) return;
+    // Сначала clipboard API, затем запасной путь (execCommand) — работает и без фокуса окна.
+    const copied = await copyToClipboard(() => (target === 'text' ? textRef : linkRef).current);
+    if (!isCurrent()) return;
+    if (!copied) {
       field.focus();
       field.select();
-      setCopyStatus({ target, copied: false });
     }
+    setCopyStatus({ target, copied });
   };
 
   const statusMessage = (target: CopyTarget) => {

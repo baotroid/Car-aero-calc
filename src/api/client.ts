@@ -114,7 +114,16 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 }
 
 export const api = {
-  health: () => request<{ status: string; time: string }>('/health'),
+  /**
+   * Проверка живости API. На статическом хостинге с SPA-fallback (Cloudflare Pages
+   * `_redirects`) запрос `/api/health` вернёт 200 с index.html вместо JSON — такой
+   * ответ не считается живым API, иначе админка и «API доступен» были бы одинаково лживыми.
+   */
+  health: async () => {
+    const payload = await request<{ status?: unknown; time?: unknown }>('/health');
+    if (!payload || payload.status !== 'ok') throw new ApiError(503, 'Сервер API недоступен');
+    return payload as { status: string; time: string };
+  },
 
   login: async (username: string, password: string) => {
     const session = await request<AdminSession>('/auth/login', {

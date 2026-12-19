@@ -6,6 +6,7 @@ import { useI18n } from '../i18n/I18nProvider';
 import type { VehicleOrigin } from '../state/vehicleSelection';
 import { NumberField } from './controls';
 import { SideGeometryPhoto } from './SideGeometryPhoto';
+import { metersFromInput } from '../core/format';
 import { BodySilhouette } from './BodySilhouette';
 
 export function GeometryPanel({ params, origin, onChange }: { params: VehicleParams; origin: VehicleOrigin; onChange: (patch: Partial<VehicleParams>) => void }) {
@@ -28,9 +29,9 @@ export function GeometryPanel({ params, origin, onChange }: { params: VehiclePar
       <div className="panel-head"><div><h2>{l.geometry}</h2><p>{l.geometryIntro}</p></div></div>
       <div className="grid grid-2">
         <NumberField label={l.length} unit={t('unit.m')} value={values.lengthM ?? 0} step={.001} showZeroAsEmpty hint={l.optional} detail={source('lengthM')}
-          onChange={(lengthM) => onChange({ geometry: { ...values, lengthM: lengthM || undefined } })} />
+          onChange={(lengthM) => onChange({ geometry: { ...values, lengthM: metersFromInput(lengthM) || undefined } })} />
         <NumberField label={l.wheelbase} unit={t('unit.m')} value={values.wheelbaseM ?? 0} step={.001} showZeroAsEmpty hint={l.optional} detail={source('wheelbaseM')}
-          onChange={(wheelbaseM) => onChange({ geometry: { ...values, wheelbaseM: wheelbaseM || undefined } })} />
+          onChange={(wheelbaseM) => onChange({ geometry: { ...values, wheelbaseM: metersFromInput(wheelbaseM) || undefined } })} />
       </div>
       <BodySilhouette
         bodyType={params.bodyType}

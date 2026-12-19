@@ -644,6 +644,27 @@ main {
   font-size: 0.76rem;
 }
 
+.field-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.segmented.unit-toggle {
+  padding: 2px;
+  gap: 2px;
+  border-radius: 9px;
+}
+
+.segmented.unit-toggle button {
+  padding: 2px 8px;
+  font-size: 0.72rem;
+  border-radius: 7px;
+  line-height: 1.2;
+}
+
 .input,
 .select {
   width: 100%;

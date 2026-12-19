@@ -47,6 +47,32 @@ describe('оценка C_d', () => {
     expect(tiny.deltaSum).toBe(-0.012);
   });
 
+  it('сценарные поправки по углам и заполнению силуэта: положе стойка/скат — меньше C_d', () => {
+    const base = estimateCd({ bodyType: 'hatchback' });
+    expect(base.cd).toBeCloseTo(0.32, 3);
+    const raked = estimateCd({
+      bodyType: 'hatchback',
+      windscreen: { deg: 25.6, refDeg: 34 },
+      rearSlope: { deg: 38, refDeg: 55 },
+    });
+    expect(raked.cd).toBeLessThan(base.cd);
+    expect(raked.contributions.find((c) => c.id === 'windscreen')?.delta).toBeCloseTo(-0.005, 3);
+    expect(raked.contributions.find((c) => c.id === 'rearSlope')?.delta).toBeCloseTo(-0.014, 3);
+    const steeper = estimateCd({ bodyType: 'hatchback', rearSlope: { deg: 70, refDeg: 55 } });
+    expect(steeper.cd).toBeGreaterThan(base.cd);
+    // Ограничения сверху и снизу.
+    expect(estimateCd({ bodyType: 'sedan', windscreen: { deg: 90, refDeg: 30 } }).deltaSum).toBe(0.02);
+    expect(estimateCd({ bodyType: 'sedan', rearSlope: { deg: 1, refDeg: 60 } }).deltaSum).toBe(-0.03);
+  });
+
+  it('заполнение силуэта из фото сдвигает оценку относительно k_fill кузова', () => {
+    const lean = estimateCd({ bodyType: 'hatchback', fill: { ratio: 0.78, ref: 0.81 } });
+    const blunt = estimateCd({ bodyType: 'hatchback', fill: { ratio: 0.84, ref: 0.81 } });
+    expect(lean.cd).toBeLessThan(0.32);
+    expect(blunt.cd).toBeGreaterThan(0.32);
+    expect(estimateCd({ bodyType: 'hatchback', fill: { ratio: 0.81, ref: 0.81 } }).contributions).toHaveLength(0);
+  });
+
   it('ограничивает итоговый C_d коридором 0.18…0.75', () => {
     const low = estimateCd({ bodyType: 'liftback', baseOverride: 0.19, aeroKit: true, undertray: true });
     expect(low.raw).toBeLessThan(CD_MIN);

@@ -47,6 +47,16 @@ describe('Belarus-popular catalogue expansion (Geely/BYD/Leapmotor/Dongfeng et a
     expect(paramsFromPreset(findPreset('nissan-xtrail-epower-2023')!).powertrain).toBe('hybrid');
   });
 
+  it('List50.docx models missing from the catalogue were added', () => {
+    for (const q of ['Geely Preface', 'Haval F7', 'Haval Dargo', 'Geely EX2', 'Belgee X80', 'BYD Seagull', 'Dongfeng Box', 'Li Auto L7', 'Zeekr 7X', 'Ford Edge', 'Ford Escape', 'Peugeot 5008', 'Renault Megane', 'Renault Talisman', 'Toyota Corolla']) {
+      expect(searchPresets(q, 8).length, q).toBeGreaterThan(0);
+    }
+    expect(paramsFromPreset(findPreset('belgee-x80-phev-2025')!).powertrain).toBe('hybrid');
+    expect(paramsFromPreset(findPreset('geely-ex2-2025')!).powertrain).toBe('ev');
+    expect(paramsFromPreset(findPreset('byd-seagull-2024')!).powertrain).toBe('ev');
+    expect(paramsFromPreset(findPreset('zeekr-7x-2024')!).powertrain).toBe('ev');
+  });
+
   it('Chinese NEV brands carry their powertrains', () => {
     expect(paramsFromPreset(findPreset('byd-atto3-2023')!).powertrain).toBe('ev');
     expect(paramsFromPreset(findPreset('byd-song-plus-dmi-2023')!).powertrain).toBe('hybrid');

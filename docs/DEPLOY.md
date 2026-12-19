@@ -34,10 +34,49 @@ VITE_API_BASE_URL=https://api.example.com npm run build
 - **Vercel** — `vercel.json` в корне (rewrite на `/index.html`, кроме `/api/*`).
 - **Cloudflare Pages** — `public/_redirects` попадает в `dist/`.
 - **nginx / Apache** — `try_files $uri /index.html;` / `FallbackResource /index.html`.
-- **GitHub Pages** — fallback не поддерживается; откройте приложение с `/#`-маршрутом или
-  продублируйте `dist/index.html` в `dist/404.html`.
+- **GitHub Pages** — серверного fallback нет; `npm run build:pages` дублирует `dist/index.html` в `dist/404.html` и кладёт `.nojekyll` (см. раздел ниже).
 
 Кэширование: `index.html` — `no-cache`, файлы `assets/*` — `immutable` (у Vite хэш в имени).
+
+### Публикация только статики на GitHub Pages (бесплатно)
+
+В статической сборке работают расчёты, справочник из 152 моделей, фото, темы,
+языки и ссылки `#p=` — всё в браузере, без сервера. Админка и серверный поиск по
+справочнику требуют API; без него пункт «Админка» скрыт, а `/admin` показывает
+пояснение. Серверную часть можно позже развернуть локально (`start-local.cmd`)
+или на VPS (разделы 2–3), не пересобирая статику.
+
+Готовый workflow — `.github/workflows/deploy-pages.yml`:
+
+1. Создайте публичный репозиторий на GitHub (для бесплатных Pages репозиторий
+   должен быть публичным). Секретов в репозитории нет; `.env`, `dist/`, `data/models.json`
+   уже в `.gitignore`.
+2. Отправьте ветку (`master` или `main`) — workflow сам соберёт и опубликует сайт:
+   `npm ci` → `npm run build:pages` → upload artifact → deploy.
+3. В Settings → Pages → Build and deployment → Source: **GitHub Actions**
+   (workflow пытается включить это сам через `actions/configure-pages`, но может
+   потребоваться ручное подтверждение в настройках репозитория).
+4. Адрес: `https://<логин>.github.io/<репозиторий>/`. Пересборка — на каждый push
+   в `master`/`main` или вручную через Actions → Run workflow.
+
+Что делает `npm run build:pages`: обычный `npm run build` (`tsc --noEmit && vite build`)
+плюс `scripts/prepare-pages.mjs` — копия `index.html` в `404.html` (SPA-fallback для
+`/repo/admin` и других неизвестных путей) и пустой `.nojekyll`.
+
+Особенности GitHub Pages: нет настройки заголовков кэша (страницы обновляются
+с задержкой до ~10 минут), мягкий лимит трафика 100 ГБ/мес, исходники должны быть
+публичными. Если нужны заголовки кэша/безопасности, приватный репозиторий или свой
+домен без CNAME — та же статика без изменений работает на Cloudflare Pages
+(`public/_redirects` уже в проекте).
+
+Ссылка `#p=` работает от текущего адреса: на GitHub Pages она получится вида
+`https://<логин>.github.io/<репозиторий>/#p=…` и открывается у любого получателя.
+
+> Если позже подключить API на другом домене (`VITE_API_BASE_URL=https://api.example.com npm run build`):
+> добавьте точный origin статики в `ALLOWED_ORIGINS`, держите API на HTTPS — cookie
+> сессии `Secure` + `SameSite=Strict`; при разных сайтах (`*.github.io` и `api.example.com`)
+> браузер не отправит Strict-cookie, поэтому админка с внешнего API работает только
+> на том же сайте (например, `aero.example.com` + `api.aero.example.com` за одним прокси).
 
 ### Фото автомобилей и CSP хостинга
 

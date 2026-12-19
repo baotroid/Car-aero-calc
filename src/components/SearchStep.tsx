@@ -5,7 +5,7 @@ import { generationBrandForQuery, generationBrands, loadGenerationBrand } from '
 
 type CatalogModule = typeof import('../api/presets');
 import { aeroText } from '../i18n/aeroGeometry';
-import { NumberField, SelectField } from './controls';
+import { PowerField, SelectField } from './controls';
 import { BODY_TYPES } from '../core/constants';
 import { useI18n } from '../i18n/I18nProvider';
 import { identityFromQuery, type Identity } from '../state/vehicleSelection';
@@ -211,8 +211,8 @@ export function SearchStep({ onPick, onManual, onResume }: SearchStepProps) {
           <SelectField label={l.engineFilter} value={engine.kind ?? ''}
             options={[{ value: '', label: l.anyEngine }, ...Object.entries(l.engineKinds).map(([value, label]) => ({ value, label }))]}
             onChange={(kind) => { setEngine((prev) => ({ ...prev, kind: (kind || undefined) as EngineFilter['kind'] })); setOpen(true); }} />
-          <NumberField label={l.ratedPower} value={engine.ratedPowerKw ?? 0} min={1} max={3000} step={1} showZeroAsEmpty hint={l.optional}
-            onChange={(power) => { setEngine((prev) => ({ ...prev, ratedPowerKw: power || undefined })); setOpen(true); }} />
+          <PowerField label={l.ratedPower} valueKw={engine.ratedPowerKw ?? 0} minKw={1} maxKw={3000} stepKw={1} showZeroAsEmpty hint={l.optional}
+            onChangeKw={(kw) => { setEngine((prev) => ({ ...prev, ratedPowerKw: kw > 0 ? kw : undefined })); setOpen(true); }} />
         </div>
 
         <p className="hint" style={{ marginTop: 10 }}>{l.searchExact}</p>

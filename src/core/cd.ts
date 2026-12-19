@@ -12,6 +12,11 @@ export interface CdEstimatorInput {
   undertray?: boolean;
   /** Переопределение базового C_d (например, если известен заводской) */
   baseOverride?: number | null;
+  /** Углы из введённой геометрии и типовые для кузова — для сценарных поправок по форме. */
+  windscreen?: { deg: number; refDeg: number };
+  rearSlope?: { deg: number; refDeg: number };
+  /** Заполнение фронтального силуэта A/(W·H) по фото/ручному вводу и k_fill кузова. */
+  fill?: { ratio: number; ref: number };
 }
 
 export function round(value: number, digits: number): number {
@@ -48,6 +53,47 @@ export function estimateCd(input: CdEstimatorInput): CdEstimate {
           ref: body.clearanceRef.toFixed(2),
           direction: clearance >= body.clearanceRef ? 'above' : 'below',
         },
+      });
+    }
+  }
+
+  // Сценарные поправки по введённой форме: насколько угол/заполнение отличается
+  // от типового для этого типа кузова. Это не индивидуальный прогноз (валидированной
+  // модели нет), а прозрачная оценка влияния ваших замеров.
+  const angleContribution = (
+    id: 'windscreen' | 'rearSlope',
+    code: string,
+    value: { deg: number; refDeg: number } | undefined,
+    perDeg: number, min: number, max: number,
+  ) => {
+    if (!value || !Number.isFinite(value.deg) || !Number.isFinite(value.refDeg)) return;
+    const delta = round(clamp((value.deg - value.refDeg) * perDeg, min, max), 3);
+    if (Math.abs(delta) < 0.0005) return;
+    contributions.push({
+      id,
+      code,
+      delta,
+      params: {
+        deg: value.deg.toFixed(0),
+        ref: value.refDeg.toFixed(0),
+        direction: value.deg >= value.refDeg ? 'steeper' : 'raked',
+      },
+    });
+  };
+  angleContribution('windscreen', 'factor.windscreen', input.windscreen,
+    CD_FACTORS.windscreenPerDeg, CD_FACTORS.windscreenDeltaMin, CD_FACTORS.windscreenDeltaMax);
+  angleContribution('rearSlope', 'factor.rearSlope', input.rearSlope,
+    CD_FACTORS.rearSlopePerDeg, CD_FACTORS.rearSlopeDeltaMin, CD_FACTORS.rearSlopeDeltaMax);
+
+  if (input.fill && Number.isFinite(input.fill.ratio) && Number.isFinite(input.fill.ref)) {
+    const delta = round(clamp((input.fill.ratio - input.fill.ref) * CD_FACTORS.fillPerUnit,
+      CD_FACTORS.fillDeltaMin, CD_FACTORS.fillDeltaMax), 3);
+    if (Math.abs(delta) >= 0.0005) {
+      contributions.push({
+        id: 'fill',
+        code: 'factor.fill',
+        delta,
+        params: { fill: (input.fill.ratio * 100).toFixed(0), ref: (input.fill.ref * 100).toFixed(0) },
       });
     }
   }

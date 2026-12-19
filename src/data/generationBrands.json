@@ -13,7 +13,7 @@
     {
       "brand": "Belgee",
       "slug": "belgee",
-      "count": 3
+      "count": 4
     },
     {
       "brand": "BMW",
@@ -28,7 +28,7 @@
     {
       "brand": "BYD",
       "slug": "byd",
-      "count": 6
+      "count": 7
     },
     {
       "brand": "Chevrolet",
@@ -53,7 +53,7 @@
     {
       "brand": "Dongfeng",
       "slug": "dongfeng",
-      "count": 3
+      "count": 4
     },
     {
       "brand": "FAW",
@@ -63,12 +63,12 @@
     {
       "brand": "Ford",
       "slug": "ford",
-      "count": 5
+      "count": 7
     },
     {
       "brand": "Geely",
       "slug": "geely",
-      "count": 9
+      "count": 11
     },
     {
       "brand": "GMC",
@@ -78,7 +78,7 @@
     {
       "brand": "Haval",
       "slug": "haval",
-      "count": 1
+      "count": 3
     },
     {
       "brand": "Honda",
@@ -123,7 +123,7 @@
     {
       "brand": "Li Auto",
       "slug": "li-auto",
-      "count": 1
+      "count": 2
     },
     {
       "brand": "Lincoln",
@@ -173,7 +173,7 @@
     {
       "brand": "Peugeot",
       "slug": "peugeot",
-      "count": 2
+      "count": 3
     },
     {
       "brand": "Polestar",
@@ -188,7 +188,7 @@
     {
       "brand": "Renault",
       "slug": "renault",
-      "count": 6
+      "count": 8
     },
     {
       "brand": "Rivian",
@@ -218,7 +218,7 @@
     {
       "brand": "Toyota",
       "slug": "toyota",
-      "count": 9
+      "count": 10
     },
     {
       "brand": "UAZ",
@@ -248,7 +248,7 @@
     {
       "brand": "Zeekr",
       "slug": "zeekr",
-      "count": 1
+      "count": 2
     }
   ]
 }

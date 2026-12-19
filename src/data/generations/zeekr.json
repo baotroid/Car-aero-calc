@@ -34,6 +34,29 @@
           ]
         }
       ]
+    },
+    {
+      "id": "zeekr-7x-2024",
+      "brand": "Zeekr",
+      "model": "7X",
+      "year": 2024,
+      "bodyType": "suv",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.93,
+      "heightM": 1.65,
+      "lengthM": 4.82,
+      "wheelbaseM": 2.925,
+      "massKg": 2200,
+      "clearanceM": 0.17,
+      "powertrain": "ev",
+      "fuel": "petrol",
+      "powerKw": 310,
+      "drivetrainEff": 0.94,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
     }
   ]
 }

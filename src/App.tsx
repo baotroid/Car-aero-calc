@@ -10,6 +10,7 @@ import type { CalcResult, VehicleParams } from './core/types';
 import { useI18n } from './i18n/I18nProvider';
 import { LOCALES, type Locale } from './i18n/dictionary';
 import { readShareHash } from './state/shareUrl';
+import { api } from './api/client';
 import { useTheme } from './theme';
 
 // T6.4: админка, методика и шаги проверки/результата — ленивые чанки,
@@ -32,6 +33,19 @@ export default function App() {
   const params = selection?.params ?? null;
   const origin = selection?.origin;
   const [toast, setToast] = useState<string | null>(null);
+
+  // Статическая публикация (GitHub Pages / Cloudflare Pages) работает без API:
+  // без сервера админка и серверный справочник не нужны, поэтому пункт «Админка»
+  // показываем только при живом API.
+  const [apiOnline, setApiOnline] = useState<boolean | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    api
+      .health()
+      .then(() => { if (!cancelled) setApiOnline(true); })
+      .catch(() => { if (!cancelled) setApiOnline(false); });
+    return () => { cancelled = true; };
+  }, []);
 
   useEffect(() => {
     const applyShareHash = () => {
@@ -182,7 +196,7 @@ export default function App() {
                 </button>
               ))}
             </div>
-            <button
+            {apiOnline ? <button
               className="icon-btn admin-link"
               type="button"
               onClick={() => goView('admin')}
@@ -194,7 +208,7 @@ export default function App() {
                 <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
                 <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 0 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 0 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 0 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.05a1.7 1.7 0 0 0 1.55 1H21a2 2 0 0 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z" />
               </svg>
-            </button>
+            </button> : null}
             <button
               className="icon-btn"
               type="button"
@@ -291,8 +305,24 @@ export default function App() {
             </>
           ) : view === 'method' ? (
             <Suspense fallback={<LazyFallback label={t('app.loading')} />}><MethodPage /></Suspense>
-          ) : (
+          ) : apiOnline === null ? (
+            <LazyFallback label={t('search.apiChecking')} />
+          ) : apiOnline ? (
             <Suspense fallback={<LazyFallback label={t('app.loading')} />}><AdminPage notify={notify} /></Suspense>
+          ) : (
+            <section className="panel">
+              <div className="panel-head">
+                <div>
+                  <h2>{t('admin.unavailableTitle')}</h2>
+                  <p>{t('admin.unavailableText')}</p>
+                </div>
+              </div>
+              <div className="btn-row">
+                <button className="btn btn-primary" type="button" onClick={() => goView('calc')}>
+                  {t('admin.backToCalc')}
+                </button>
+              </div>
+            </section>
           )}
         </div>
       </main>

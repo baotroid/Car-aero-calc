@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:pages": "npm run build && node scripts/prepare-pages.mjs",
     "preview": "vite preview",
     "server:dev": "tsx watch server/index.ts",
     "build:server": "esbuild server/index.ts --bundle --platform=node --target=node20 --format=esm --packages=external --outfile=dist-server/server.mjs --log-level=warning",

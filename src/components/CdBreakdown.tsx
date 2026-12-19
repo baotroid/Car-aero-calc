@@ -38,15 +38,21 @@ export function CdBreakdown({ estimate }: { estimate: CdEstimate }) {
           <span className="label">{t('cd.base', { body: t(`body.${estimate.bodyType}`).toLowerCase() })}</span>
           <span className="value">{estimate.base.toFixed(3)}</span>
         </div>
-        {estimate.contributions.map((item) => (
+        {estimate.contributions.map((item) => {
+          const direction = item.params?.direction;
+          const params = typeof direction === 'string'
+            ? { ...item.params, direction: t(`${item.code}.${direction}`) }
+            : item.params;
+          return (
           <div className="breakdown-row" key={item.id}>
-            <span className="label">{t(item.code, item.params)}</span>
+            <span className="label">{t(item.code, params)}</span>
             <span className="value" style={{ color: item.delta > 0 ? 'var(--delta-plus)' : 'var(--delta-minus)' }}>
               {item.delta > 0 ? '+' : '−'}
               {Math.abs(item.delta).toFixed(3)}
             </span>
           </div>
-        ))}
+          );
+        })}
         {estimate.contributions.length === 0 ? (
           <div className="breakdown-row">
             <span className="label muted">{t('cd.noFactors')}</span>

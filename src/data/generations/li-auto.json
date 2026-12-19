@@ -23,6 +23,29 @@
       "engineEff": 0.36,
       "evEff": 0.9,
       "verified": false
+    },
+    {
+      "id": "li-auto-l7-2024",
+      "brand": "Li Auto",
+      "model": "L7",
+      "year": 2024,
+      "bodyType": "suv",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.995,
+      "heightM": 1.75,
+      "lengthM": 5.05,
+      "wheelbaseM": 3.005,
+      "massKg": 2420,
+      "clearanceM": 0.18,
+      "powertrain": "hybrid",
+      "fuel": "petrol",
+      "powerKw": 330,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.36,
+      "evEff": 0.9,
+      "verified": false
     }
   ]
 }

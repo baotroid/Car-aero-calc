@@ -116,6 +116,29 @@
       "verified": false
     },
     {
+      "id": "renault-megane-2020",
+      "brand": "Renault",
+      "model": "Megane",
+      "year": 2020,
+      "bodyType": "hatchback",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.814,
+      "heightM": 1.447,
+      "lengthM": 4.359,
+      "wheelbaseM": 2.669,
+      "massKg": 1230,
+      "clearanceM": 0.14,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 103,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
+    },
+    {
       "bodyType": "hatchback",
       "powertrain": "ev",
       "fuel": "petrol",
@@ -148,6 +171,29 @@
           ]
         }
       ]
+    },
+    {
+      "id": "renault-talisman-2019",
+      "brand": "Renault",
+      "model": "Talisman",
+      "year": 2019,
+      "bodyType": "sedan",
+      "cd": null,
+      "cdSource": "estimate",
+      "frontalAreaM2": null,
+      "widthM": 1.868,
+      "heightM": 1.461,
+      "lengthM": 4.849,
+      "wheelbaseM": 2.807,
+      "massKg": 1500,
+      "clearanceM": 0.14,
+      "powertrain": "ice",
+      "fuel": "petrol",
+      "powerKw": 110,
+      "drivetrainEff": 0.92,
+      "engineEff": 0.34,
+      "evEff": 0.9,
+      "verified": false
     }
   ]
 }
