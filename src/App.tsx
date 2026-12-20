@@ -10,6 +10,7 @@ import type { CalcResult, VehicleParams } from './core/types';
 import { useI18n } from './i18n/I18nProvider';
 import { LOCALES, type Locale } from './i18n/dictionary';
 import { readShareHash } from './state/shareUrl';
+import { trackCalculation } from './state/analytics';
 import { api } from './api/client';
 import { useTheme } from './theme';
 
@@ -93,6 +94,11 @@ export default function App() {
       return null;
     }
   }, [params, validation.errors.length]);
+
+  // Обезличенная статистика (GoatCounter): событие «выполнен расчёт» при показе результата.
+  useEffect(() => {
+    if (step === 'result' && result) trackCalculation();
+  }, [step, result]);
 
   const update = useCallback((patch: Partial<VehicleParams>) => {
     setSelection((prev) => {

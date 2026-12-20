@@ -465,6 +465,7 @@ const ru: Dictionary = {
   'method.assumptions.3': 'C_d и A приняты постоянными; в реальности они зависят от угла рыскания, числа Рейнольдса и режима потока.',
   'method.assumptions.4': 'КПД двигателя и трансмиссии постоянны по режиму; холостой ход, рекуперация и климатическая установка не учтены.',
   'method.assumptions.5': 'Типовой сценарий C_d не имеет установленной погрешности для вашей машины. Размеры и фотографии сами по себе не заменяют измерение аэродинамики.',
+  'method.assumptions.6': 'На опубликованном сайте подключён обезличенный счётчик посещений GoatCounter (без cookie): он получает просмотр страницы и событие «выполнен расчёт» — без введённых вами данных и без привязки к личности.',
 
   'admin.eyebrow': 'Админ-панель',
   'admin.unavailableTitle': 'Админка недоступна в статической версии',
@@ -1028,6 +1029,7 @@ const en: Dictionary = {
   'method.assumptions.3': 'C_d and A are constant; in reality they depend on yaw angle, Reynolds number and flow regime.',
   'method.assumptions.4': 'Engine and drivetrain efficiencies are constant; idle, recuperation and climate control are ignored.',
   'method.assumptions.5': 'A body-type C_d scenario has no established accuracy for your car. Dimensions and photos do not replace aerodynamic measurements.',
+  'method.assumptions.6': 'The published site uses the privacy-friendly GoatCounter analytics (no cookies): it receives a page view and a “calculation performed” event — without your entered data or any personal identifier.',
 
   'admin.eyebrow': 'Admin panel',
   'admin.unavailableTitle': 'Admin is not available in the static build',
@@ -1592,6 +1594,7 @@ const es: Dictionary = {
   'method.assumptions.3': 'C_d y A son constantes; en la realidad dependen del ángulo de guiñada, el número de Reynolds y el régimen del flujo.',
   'method.assumptions.4': 'Los rendimientos del motor y la transmisión son constantes; no se consideran ralentí, recuperación ni climatización.',
   'method.assumptions.5': 'Un escenario de C_d por carrocería no tiene una precisión establecida para tu coche. Las dimensiones y las fotos no sustituyen a una medición aerodinámica.',
+  'method.assumptions.6': 'El sitio publicado usa el contador GoatCounter (sin cookies): recibe la vista de página y el evento «cálculo realizado», sin sus datos introducidos ni identificadores personales.',
 
   'admin.eyebrow': 'Panel de administración',
   'admin.unavailableTitle': 'La administración no está disponible en la versión estática',

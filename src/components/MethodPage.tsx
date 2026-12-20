@@ -81,7 +81,7 @@ EV:  kWh/100km = (P_wheel[W] / (η_ev · v[km/h])) · 100 / 1000`}</div>
           </div>
         </div>
         <ul className="soft list">
-          {[1, 2, 3, 4, 5].map((index) => (
+          {[1, 2, 3, 4, 5, 6].map((index) => (
             <li key={index}>{t(`method.assumptions.${index}`)}</li>
           ))}
         </ul>
